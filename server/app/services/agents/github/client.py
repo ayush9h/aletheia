@@ -4,6 +4,13 @@ from sqlmodel import select
 
 from app.db_service.models import UserConnectors
 
+NOT_CONNECTED_MESSAGE = (
+    "GitHub isn't connected. Connect it from Connectors in the sidebar, then ask again."
+)
+REAUTH_MESSAGE = (
+    "GitHub access expired. Reconnect GitHub from Connectors in the sidebar, then ask again."
+)
+
 
 class GitHubClient:
     BASE_URL = "https://api.github.com"
@@ -60,8 +67,9 @@ class GitHubClient:
 
         if response.status_code == 401:
             await self.user_reauth()
+            raise ValueError(REAUTH_MESSAGE)
 
-        elif response.is_error:
+        if response.is_error:
             raise RuntimeError(
                 f"GitHub API error: "
                 f"status={response.status_code}, "
@@ -78,18 +86,17 @@ async def get_github_client(
     statement = select(UserConnectors).where(
         UserConnectors.user_id == user_id,
         UserConnectors.provider == "github",
-        UserConnectors.status == "connected",
     )
 
     result = await session.execute(statement)
 
     connector = result.scalar_one_or_none()
 
-    if not connector:
-        raise ValueError("GitHub is not connected.")
+    if connector and connector.status == "reauth":
+        raise ValueError(REAUTH_MESSAGE)
 
-    if not connector.access_token:
-        raise ValueError("GitHub access token is missing.")
+    if not connector or connector.status != "connected" or not connector.access_token:
+        raise ValueError(NOT_CONNECTED_MESSAGE)
 
     return GitHubClient(
         access_token=connector.access_token,

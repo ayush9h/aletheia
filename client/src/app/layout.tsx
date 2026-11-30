@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poiret_One, Plus_Jakarta_Sans } from "next/font/google";
+import { Poiret_One } from "next/font/google";
 import localFont from "next/font/local";
 
 import "./globals.css";
@@ -24,13 +24,6 @@ const paragraphFont = localFont({
   src: "./fonts/Bookerly.ttf",
   variable: "--font-bookerly",
   display: "swap",
-});
-
-const jakartaFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-  preload: false,
 });
 
 const dyslexicFont = localFont({
@@ -74,7 +67,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${headerFont.variable} ${paragraphFont.variable} ${dyslexicFont.variable} ${jakartaFont.variable}`}
+      className={`${headerFont.variable} ${paragraphFont.variable} ${dyslexicFont.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -102,7 +95,23 @@ export default async function RootLayout({
                   <ConsentBanner legalLinks={["privacyPolicy", "termsOfService"]} />
                   <ConsentDialog legalLinks={["privacyPolicy", "termsOfService"]} />
                   
-                  <Toaster position="bottom-right" />
+                  <Toaster
+                    position="bottom-right"
+                    style={{
+                      "--normal-bg": "var(--popover)",
+                      "--normal-text": "var(--popover-foreground)",
+                      "--normal-border": "var(--border)",
+                      "--border-radius": "var(--radius-xl)",
+                      fontFamily: "var(--font-paragraph)",
+                    } as React.CSSProperties}
+                    toastOptions={{
+                      classNames: {
+                        success: "[&_[data-icon]]:text-brand-600 dark:[&_[data-icon]]:text-brand-500",
+                        info: "[&_[data-icon]]:text-brand-600 dark:[&_[data-icon]]:text-brand-500",
+                        error: "[&_[data-icon]]:text-destructive",
+                      },
+                    }}
+                  />
 
                 </SessionProvider>
 

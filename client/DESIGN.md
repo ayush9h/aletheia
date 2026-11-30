@@ -171,7 +171,7 @@ A warm, paper-and-ink neutral field with one confident blue accent.
 
 **Display Font:** Poiret One (with sans-serif fallback)
 **Body Font:** Bookerly (with Georgia, serif fallback)
-**Alternate Body Fonts:** Plus Jakarta Sans and OpenDyslexic, user-selectable in Settings through `data-font`
+**Alternate Body Font:** OpenDyslexic, user-selectable in Settings through `data-font`
 
 **Character:** A thin Art Deco display face for the name, set against a warm, highly readable book serif for everything else. The pairing reads like a well-set book: one elegant title, then patient text.
 
@@ -187,7 +187,7 @@ A warm, paper-and-ink neutral field with one confident blue accent.
 
 **The Real Weights Rule.** Poiret One ships one weight (400). Never apply bold to it; the browser fakes the weight. Bookerly ships regular, so treat `font-extralight` and `font-semibold` on it as approximations and prefer size and colour for emphasis.
 
-**The User's Font Rule.** All reading text uses `font-paragraph`, never a hard-coded family, so the user's choice of Bookerly, Jakarta or OpenDyslexic is respected everywhere.
+**The User's Font Rule.** All reading text uses `font-paragraph`, never a hard-coded family, so the user's choice of Bookerly or OpenDyslexic is respected everywhere.
 
 ## Layout
 

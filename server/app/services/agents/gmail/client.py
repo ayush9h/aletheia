@@ -13,7 +13,12 @@ from app.utils.config import settings
 logger = structlog.get_logger(__name__)
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
-REAUTH_MESSAGE = "Gmail access expired. Reconnect Gmail in Connectors."
+NOT_CONNECTED_MESSAGE = (
+    "Gmail isn't connected. Connect it from Connectors in the sidebar, then ask again."
+)
+REAUTH_MESSAGE = (
+    "Gmail access expired. Reconnect Gmail from Connectors in the sidebar, then ask again."
+)
 
 
 class GmailClient:
@@ -96,12 +101,14 @@ async def get_gmail_client(session: AsyncSession, user_id: str) -> GmailClient:
     statement = select(UserConnectors).where(
         UserConnectors.user_id == user_id,
         UserConnectors.provider == "gmail",
-        UserConnectors.status == "connected",
     )
     result = await session.execute(statement)
     connector = result.scalar_one_or_none()
 
-    if not connector or not connector.access_token:
-        raise ValueError("Gmail is not connected.")
+    if connector and connector.status == "reauth":
+        raise ValueError(REAUTH_MESSAGE)
+
+    if not connector or connector.status != "connected" or not connector.access_token:
+        raise ValueError(NOT_CONNECTED_MESSAGE)
 
     return GmailClient(connector, session)

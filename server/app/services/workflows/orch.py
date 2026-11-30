@@ -1,8 +1,11 @@
+from datetime import UTC, datetime
+
 import structlog
 from langchain_core.messages import BaseMessage, SystemMessage
 from langchain_groq.chat_models import ChatGroq
 from langgraph.graph.state import END, START, StateGraph
 
+from app.prompts.orchestrator_prompt import ORCHESTRATOR_PROMPT
 from app.services.agent_state import AgentState
 from app.services.gemini import gemini_llm
 from app.services.workflows.executor_node import executor_node
@@ -85,6 +88,8 @@ async def consolidator(
         occupation = ""
 
     pref_block = f"""
+Today's date: {datetime.now(UTC):%d %B %Y}
+
 User Custom Instruction:
 {user_custom_instruction or "None"}
 
@@ -108,13 +113,13 @@ Relevant Memory (earlier exchanges with this user):
 
     tool_results_block = (
         "Results from executed plan:\n"
-        f"{format_tool_results(tool_results) if tool_results else 'No tool results.'}\n\n"
-        "Copy any ```chart block from the results into your answer unchanged.\n"
-        "Answer in Markdown. Write a table as a real multi-line Markdown table, "
-        "never inside backticks or a code block. Write links as [title](url)."
+        f"{format_tool_results(tool_results) if tool_results else 'No tool results.'}"
     )
 
     full_messages: list[BaseMessage] = [
+        SystemMessage(
+            content=ORCHESTRATOR_PROMPT,
+        ),
         SystemMessage(
             content=pref_block,
         ),

@@ -16,6 +16,7 @@ import {
   type Connector,
   type ConnectorCategory,
 } from "@/features/connectors/constants/connector-data";
+import { toast } from "sonner";
 
 type ConnectedConnector = {
   provider: string;
@@ -60,6 +61,7 @@ export default function ConnectorsDialog({ open, onOpenChange, userId }: Connect
       .then((data) => setConnected(data.connectors ?? []))
       .catch((error) => {
         console.error("Failed to load connectors:", error);
+        toast.error("Couldn't load your connectors.");
         setConnected([]);
       })
       .finally(() => setLoading(false));

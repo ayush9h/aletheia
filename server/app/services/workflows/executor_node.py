@@ -1,6 +1,7 @@
 import asyncio
 import re
 from collections.abc import Iterator
+from datetime import UTC, datetime
 
 import structlog
 from langchain_core.callbacks.manager import adispatch_custom_event
@@ -111,6 +112,7 @@ async def run_step(
     spec = AGENT_REGISTRY.get(agent_name)
     if query and spec and spec.include_query:
         task = f"{task}\n\nUser message:\n{query}"
+    task = f"{task}\n\nToday's date: {datetime.now(UTC):%d %B %Y}"
 
     async with sem:
         step.status = "running"

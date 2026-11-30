@@ -23,6 +23,7 @@ import {
 import { MENU_CONTENT, MENU_SELECT_ITEM } from "@/lib/menu";
 import type { UserPrefProps } from "@/types/user-pref";
 import type { PersonalizedSettingProps } from "@/features/settings/types/preferences.types";
+import { toast } from "sonner";
 
 const TONES = ["Efficient", "Balanced", "Creative", "Technical"];
 
@@ -66,8 +67,10 @@ export default function PersonalizationSettings({
 
     try {
       await handleSave(draft);
+      toast.success("Preferences saved");
     } catch (error) {
       console.error("Failed to save user preferences:", error);
+      toast.error("Couldn't save your preferences. Try again.");
     } finally {
       setIsSaving(false);
     }

@@ -142,13 +142,13 @@ async def test_consolidator_with_user_preferences(
 
     messages = llm.ainvoke.call_args.args[0]
 
-    assert "Be concise" in messages[0].content
-    assert "AI" in messages[0].content
-    assert "Alex" in messages[0].content
-    assert "Developer" in messages[0].content
-    assert "| Title |\n|---|\n| Search result |" in messages[1].content
-    assert "Not connected" in messages[1].content
-    assert "```chart" in messages[1].content
+    assert "```chart" in messages[0].content
+    assert "Be concise" in messages[1].content
+    assert "AI" in messages[1].content
+    assert "Alex" in messages[1].content
+    assert "Developer" in messages[1].content
+    assert "| Title |\n|---|\n| Search result |" in messages[2].content
+    assert "Not connected" in messages[2].content
 
 
 @pytest.mark.asyncio
@@ -180,8 +180,9 @@ async def test_consolidator_empty_preferences_and_tools(
 
     messages = llm.ainvoke.call_args.args[0]
 
-    assert "None" in messages[0].content
-    assert "No tool results." in messages[1].content
+    assert "You are Aletheia" in messages[0].content
+    assert "None" in messages[1].content
+    assert "No tool results." in messages[2].content
 
 
 @pytest.mark.asyncio
@@ -211,7 +212,7 @@ async def test_consolidator_includes_memory_context(
 
     messages = llm.ainvoke.call_args.args[0]
 
-    assert "User: What is Python?" in messages[0].content
+    assert "User: What is Python?" in messages[1].content
 
 
 @pytest.mark.asyncio

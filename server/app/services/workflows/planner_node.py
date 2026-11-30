@@ -1,4 +1,5 @@
 import json
+from datetime import UTC, datetime
 
 import structlog
 from langchain_core.messages import SystemMessage
@@ -102,6 +103,7 @@ async def planner_node(
     )
 
     request_context = (
+        f"Today's date: {datetime.now(UTC):%d %B %Y}\n\n"
         f"Relevant Memory:\n{memory_context or 'None'}\n\n"
         f"Required Agents:\n{json.dumps(required_agents)}"
     )

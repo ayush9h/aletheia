@@ -2,6 +2,7 @@
 
 import { memo, useEffect, useState } from "react";
 import { CheckIcon, CopyIcon } from "@radix-ui/react-icons";
+import { toast } from "sonner";
 
 interface CodeBlockProps {
   code: string;
@@ -85,6 +86,7 @@ const CodeBlock = memo(function CodeBlock({ code, language }: CodeBlockProps) {
       }, 1500);
     } catch (error) {
       console.error("Failed to copy code:", error);
+      toast.error("Couldn't copy the code.");
     }
   };
 

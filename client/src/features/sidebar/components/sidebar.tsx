@@ -48,6 +48,7 @@ import type { UserPrefProps } from "@/types/user-pref";
 
 import { buildSidebarRows } from "@/features/sidebar/utils/sidebar-utils";
 import type { SortOrder, SidebarRow } from "@/features/sidebar/types/sidebar.types";
+import { toast } from "sonner";
 
 // Dialogs load on demand, keeping cmdk and connectors out of the initial bundle
 const SessionSearchDialog = dynamic(() =>
@@ -182,11 +183,13 @@ export default function Sidebar({
             title,
           },
         });
+        toast.success("Chat renamed");
       } catch (error) {
         console.error("Unable to rename session", {
           sessionId,
           error,
         });
+        toast.error("Couldn't rename the chat. Try again.");
       }
     },
     [auth?.user?.id, dispatch]
@@ -207,11 +210,14 @@ export default function Sidebar({
           type: "SET_SESSIONS",
           payload: data,
         });
+        const pinned = data.find((s: Session) => s.session_id === sessionId)?.is_pinned;
+        toast.success(pinned ? "Chat pinned" : "Chat unpinned");
       } catch (error) {
         console.error("Unable to update session pin state", {
           sessionId,
           error,
         });
+        toast.error("Couldn't update the pin. Try again.");
       }
     },
     [auth?.user?.id, dispatch],

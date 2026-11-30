@@ -14,6 +14,7 @@ import EmailDraftCard from "@/features/chat/components/email-draft-card";
 import PlanPanel from "@/features/chat/components/plan-panel";
 import { useReadAloud } from "@/features/voice/hooks/useReadAloud";
 import type { Message } from "@/types/user-message";
+import { toast } from "sonner";
 
 // Module-level so markdown config isn't recreated on every streamed chunk
 const REMARK_PLUGINS = [remarkGfm];
@@ -31,12 +32,11 @@ function MarkdownCode({ className, children, ...props }: ComponentProps<"code"> 
   }
   const language = /language-([\w-]+)/.exec(className)?.[1];
   const code = String(children).replace(/\n$/, "");
-  if (language === "chart") {
-    const chart = parseChartSpec(code);
-    if (chart) return <ChartBlock spec={chart} />;
-    // Shiki lacks chart grammar
-    return <CodeBlock code={code} language="json" />;
-  }
+  // Models sometimes fence a valid chart spec as json
+  const chart = language === "chart" || language === "json" ? parseChartSpec(code) : null;
+  if (chart) return <ChartBlock spec={chart} />;
+  // Shiki lacks chart grammar
+  if (language === "chart") return <CodeBlock code={code} language="json" />;
   if (language === "markdown" || language === "md") {
     return (
       <div className="my-2 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&>p]:my-2">
@@ -126,6 +126,7 @@ const MessageBubble = memo(function MessageBubble({
       window.setTimeout(() => setCopied(false), 1000);
     } catch (error) {
       console.error("Copy failed", error);
+      toast.error("Couldn't copy the message.");
     }
   }, [text]);
 

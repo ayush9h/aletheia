@@ -46,7 +46,7 @@ async def test_slack_client_marks_reauth_on_invalid_auth() -> None:
         "app.services.agents.slack.client.httpx.AsyncClient",
         return_value=mock_http({"ok": False, "error": "invalid_auth"}),
     ):
-        with pytest.raises(RuntimeError):
+        with pytest.raises(ValueError, match="Reconnect Slack"):
             await client.get("auth.test")
 
     client.user_reauth.assert_awaited_once()

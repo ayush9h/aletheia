@@ -25,6 +25,7 @@ import {
 
 import { UserPrefProps } from "@/types/user-pref";
 import { ChatAction } from "@/features/chat/types/chat-action";
+import { toast } from "sonner";
 
 // Dialogs load on demand, keeping recharts and settings out of the initial bundle
 const SettingsDialog = dynamic(() =>
@@ -76,6 +77,7 @@ export default function AccountMenu({
       });
     } catch (error) {
       console.error("Failed to sign out", error);
+      toast.error("Couldn't sign out. Try again.");
       setIsSigningOut(false);
     }
   };

@@ -3,6 +3,7 @@
 import { Dispatch, useCallback } from "react";
 import { ChatAction } from "@/features/chat/types/chat-action";
 import { deleteUserSession } from "@/lib/api/user-data";
+import { toast } from "sonner";
 
 export function useChatSession(
   authuserId: string | undefined,
@@ -23,8 +24,10 @@ export function useChatSession(
           dispatch({ type: "SET_SELECTED_SESSION", payload: null });
           dispatch({ type: "SET_MESSAGES", payload: [] });
         }
+        toast.success("Chat deleted");
       } catch (err) {
         console.error("Failed to delete session", err);
+        toast.error("Couldn't delete the chat. Try again.");
       }
     },
     [authuserId, dispatch, selectedSessionId]

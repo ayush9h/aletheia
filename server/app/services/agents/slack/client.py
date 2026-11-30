@@ -4,6 +4,13 @@ from sqlmodel import select
 
 from app.db_service.models import UserConnectors
 
+NOT_CONNECTED_MESSAGE = (
+    "Slack isn't connected. Connect it from Connectors in the sidebar, then ask again."
+)
+REAUTH_MESSAGE = (
+    "Slack access expired. Reconnect Slack from Connectors in the sidebar, then ask again."
+)
+
 REAUTH_ERRORS = {"invalid_auth", "token_revoked", "token_expired", "account_inactive"}
 
 
@@ -66,6 +73,7 @@ class SlackClient:
 
         if error in REAUTH_ERRORS:
             await self.user_reauth()
+            raise ValueError(REAUTH_MESSAGE)
 
         raise RuntimeError(f"Slack API error: method={method}, error={error}")
 
@@ -77,18 +85,17 @@ async def get_slack_client(
     statement = select(UserConnectors).where(
         UserConnectors.user_id == user_id,
         UserConnectors.provider == "slack",
-        UserConnectors.status == "connected",
     )
 
     result = await session.execute(statement)
 
     connector = result.scalar_one_or_none()
 
-    if not connector:
-        raise ValueError("Slack is not connected.")
+    if connector and connector.status == "reauth":
+        raise ValueError(REAUTH_MESSAGE)
 
-    if not connector.access_token:
-        raise ValueError("Slack access token is missing.")
+    if not connector or connector.status != "connected" or not connector.access_token:
+        raise ValueError(NOT_CONNECTED_MESSAGE)
 
     return SlackClient(
         access_token=connector.access_token,

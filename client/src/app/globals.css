@@ -92,10 +92,6 @@ html.dark,
   --font-paragraph: var(--font-dyslexic);
 }
 
-:root:root[data-font="jakarta"] {
-  --font-paragraph: var(--font-jakarta);
-}
-
 :root[data-accent="red"] {
   --color-brand-50: var(--color-red-50);
   --color-brand-100: var(--color-red-100);

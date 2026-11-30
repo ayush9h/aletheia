@@ -1,7 +1,7 @@
 from langchain.agents import create_agent
 from langchain.agents.middleware import ModelFallbackMiddleware
 
-from app.prompts.orchestrator_prompt import CHART_PROMPT
+from app.prompts.agents.visualize_prompt import CHART_PROMPT
 from app.services.gemini import gemini_llm
 
 

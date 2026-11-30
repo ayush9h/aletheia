@@ -130,9 +130,9 @@ async def test_github_client_get_unauthorized(
         user_id="user-123",
     )
 
-    result = await client.get("/user")
+    with pytest.raises(ValueError, match="Reconnect GitHub"):
+        await client.get("/user")
 
-    assert result == {"message": "Bad credentials"}
     mock_user_reauth.assert_awaited_once()
 
 
@@ -174,6 +174,7 @@ async def test_get_github_client() -> None:
 
     connector = MagicMock()
     connector.access_token = "github-token"
+    connector.status = "connected"
 
     result = MagicMock()
     result.scalar_one_or_none.return_value = connector
@@ -188,3 +189,21 @@ async def test_get_github_client() -> None:
     assert client.access_token == "github-token"
     assert client.session is session
     assert client.user_id == "user-123"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("connector", "message"),
+    [
+        (None, "Connect it from Connectors"),
+        (MagicMock(status="reauth", access_token="old"), "Reconnect GitHub"),
+    ],
+)
+async def test_get_github_client_tells_user_what_to_do(connector, message) -> None:
+    result = MagicMock()
+    result.scalar_one_or_none.return_value = connector
+    session = MagicMock()
+    session.execute = AsyncMock(return_value=result)
+
+    with pytest.raises(ValueError, match=message):
+        await get_github_client(session=session, user_id="user-123")

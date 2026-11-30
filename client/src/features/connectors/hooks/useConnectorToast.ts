@@ -12,11 +12,7 @@ export function useConnectorToast() {
 
       const name = connector.charAt(0).toUpperCase() + connector.slice(1);
 
-      if (status === "connected") {
-        toast.success(`${name} connected successfully`, {
-          className: "!border-green-200 !bg-green-50 !text-green-800",
-        });
-      }
+      if (status === "connected") toast.success(`${name} connected successfully`);
       if (status === "error") toast.error(`Unable to connect ${name}`);
     };
 

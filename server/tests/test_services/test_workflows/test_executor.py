@@ -336,16 +336,9 @@ async def test_run_step_success(
     assert step.evidence.id == "#E1"
     assert step.evidence.content == "agent result"
 
-    agent.ainvoke.assert_awaited_once_with(
-        {
-            "messages": [
-                {
-                    "role": "user",
-                    "content": "Use previous output to continue",
-                }
-            ]
-        }
-    )
+    content = agent.ainvoke.call_args.args[0]["messages"][0]["content"]
+    assert content.startswith("Use previous output to continue")
+    assert "Today's date:" in content
 
     assert mock_emit.await_count == 2
 
