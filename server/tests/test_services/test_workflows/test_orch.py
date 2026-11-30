@@ -185,6 +185,36 @@ async def test_consolidator_empty_preferences_and_tools(
 
 
 @pytest.mark.asyncio
+@patch("app.services.workflows.orch.ChatGroq")
+@patch("app.services.workflows.orch.get_groq_guard")
+@patch("app.services.workflows.orch.tokens_from_string")
+async def test_consolidator_includes_memory_context(
+    mock_tokens,
+    mock_get_guard,
+    mock_chat_groq,
+    base_state,
+):
+    guard = MagicMock()
+    guard.model_limits.__getitem__.return_value.tpm = 8000
+    guard.acquire = AsyncMock()
+    mock_get_guard.return_value = guard
+
+    mock_tokens.return_value = 10
+
+    llm = MagicMock()
+    llm.ainvoke = AsyncMock(return_value=AIMessage(content="Response"))
+    mock_chat_groq.return_value.with_fallbacks.return_value = llm
+
+    base_state["memory_context"] = "User: What is Python? (context:Programming)"
+
+    await consolidator(base_state)
+
+    messages = llm.ainvoke.call_args.args[0]
+
+    assert "User: What is Python?" in messages[0].content
+
+
+@pytest.mark.asyncio
 @patch("app.services.workflows.orch.get_groq_guard")
 async def test_consolidator_rate_limit_falls_back_to_gemini(
     mock_get_guard, mock_gemini, base_state

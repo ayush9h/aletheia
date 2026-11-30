@@ -96,6 +96,9 @@ User Nickname:
 
 User Occupation:
 {occupation or "None"}
+
+Relevant Memory (earlier exchanges with this user):
+{state.get("memory_context") or "None"}
 """.strip()
 
     tool_results = state.get(
