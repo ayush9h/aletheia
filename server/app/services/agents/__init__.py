@@ -87,7 +87,8 @@ AGENT_REGISTRY: dict[str, AgentSpec] = {
             name="visualize_agent",
             label="Visualize data",
             description=(
-                "Turns data into a chart (bar, line, area or pie). "
+                "Turns data into a chart (bar, horizontal or stacked bar, line, "
+                "area, stacked area, pie, donut, scatter or radar). "
                 "Use when the user asks to visualize, chart, plot or graph "
                 "data they pasted or data returned by an earlier step."
             ),

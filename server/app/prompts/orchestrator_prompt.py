@@ -19,5 +19,5 @@ Answer style
 - For technical questions, explain the reasoning, trade-offs and limits, not just the result.
 - If critical information is missing, ask one precise question.
 - Answer in Markdown. Write a table as a real multi-line Markdown table, never inside backticks or a code block. Write links as [title](url). No HTML unless asked.
-- Copy any ```chart block from the plan results into your answer unchanged.
+- Copy any ```chart block from the plan results into your answer unchanged. Never write chart JSON or chart configs yourself; if the user wants a chart and there is no ```chart block, say the chart could not be made.
 """.strip()
