@@ -17,7 +17,6 @@
 
 </div>
 
-
 ## Overview
 
 Aletheia is a full-stack conversational combining Next.js interface with a FastAPI backend, LangGraph-based agent workflows, multi-model inference, real-time Server-Sent Events, and structured long-term memory.
@@ -42,7 +41,6 @@ The platform supports authenticated chat sessions, personalized assistant behavi
 
 ### Login & Home Page
 
-
 <p align="center">
   <img
     src="https://github.com/user-attachments/assets/00ef8398-e383-4993-be1c-7c42f37ccb8e"
@@ -60,7 +58,6 @@ The platform supports authenticated chat sessions, personalized assistant behavi
 </p>
 
 ### Settings and Personalization
-
 
 <p align="center">
   <img
@@ -80,24 +77,6 @@ The platform supports authenticated chat sessions, personalized assistant behavi
   />
 </p>
 
-
-## Technology Stack
-
-| Layer | Technologies |
-| --- | --- |
-| Frontend | Next.js 15, TypeScript, Tailwind CSS 4, Radix UI, Motion |
-| Authentication | NextAuth/Auth.js v5, GitHub OAuth, Google OAuth |
-| Backend | FastAPI, Uvicorn, Pydantic, SQLModel |
-| Agent system | LangGraph, LangChain, Groq |
-| Planning and tools | ReWOO-style planning, TinyFish web search |
-| Relational database | PostgreSQL, NeonDB, SQLAlchemy, Alembic |
-| Memory | Pinecone, Voyage AI embeddings |
-| Rate limiting | Redis sliding-window limits |
-| Observability | Langfuse, structlog, Papertrail |
-| Tooling | npm, uv, Docker, Docker Compose, pytest |
-| CI/CD | GitHub Actions, Render deployment hook |
-
-
 ## Memory System
 
 Aletheia implements a structured conversational memory workflow into persistent memory for conversational AI systems.
@@ -111,6 +90,12 @@ The memory layer provides:
 - User-controlled memory enablement
 
 Research reference: [Persistent Memory for Conversational AI Systems](https://arxiv.org/pdf/2502.12110)
+
+## Planner System
+
+Currently implements a tree-like planner for task planning in AI Systems.
+
+Research reference: [Tree Planner](https://arxiv.org/pdf/2310.08582)
 
 ## Testing
 
