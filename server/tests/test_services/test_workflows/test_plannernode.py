@@ -4,9 +4,10 @@ import pytest
 from langchain_core.messages import HumanMessage
 
 from app.schemas.workflows.planner_schema import Plan, Step
-from app.services.workflows.planner_node import (PLANNER_SYSTEM_PROMPT,
+from app.services.workflows.planner.planner_node import (PLANNER_SYSTEM_PROMPT,
                                                  add_missing_agents,
                                                  planner_node)
+from app.services.workflows.planner.sampling import PLAN_SAMPLES
 
 
 @pytest.mark.asyncio
@@ -19,9 +20,9 @@ async def test_planner_node_empty_user_input() -> None:
 
 
 @pytest.mark.asyncio
-@patch("app.services.workflows.planner_node.tokens_from_string")
-@patch("app.services.workflows.planner_node.get_groq_guard")
-@patch("app.services.workflows.planner_node.planner_llm")
+@patch("app.services.workflows.planner.sampling.tokens_from_string")
+@patch("app.services.workflows.planner.sampling.get_groq_guard")
+@patch("app.services.workflows.planner.sampling.planner_llm")
 async def test_planner_node(
     mock_planner_llm: MagicMock,
     mock_get_guard: MagicMock,
@@ -56,7 +57,8 @@ async def test_planner_node(
     assert step.status == "pending"
     assert step.evidence.id is None
 
-    guard.acquire.assert_awaited_once_with(
+    assert guard.acquire.await_count == PLAN_SAMPLES
+    guard.acquire.assert_awaited_with(
         model="qwen/qwen3.8-27b",
         input_tokens=100,
         max_output_tokens=512,
@@ -72,9 +74,9 @@ async def test_planner_node(
 
 
 @pytest.mark.asyncio
-@patch("app.services.workflows.planner_node.tokens_from_string")
-@patch("app.services.workflows.planner_node.get_groq_guard")
-@patch("app.services.workflows.planner_node.planner_llm")
+@patch("app.services.workflows.planner.sampling.tokens_from_string")
+@patch("app.services.workflows.planner.sampling.get_groq_guard")
+@patch("app.services.workflows.planner.sampling.planner_llm")
 async def test_planner_node_enforces_selected_agents_and_drops_unknown(
     mock_planner_llm: MagicMock,
     mock_get_guard: MagicMock,
@@ -123,3 +125,42 @@ def test_add_missing_agents_appends_after_existing_steps() -> None:
     assert plan.steps[1].agent_name == "github_agent"
     assert plan.steps[2].agent_input == {"task": "my query"}
     assert plan.steps[2].depends_on == []
+
+
+@pytest.mark.asyncio
+@patch("app.services.workflows.planner.sampling.tokens_from_string")
+@patch("app.services.workflows.planner.sampling.get_groq_guard")
+@patch("app.services.workflows.planner.sampling.decider_llm")
+@patch("app.services.workflows.planner.sampling.planner_llm")
+async def test_planner_node_decides_between_sampled_plans(
+    mock_planner_llm: MagicMock,
+    mock_decider_llm: MagicMock,
+    mock_get_guard: MagicMock,
+    mock_tokens: MagicMock,
+) -> None:
+    mock_tokens.return_value = 100
+    guard = MagicMock()
+    guard.acquire = AsyncMock()
+    mock_get_guard.return_value = guard
+
+    def sample(agent: str) -> MagicMock:
+        response = MagicMock()
+        response.text = (
+            f'{{"steps": [{{"step_id": 1, "plan": "Run.", '
+            f'"agent_name": "{agent}", "task": "Go.", "depends_on": []}}]}}'
+        )
+        return response
+
+    mock_planner_llm.ainvoke = AsyncMock(
+        side_effect=[sample("github_agent"), sample("github_agent"), sample("web_search_agent")]
+    )
+    decision = MagicMock()
+    decision.text = "<think>option 1 maybe</think>2"
+    mock_decider_llm.ainvoke = AsyncMock(return_value=decision)
+
+    result = await planner_node({"user_input": [HumanMessage(content="Find it")]})
+
+    assert [s.agent_name for s in result["plan"].steps] == ["web_search_agent"]
+    options = mock_decider_llm.ainvoke.call_args.args[0][1].content
+    assert "1. github_agent" in options
+    assert "2. web_search_agent" in options

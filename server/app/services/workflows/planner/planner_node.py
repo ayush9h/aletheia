@@ -3,33 +3,18 @@ from datetime import UTC, datetime
 
 import structlog
 from langchain_core.messages import SystemMessage
-from langchain_groq import ChatGroq
 
 from app.prompts.workflows.planner_prompt import planner_prompt_parser
-from app.schemas.workflows.planner_schema import Plan, PlannerOutput, Step
+from app.schemas.workflows.planner_schema import Plan, Step
 from app.services.agent_state import AgentState
 from app.services.agents import AGENT_REGISTRY
-from app.services.gemini import gemini_llm
-from app.utils.config import settings
-from app.utils.rate_limiters.llm import GroqRateLimitExceeded, get_groq_guard
-from app.utils.token_estimator import tokens_from_string
+from app.services.workflows.planner.action_tree import (build_tree, decide,
+                                                        renumber)
+from app.services.workflows.planner.sampling import pick_option, sample_plans
 
 logger = structlog.get_logger(__name__)
 
-PLANNER_MODEL = "qwen/qwen3.8-27b"
-PLANNER_MAX_TOKENS = 512
-
-planner_fallback_llm = gemini_llm(max_tokens=PLANNER_MAX_TOKENS)
-
-# No Groq retries: a 429 goes straight to Gemini instead of waiting it out
-planner_llm = ChatGroq(
-    api_key=settings.GROQ_API_KEY,
-    model=PLANNER_MODEL,
-    max_tokens=PLANNER_MAX_TOKENS,
-    max_retries=0,
-).with_fallbacks([planner_fallback_llm])
-
-planner_prompt, planner_parser = planner_prompt_parser()
+planner_prompt = planner_prompt_parser()[0]
 
 PLANNER_SYSTEM_PROMPT = planner_prompt.format(
     agents=json.dumps(
@@ -42,21 +27,6 @@ PLANNER_SYSTEM_PROMPT = planner_prompt.format(
         ]
     ),
 )
-
-
-def to_plan(output: PlannerOutput) -> Plan:
-    return Plan(
-        steps=[
-            Step(
-                step_id=step.step_id,
-                plan=step.plan,
-                agent_name=step.agent_name,
-                agent_input={"task": step.task} if step.task else {},
-                depends_on=step.depends_on,
-            )
-            for step in output.steps
-        ]
-    )
 
 
 def add_missing_agents(plan: Plan, required: list[str], task: str) -> None:
@@ -89,6 +59,7 @@ async def planner_node(
         raise ValueError("Planner received empty user_input.")
 
     user_message = user_input[-1]
+    query = str(user_message.content)
 
     # Client input reaches the prompt, so keep only names we registered
     required_agents = [
@@ -118,36 +89,24 @@ async def planner_node(
         user_message,
     ]
 
-    groq_guard = get_groq_guard()
+    plans = await sample_plans(messages)
 
-    llm = planner_llm
-    try:
-        await groq_guard.acquire(
-            model=PLANNER_MODEL,
-            input_tokens=tokens_from_string(
-                "\n".join(str(message.content) for message in messages)
-            ),
-            max_output_tokens=PLANNER_MAX_TOKENS,
-        )
-    except GroqRateLimitExceeded as exc:
-        logger.warning(
-            "Groq limit hit, planning with Gemini",
-            model=exc.model,
-            retry_after_seconds=exc.retry_after_seconds,
-        )
-        llm = planner_fallback_llm
+    steps = await decide(
+        build_tree(plans),
+        [],
+        lambda path, options: pick_option(path, options, request_context, query),
+    )
 
-    output = await llm.ainvoke(messages)
-
-    # .text flattens Gemini's list-of-blocks content into a string
-    generated_plan = to_plan(planner_parser.parse(output.text))
+    # no grounded path
+    generated_plan = Plan(steps=renumber(plans[0]) if steps is None else steps)
 
     # The LLM can skip the prompt rule, so a user's selection is enforced here
-    add_missing_agents(generated_plan, required_agents, str(user_message.content))
+    add_missing_agents(generated_plan, required_agents, query)
 
     logger.info(
         "Generated execution plan",
         plan=generated_plan.model_dump(),
+        samples=len(plans),
     )
 
     state["plan"] = generated_plan

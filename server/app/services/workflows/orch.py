@@ -13,7 +13,7 @@ from app.services.workflows.memory_retrieval import (memory_retrieve,
                                                      memory_store,
                                                      route_memory_retrieve,
                                                      route_memory_store)
-from app.services.workflows.planner_node import planner_node
+from app.services.workflows.planner import planner_node
 from app.services.workflows.session_title import (generate_session_title,
                                                   route_session_title)
 from app.utils.config import settings

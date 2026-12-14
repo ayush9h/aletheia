@@ -65,3 +65,16 @@ write `plan` as a natural description of what will happen, e.g.
     )
 
     return prompt, parser
+
+
+DECIDER_PROMPT = """
+You are choosing the next step of an execution plan in a ReWOO system.
+
+Several candidate plans were sampled for the user's request and merged
+into a tree. You are given the steps chosen so far and the numbered
+options for the next step. Pick the option that best fulfills the user's
+request without adding work the user did not ask for. Choose "Finish the
+plan here" only when the chosen steps already cover the whole request.
+
+Reply with ONLY the option number.
+""".strip()
