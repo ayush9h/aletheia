@@ -15,6 +15,20 @@ TINYFISH_SEARCH_URL = "https://api.search.tinyfish.ai"
 MAX_SEARCH_RESULTS = 5
 
 
+async def fetch_search_results(params: dict[str, str]) -> list[dict]:
+    await get_tinyfish_guard().acquire(
+        tinyfish_exec_type="search", credit_usage_by_type=1
+    )
+    async with httpx.AsyncClient(timeout=20) as client:
+        response = await client.get(
+            TINYFISH_SEARCH_URL,
+            params=params,
+            headers={"X-API-Key": settings.TINYFISH_API_KEY},
+        )
+        response.raise_for_status()
+        return response.json().get("results", [])
+
+
 @tool(
     "tinyfish_web_search",
     description="Search the public web for current information.",
@@ -25,12 +39,6 @@ async def tinyfish_web_search(
     query: str,
     topic: Literal["general", "news", "finance"],
 ):
-    guard = get_tinyfish_guard()
-    try:
-        await guard.acquire(tinyfish_exec_type="search", credit_usage_by_type=1)
-    except TinyFishLimitExceeded:
-        return "Error: Web search rate limit exceeded. Please try again in a minute."
-
     params = {
         "query": query,
         "domain_type": "news" if topic == "news" else "web",
@@ -39,14 +47,9 @@ async def tinyfish_web_search(
         params["include_domains"] = ",".join(domains)
 
     try:
-        async with httpx.AsyncClient(timeout=20) as client:
-            response = await client.get(
-                TINYFISH_SEARCH_URL,
-                params=params,
-                headers={"X-API-Key": settings.TINYFISH_API_KEY},
-            )
-            response.raise_for_status()
-            results = response.json().get("results", [])
+        results = await fetch_search_results(params)
+    except TinyFishLimitExceeded:
+        return "Error: Web search rate limit exceeded. Please try again in a minute."
     except Exception:
         logger.exception("TinyFish search failed", query=query, topic=topic)
         return "Error: Web search failed. Please try again."

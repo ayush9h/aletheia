@@ -1,0 +1,36 @@
+import type { Quote } from "@/features/finance/types/markets.types";
+
+export function formatPrice({ price, currency }: Quote) {
+  return price.toLocaleString("en-IN", {
+    style: currency ? "currency" : "decimal",
+    currency: currency ?? undefined,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+}
+
+export function formatSigned(value: number, suffix = "") {
+  return `${value > 0 ? "+" : ""}${value.toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}${suffix}`;
+}
+
+export function changeTone(value: number) {
+  return value < 0 ? "text-red-500" : "text-emerald-600 dark:text-emerald-500";
+}
+
+export function tickerLabel(symbol: string) {
+  return symbol.endsWith(".NS")
+    ? { ticker: symbol.slice(0, -3), market: "NSE" }
+    : { ticker: symbol.replace("-", ""), market: "Crypto" };
+}
+
+const relativeTime = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+
+export function updatedAgo(iso: string) {
+  return relativeTime.format(
+    Math.round((new Date(iso).getTime() - Date.now()) / 60_000),
+    "minute"
+  );
+}

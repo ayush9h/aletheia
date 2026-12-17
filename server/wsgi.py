@@ -10,6 +10,7 @@ from app.api.analytics import analytics_router
 from app.api.chats import chat_router
 from app.api.connectors import connector_router
 from app.api.health import health_router
+from app.api.markets import markets_router
 from app.api.sessions import session_router
 from app.api.user_settings import user_router
 from app.db_service.db import engine
@@ -115,3 +116,4 @@ app.include_router(connector_router)
 app.include_router(analytics_router)
 app.include_router(agent_router)
 app.include_router(health_router)
+app.include_router(markets_router)

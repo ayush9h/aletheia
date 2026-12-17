@@ -14,9 +14,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // Server-side auth gate, so unauthenticated users never download the chat bundle
-export default async function ChatPage() {
+export default async function ChatPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ session?: string }>;
+}) {
   const session = await auth();
   if (!session?.user) redirect("/");
 
-  return <ChatApp />;
+  const sessionId = Number((await searchParams).session);
+  return <ChatApp initialSessionId={Number.isInteger(sessionId) && sessionId > 0 ? sessionId : undefined} />;
 }

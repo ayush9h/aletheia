@@ -19,11 +19,12 @@ import { useConnectorToast } from "@/features/connectors/hooks/useConnectorToast
 import { useUserPreferences } from "@/features/settings/hooks/useUserPref";
 import Sidebar from "@/features/sidebar/components/sidebar";
 import { userChats } from "@/lib/api/user-data";
+import { BASE_PATH } from "@/lib/site";
 import type { UserPrefProps } from "@/types/user-pref";
 
 const MOBILE_QUERY = "(max-width: 767px)";
 
-export default function ChatApp() {
+export default function ChatApp({ initialSessionId }: { initialSessionId?: number }) {
   const { data: session } = useSession();
   const userId = session?.user?.id;
 
@@ -77,6 +78,13 @@ export default function ChatApp() {
       setSessionStatus("failed");
     }
   }, []);
+
+  // Opens a session picked from the sidebar on another page, then drops it from the URL
+  useEffect(() => {
+    if (!initialSessionId) return;
+    handleSessionSelect(initialSessionId);
+    window.history.replaceState(null, "", `${BASE_PATH}/chat`);
+  }, [initialSessionId, handleSessionSelect]);
 
   const setUserPref = useCallback(
     (value: UserPrefProps) =>

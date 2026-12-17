@@ -18,6 +18,7 @@ import {
   ChevronDownIcon,
   PanelLeftIcon,
   PlugIcon,
+  TrendingUpIcon,
 } from "lucide-react";
 
 import AppTooltip from "@/components/ui/app-tooltip";
@@ -356,6 +357,13 @@ export default function Sidebar({
             icon={<PlugIcon className="h-4 w-4" />}
             onClick={handleOpenConnectors}
             shortcut="Ctrl Shift X"
+          />
+
+          <SidebarAction
+            open={open}
+            label="Finance"
+            icon={<TrendingUpIcon className="h-4 w-4" />}
+            onClick={() => router.push("/finance")}
           />
         </nav>
 
