@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import {
   getMarketMovers,
@@ -9,6 +9,7 @@ import type {
   MarketSummary,
   Markets,
   Movers,
+  Region,
 } from "@/features/finance/types/markets.types";
 
 const REFRESH_MS = 60_000;
@@ -23,6 +24,7 @@ function useLoadable<T>(load: () => Promise<T>, refreshMs?: number) {
 
   useEffect(() => {
     let cancelled = false;
+    setState({ status: "loading" });
     const run = () =>
       load()
         .then((data) => !cancelled && setState({ status: "ready", data }))
@@ -49,10 +51,12 @@ export function useMarkets() {
   return useLoadable<Markets>(getMarkets, REFRESH_MS);
 }
 
-export function useMarketMovers() {
-  return useLoadable<Movers>(getMarketMovers, REFRESH_MS);
+export function useMarketMovers(region: Region) {
+  const load = useCallback(() => getMarketMovers(region), [region]);
+  return useLoadable<Movers>(load, REFRESH_MS);
 }
 
-export function useMarketSummary() {
-  return useLoadable<MarketSummary>(getMarketSummary);
+export function useMarketSummary(region: Region) {
+  const load = useCallback(() => getMarketSummary(region), [region]);
+  return useLoadable<MarketSummary>(load);
 }

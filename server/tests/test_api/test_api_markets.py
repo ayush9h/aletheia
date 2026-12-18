@@ -29,7 +29,7 @@ async def test_get_markets_maps_failure_to_503(_: AsyncMock) -> None:
 @patch("app.api.markets.cached", new_callable=AsyncMock, side_effect=RuntimeError("search down"))
 async def test_get_market_summary_maps_failure_to_503(_: AsyncMock) -> None:
     with pytest.raises(HTTPException) as error:
-        await get_market_summary(None, AsyncMock())
+        await get_market_summary(None, AsyncMock(), "in")
 
     assert error.value.status_code == 503
 
@@ -38,7 +38,15 @@ async def test_get_market_summary_maps_failure_to_503(_: AsyncMock) -> None:
 @patch("app.api.markets.cached", new_callable=AsyncMock, side_effect=RuntimeError("screener down"))
 async def test_get_market_movers_maps_failure_to_503(_: AsyncMock) -> None:
     with pytest.raises(HTTPException) as error:
-        await get_market_movers(None, AsyncMock())
+        await get_market_movers(None, AsyncMock(), "in")
 
     assert error.value.status_code == 503
     assert error.value.detail == "Unable to fetch market movers"
+
+
+@pytest.mark.asyncio
+@patch("app.api.markets.cached", new_callable=AsyncMock, return_value={"headlines": []})
+async def test_get_market_summary_caches_per_region(mock_cached: AsyncMock) -> None:
+    await get_market_summary(None, AsyncMock(), "us")
+
+    assert mock_cached.call_args.args[1] == "markets:summary:us"

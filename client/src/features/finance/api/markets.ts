@@ -3,6 +3,7 @@ import type {
   MarketSummary,
   Markets,
   Movers,
+  Region,
 } from "@/features/finance/types/markets.types";
 
 export async function getMarkets() {
@@ -10,12 +11,16 @@ export async function getMarkets() {
   return data;
 }
 
-export async function getMarketSummary() {
-  const { data } = await api.get<MarketSummary>("/markets/summary");
+export async function getMarketSummary(region: Region) {
+  const { data } = await api.get<MarketSummary>("/markets/summary", {
+    params: { region },
+  });
   return data;
 }
 
-export async function getMarketMovers() {
-  const { data } = await api.get<Movers>("/markets/movers");
+export async function getMarketMovers(region: Region) {
+  const { data } = await api.get<Movers>("/markets/movers", {
+    params: { region },
+  });
   return data;
 }

@@ -64,6 +64,7 @@ export default function FinanceApp() {
         >
           <HamburgerMenuIcon className="size-4" />
         </button>
+
         <FinanceDashboard />
       </main>
     </div>

@@ -2,6 +2,7 @@ export interface Quote {
   symbol: string;
   name: string;
   currency: string | null;
+  logo: string | null;
   price: number;
   change: number;
   change_percent: number;
@@ -15,11 +16,16 @@ export interface Stock extends Quote {
   market_cap: number;
 }
 
-export interface Markets {
+export type Region = "in" | "us";
+
+export interface RegionMarkets {
   market_open: boolean;
-  updated_at: string;
   assets: Asset[];
-  watchlist: Quote[];
+}
+
+export interface Markets {
+  updated_at: string;
+  regions: Record<Region, RegionMarkets>;
   crypto: Quote[];
 }
 

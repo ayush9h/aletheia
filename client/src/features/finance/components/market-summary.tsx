@@ -35,7 +35,7 @@ export default function MarketSummary({ summary }: { summary: Summary }) {
             value={String(index)}
             className="border-stone-200 dark:border-stone-700/50"
           >
-            <AccordionTrigger className="px-5 py-3.5 text-[15px] font-normal text-stone-900 hover:no-underline dark:text-stone-100">
+            <AccordionTrigger className="cursor-pointer px-5 py-3.5 text-[15px] font-normal text-stone-900 hover:no-underline dark:text-stone-100">
               {headline.title}
             </AccordionTrigger>
             <AccordionContent className="space-y-2 px-5 text-[15px] leading-relaxed text-stone-600 dark:text-stone-400">

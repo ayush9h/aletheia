@@ -21,9 +21,11 @@ export function changeTone(value: number) {
 }
 
 export function tickerLabel(symbol: string) {
-  return symbol.endsWith(".NS")
-    ? { ticker: symbol.slice(0, -3), market: "NSE" }
-    : { ticker: symbol.replace("-", ""), market: "Crypto" };
+  if (symbol.endsWith(".NS"))
+    return { ticker: symbol.slice(0, -3), market: "NSE" };
+  if (symbol.endsWith("-USD"))
+    return { ticker: symbol.replace("-", ""), market: "Crypto" };
+  return { ticker: symbol, market: "US" };
 }
 
 const relativeTime = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
