@@ -23,7 +23,7 @@ dependencies = [
     "distro==1.9.0",
     "fastapi==0.128.0",
     "ffmpeg-python==0.2.0",
-    "filelock==3.25.2",
+    "filelock==4.3.0",
     "frozenlist==1.8.0",
     "fsspec==2026.2.0",
     "future==1.0.0",
