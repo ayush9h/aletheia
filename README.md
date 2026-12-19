@@ -26,14 +26,11 @@ The platform supports authenticated chat sessions, personalized assistant behavi
 ## Key Features
 
 - **Real-time response streaming** through Server-Sent Events.
-- **Multi-model chat** using Groq-hosted OpenAI-compatible models.
 - **Agentic orchestration** with LangGraph and ReWOO-style planning.
 - **Persistent conversational memory** using Voyage AI embeddings and Pinecone.
-- **Web search tools** powered by TinyFish.
-- **OAuth authentication** with GitHub and Google through NextAuth/Auth.js.
+- **Web search tools** powered by TinyFish and Langsearch.
 - **Personalized responses** using nicknames, occupations, custom instructions, tone, and memory preferences.
 - **Session management** with history retrieval, pinning, deletion, and bulk cleanup.
-- **PostgreSQL persistence** through SQLModel and NeonDB.
 - **Redis-backed rate limiting** for chat and provider quotas.
 - **LLM observability** through Langfuse and structured application logging.
 

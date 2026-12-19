@@ -13,7 +13,6 @@ export interface inputProps {
   dispatch: React.Dispatch<ChatAction>;
   selectedModel: string;
   setSelectedModel: (model: string) => void;
-  showStarterPrompts?: boolean;
   onFilesSelected?: (files: File[]) => void;
   usage?: UsageResponse | null;
   ghost: boolean;

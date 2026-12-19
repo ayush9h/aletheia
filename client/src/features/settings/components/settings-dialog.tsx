@@ -56,12 +56,12 @@ export function SettingsDialog(settingsProps: SettingsDialogProps) {
 
   return (
     <Dialog open={settingsProps.open} onOpenChange={settingsProps.onOpenChange}>
-      <DialogContent className="font-paragraph h-[85dvh] max-h-[85dvh] w-[calc(100%-1.5rem)] max-w-2xl overflow-hidden border-stone-200 p-0 text-stone-900 dark:border-stone-700/50 dark:bg-stone-800/50 dark:text-stone-100 sm:w-[calc(100%-2rem)]">
+      <DialogContent className="font-paragraph grid-cols-1 h-[85dvh] max-h-[85dvh] w-[calc(100%-1.5rem)] max-w-2xl overflow-hidden border-stone-200 p-0 text-stone-900 dark:border-stone-700/50 dark:bg-stone-800/50 dark:text-stone-100 sm:w-[calc(100%-2rem)]">
         <DialogTitle className="sr-only">Settings</DialogTitle>
 
         <div className="flex h-full min-h-0 flex-col md:flex-row">
           <aside className="shrink-0 border-b border-stone-200 bg-stone-50 dark:border-stone-700/50 dark:bg-stone-950 md:w-52 md:border-b-0 md:border-r md:px-3 md:py-5">
-            <div className="flex gap-1 overflow-x-auto p-3 pr-14 md:flex-col md:gap-0.5 md:overflow-visible md:p-0 md:pr-0">
+            <div className="[&::-webkit-scrollbar]:hidden flex gap-1 overflow-x-auto [scrollbar-width:none] p-3 pr-14 md:flex-col md:gap-0.5 md:overflow-visible md:p-0 md:pr-0">
               {SETTING_SECTIONS.map((section) => {
                 const Icon = section.icon;
                 const isActive = activeSection === section.id;

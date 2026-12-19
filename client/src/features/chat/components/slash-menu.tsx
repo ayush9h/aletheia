@@ -24,7 +24,12 @@ const AGENT_HINTS: Record<string, string> = {
 
 // What each tool can use, so people see the options before picking it
 const AGENT_CAPABILITIES: Record<string, string[]> = {
-  web_search_agent: ["TinyFish", "LangSearch", "Scrape links", "Scrape reports"],
+  web_search_agent: [
+    "TinyFish",
+    "LangSearch",
+    "Scrape links",
+    "Scrape reports",
+  ],
   visualize_agent: [
     "Bar",
     "Horizontal bar",
@@ -61,7 +66,7 @@ export default function SlashMenu({
     <div
       className={cn(
         MENU_CONTENT,
-        "absolute inset-x-0 bottom-full z-20 mb-2 max-h-[50dvh] overflow-y-auto border bg-white dark:bg-stone-900",
+        "absolute inset-x-0 bottom-full z-20 mb-2 max-h-[50dvh] overflow-y-auto border bg-white dark:bg-stone-900"
       )}
     >
       <p className={MENU_LABEL}>Tools</p>
@@ -85,10 +90,10 @@ export default function SlashMenu({
               className={cn(
                 MENU_ITEM,
                 index === activeIndex &&
-                  "bg-stone-100 text-stone-900 dark:bg-stone-800 dark:text-stone-100",
+                  "bg-stone-100 text-stone-900 dark:bg-stone-800 dark:text-stone-100"
               )}
             >
-              <Icon className="h-4 w-4 shrink-0 self-start mt-0.5" />
+              <Icon className="mt-0.5 h-4 w-4 shrink-0 self-start" />
 
               <span className="flex flex-1 flex-col">
                 {agent.label}
@@ -98,7 +103,7 @@ export default function SlashMenu({
                   </span>
                 )}
                 {AGENT_CAPABILITIES[agent.name] && (
-                  <span className="mt-1.5 flex flex-wrap gap-1">
+                  <span className="mt-1.5 hidden flex-wrap gap-1 sm:flex">
                     {AGENT_CAPABILITIES[agent.name].map((capability) => (
                       <span
                         key={capability}

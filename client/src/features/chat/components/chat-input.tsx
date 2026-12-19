@@ -36,7 +36,6 @@ import {
   MENU_SEPARATOR,
 } from "@/lib/menu";
 import { Button } from "@/components/ui/button";
-import StarterPrompts from "@/features/chat/components/starter-prompts";
 
 export default function ChatInput(props: ChatInputProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -407,14 +406,6 @@ export default function ChatInput(props: ChatInputProps) {
           Aletheia can make mistakes. Check important information.
         </p>
       )}
-
-      <StarterPrompts
-        show={props.showStarterPrompts ?? false}
-        onPromptSelect={(prompt) => {
-          props.onChange(prompt);
-          textareaRef.current?.focus();
-        }}
-      />
     </div>
   );
 }

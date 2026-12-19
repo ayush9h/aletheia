@@ -96,7 +96,6 @@ export default function ChatWindow(props: ChatWindowProps) {
               isStreaming={props.isStreaming}
               setSelectedModel={(model) => props.dispatch({ type: "SET_MODEL", payload: model })}
               selectedModel={props.selectedModel}
-              showStarterPrompts={isEmpty && !props.ghost}
               usage={props.usage}
               ghost={props.ghost}
             />
