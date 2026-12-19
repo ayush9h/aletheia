@@ -24,12 +24,7 @@ const AGENT_HINTS: Record<string, string> = {
 
 // What each tool can use, so people see the options before picking it
 const AGENT_CAPABILITIES: Record<string, string[]> = {
-  web_search_agent: [
-    "TinyFish",
-    "LangSearch",
-    "Scrape links",
-    "Scrape reports",
-  ],
+  web_search_agent: ["TinyFish", "LangSearch"],
   visualize_agent: [
     "Bar",
     "Horizontal bar",

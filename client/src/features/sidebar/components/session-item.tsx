@@ -4,6 +4,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
+  DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { DotsVerticalIcon } from "@radix-ui/react-icons";
@@ -131,7 +132,7 @@ export function SessionItem({
                 className={`data-[state=open]:bg-stone-200 data-[state=open]:opacity-100 dark:data-[state=open]:bg-stone-800 dark:data-[state=open]:text-stone-200 ml-auto flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded text-stone-600 opacity-0 transition hover:bg-stone-200 hover:text-stone-800 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-200 dark:focus-visible:ring-stone-600 ${
                   // Touch screens have no hover, so keep it visible with a 44px hit area
                   open
-                    ? "group-hover:opacity-100 relative [@media(hover:none)]:opacity-100 [@media(hover:none)]:after:absolute [@media(hover:none)]:after:-inset-2.5"
+                    ? "[@media(hover:none)]:opacity-100 [@media(hover:none)]:after:absolute [@media(hover:none)]:after:-inset-2.5 relative group-hover:opacity-100"
                     : "pointer-events-none"
                 }`}
               >
@@ -144,29 +145,52 @@ export function SessionItem({
               align="start"
               sideOffset={6}
               className={`${MENU_CONTENT} w-44`}
+              onKeyDown={(e) => {
+                if (e.ctrlKey || e.metaKey || e.altKey) return;
+                const item = e.currentTarget.querySelector<HTMLElement>(
+                  `[data-shortcut="${e.key.toLowerCase()}"]`
+                );
+                if (item) {
+                  e.preventDefault();
+                  item.click();
+                }
+              }}
             >
               <DropdownMenuItem
+                data-shortcut="p"
                 className={MENU_ITEM}
                 onSelect={() => void handlePinSession(s.session_id)}
               >
-                {s.is_pinned ? <PinOff className="size-4" /> : <Pin className="size-4" />}
+                {s.is_pinned ? (
+                  <PinOff className="size-4" />
+                ) : (
+                  <Pin className="size-4" />
+                )}
                 {s.is_pinned ? "Unpin" : "Pin"}
+                <DropdownMenuShortcut>P</DropdownMenuShortcut>
               </DropdownMenuItem>
 
-              <DropdownMenuItem className={MENU_ITEM} onSelect={startEditing}>
+              <DropdownMenuItem
+                data-shortcut="r"
+                className={MENU_ITEM}
+                onSelect={startEditing}
+              >
                 <Pen className="size-4" />
                 Rename
+                <DropdownMenuShortcut>R</DropdownMenuShortcut>
               </DropdownMenuItem>
 
               <DropdownMenuSeparator className={MENU_SEPARATOR} />
 
               <DropdownMenuItem
+                data-shortcut="d"
                 variant="destructive"
                 className={MENU_ITEM_DANGER}
                 onSelect={() => void handleDeleteSession(s.session_id)}
               >
                 <Trash2 className="size-4" />
                 Delete
+                <DropdownMenuShortcut>D</DropdownMenuShortcut>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
