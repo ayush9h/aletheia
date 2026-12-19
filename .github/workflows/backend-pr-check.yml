@@ -47,6 +47,9 @@ jobs:
       FINANCE_MCP_URL: "https://example.com/mcp"
       FINANCE_MCP_TOKEN: "test-finance-mcp-token"
 
+      LANGSEARCH_RPM: "1000"
+      LANGSEARCH_API_KEY: "test-langsearch"
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
