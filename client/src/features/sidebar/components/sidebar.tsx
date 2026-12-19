@@ -48,16 +48,25 @@ import type { Session } from "@/types/user-message";
 import type { UserPrefProps } from "@/types/user-pref";
 
 import { buildSidebarRows } from "@/features/sidebar/utils/sidebar-utils";
-import type { SortOrder, SidebarRow } from "@/features/sidebar/types/sidebar.types";
+import type {
+  SortOrder,
+  SidebarRow,
+} from "@/features/sidebar/types/sidebar.types";
 import { toast } from "sonner";
 
 // Dialogs load on demand, keeping cmdk and connectors out of the initial bundle
 const SessionSearchDialog = dynamic(() =>
-  import("@/features/sidebar/components/session-search-dialog").then((m) => m.SessionSearchDialog),
+  import("@/features/sidebar/components/session-search-dialog").then(
+    (m) => m.SessionSearchDialog
+  )
 );
-const ConnectorsDialog = dynamic(() => import("@/features/connectors/components/connector-dialog"));
+const ConnectorsDialog = dynamic(
+  () => import("@/features/connectors/components/connector-dialog")
+);
 
-const LIST_COMPONENTS = { Footer: () => <div className="h-2" aria-hidden="true" /> };
+const LIST_COMPONENTS = {
+  Footer: () => <div className="h-2" aria-hidden="true" />,
+};
 
 interface SidebarProps {
   open: boolean;
@@ -99,13 +108,21 @@ function SidebarAction({
         event.stopPropagation();
         onClick?.();
       }}
-      className={`group flex w-full items-center gap-3 rounded-lg px-3 py-1.5 transition-colors duration-150 ${disabled ? "cursor-not-allowed text-stone-400 dark:text-stone-600" : "cursor-pointer text-stone-800 hover:bg-stone-200/60 dark:text-stone-200 dark:hover:bg-stone-800"}`}
+      className={`group flex w-full items-center gap-3 rounded-lg px-3 py-1.5 transition-colors duration-150 ${
+        disabled
+          ? "cursor-not-allowed text-stone-400 dark:text-stone-600"
+          : "cursor-pointer text-stone-800 hover:bg-stone-200/60 dark:text-stone-200 dark:hover:bg-stone-800"
+      }`}
     >
       <span className="flex h-4 w-4 shrink-0 items-center justify-center">
         {icon}
       </span>
 
-      <span className={`overflow-hidden whitespace-nowrap ${open ? "animate-sidebar-in max-w-[10rem]" : "max-w-0 opacity-0"}`}>
+      <span
+        className={`overflow-hidden whitespace-nowrap ${
+          open ? "animate-sidebar-in max-w-[10rem]" : "max-w-0 opacity-0"
+        }`}
+      >
         {label}
       </span>
 
@@ -129,7 +146,13 @@ function SidebarAction({
 
   return (
     <AppTooltip
-      label={disabled ? disabledLabel ?? label : shortcut ? `${label} (${shortcut})` : label}
+      label={
+        disabled
+          ? disabledLabel ?? label
+          : shortcut
+          ? `${label} (${shortcut})`
+          : label
+      }
     >
       {button}
     </AppTooltip>
@@ -163,7 +186,7 @@ export default function Sidebar({
   const handleDeleteSession = useChatSession(
     auth?.user?.id,
     dispatch,
-    selectedSessionId,
+    selectedSessionId
   );
 
   const handleRenameSession = useCallback(
@@ -211,7 +234,9 @@ export default function Sidebar({
           type: "SET_SESSIONS",
           payload: data,
         });
-        const pinned = data.find((s: Session) => s.session_id === sessionId)?.is_pinned;
+        const pinned = data.find(
+          (s: Session) => s.session_id === sessionId
+        )?.is_pinned;
         toast.success(pinned ? "Chat pinned" : "Chat unpinned");
       } catch (error) {
         console.error("Unable to update session pin state", {
@@ -221,12 +246,12 @@ export default function Sidebar({
         toast.error("Couldn't update the pin. Try again.");
       }
     },
-    [auth?.user?.id, dispatch],
+    [auth?.user?.id, dispatch]
   );
 
   const sessionRows = useMemo<SidebarRow[]>(
     () => buildSidebarRows(sessions, sortOrder, expandedSections),
-    [sessions, sortOrder, expandedSections],
+    [sessions, sortOrder, expandedSections]
   );
 
   const handleNewChat = useCallback(() => {
@@ -239,7 +264,7 @@ export default function Sidebar({
       type: "SET_MESSAGES",
       payload: [],
     });
-    router.push("/chat")
+    router.push("/chat");
     if (window.matchMedia("(max-width: 767px)").matches) onToggle(false);
   }, [dispatch, router, onToggle]);
 
@@ -249,11 +274,15 @@ export default function Sidebar({
       if (!event.metaKey && !event.ctrlKey) return;
       const key = event.key.toLowerCase();
       const action =
-        !event.shiftKey && key === "k" ? () => setSearchOpen((current) => !current)
-        : !event.shiftKey && key === "b" ? () => onToggle(!open)
-        : event.shiftKey && key === "o" ? handleNewChat
-        : event.shiftKey && key === "x" ? () => setConnectorsOpen((current) => !current)
-        : null;
+        !event.shiftKey && key === "k"
+          ? () => setSearchOpen((current) => !current)
+          : !event.shiftKey && key === "b"
+          ? () => onToggle(!open)
+          : event.shiftKey && key === "o"
+          ? handleNewChat
+          : event.shiftKey && key === "x"
+          ? () => setConnectorsOpen((current) => !current)
+          : null;
       if (!action) return;
       event.preventDefault();
       action();
@@ -277,13 +306,17 @@ export default function Sidebar({
         <button
           type="button"
           aria-label="Close sidebar"
-          className="fixed inset-0 z-40 hidden cursor-default bg-black/40 backdrop-blur-md max-md:block"
+          className="max-md:block fixed inset-0 z-40 hidden cursor-default bg-black/40 backdrop-blur-md"
           onClick={() => onToggle(false)}
         />
       )}
       <aside
         aria-label="Chat sidebar"
-        className={`font-paragraph flex h-full shrink-0 flex-col overflow-hidden border-r border-stone-200 bg-stone-100/20 px-3 py-3 text-[15px] text-stone-800 transition-transform duration-300 ease-in-out dark:border-stone-700/50 dark:bg-stone-800/50 dark:text-stone-200 max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-50 max-md:w-64 max-md:bg-white max-md:shadow-2xl dark:max-md:bg-stone-900 ${open ? "w-64 translate-x-0" : "w-16 cursor-col-resize max-md:-translate-x-full "}`}
+        className={`font-paragraph max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-50 max-md:w-64 max-md:bg-white max-md:shadow-2xl dark:max-md:bg-stone-900 flex h-full shrink-0 flex-col overflow-hidden border-r border-stone-200 bg-stone-100/20 px-3 py-3 text-[15px] text-stone-800 transition-transform duration-300 ease-in-out dark:border-stone-700/50 dark:bg-stone-800/50 dark:text-stone-200 ${
+          open
+            ? "w-64 translate-x-0"
+            : "max-md:-translate-x-full w-16 cursor-col-resize "
+        }`}
         onClick={() => {
           if (!open) {
             onToggle(true);
@@ -424,10 +457,7 @@ export default function Sidebar({
                 itemContent={(_, row) => {
                   if (row.type === "section") {
                     return (
-                      <AccordionItem
-                        value={row.id}
-                        className="border-none"
-                      >
+                      <AccordionItem value={row.id} className="border-none">
                         <AccordionTrigger className="[&>svg:last-child]:hidden group w-fit flex-none justify-start gap-1.5 px-3 py-2 text-xs leading-none text-stone-600 hover:no-underline dark:text-stone-400">
                           <span>{row.label}</span>
 

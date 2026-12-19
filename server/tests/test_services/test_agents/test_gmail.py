@@ -71,7 +71,7 @@ async def test_client_refreshes_expired_token() -> None:
     client = GmailClient(connector(token_expires_at=datetime.utcnow()), session)
 
     with patch(
-        "app.services.agents.gmail.client.httpx.AsyncClient",
+        "app.services.agents.google_client.httpx.AsyncClient",
         return_value=mock_http({"access_token": "new-token", "expires_in": 3600}),
     ):
         assert await client.access_token() == "new-token"
@@ -86,7 +86,7 @@ async def test_client_marks_reauth_when_refresh_rejected() -> None:
     client = GmailClient(connector(token_expires_at=datetime.utcnow()), session)
 
     with patch(
-        "app.services.agents.gmail.client.httpx.AsyncClient",
+        "app.services.agents.google_client.httpx.AsyncClient",
         return_value=mock_http({"error": "invalid_grant"}, status_code=400),
     ):
         with pytest.raises(ValueError, match="Reconnect Gmail"):
@@ -101,7 +101,7 @@ async def test_client_send_builds_raw_message() -> None:
     client = GmailClient(fresh, AsyncMock())
     http = mock_http({"id": "sent-1"})
 
-    with patch("app.services.agents.gmail.client.httpx.AsyncClient", return_value=http):
+    with patch("app.services.agents.google_client.httpx.AsyncClient", return_value=http):
         assert await client.send("a@b.com", "Hello", "Body text") == {"id": "sent-1"}
 
     raw = http.request.call_args.kwargs["json"]["raw"]

@@ -61,7 +61,7 @@ export function SettingsDialog(settingsProps: SettingsDialogProps) {
 
         <div className="flex h-full min-h-0 flex-col md:flex-row">
           <aside className="shrink-0 border-b border-stone-200 bg-stone-50 dark:border-stone-700/50 dark:bg-stone-950 md:w-52 md:border-b-0 md:border-r md:px-3 md:py-5">
-            <div className="flex gap-1 overflow-x-auto p-3 md:flex-col md:gap-0.5 md:overflow-visible md:p-0">
+            <div className="flex gap-1 overflow-x-auto p-3 pr-14 md:flex-col md:gap-0.5 md:overflow-visible md:p-0 md:pr-0">
               {SETTING_SECTIONS.map((section) => {
                 const Icon = section.icon;
                 const isActive = activeSection === section.id;

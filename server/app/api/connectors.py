@@ -62,6 +62,36 @@ async def store_gmail_connector(
 
 
 @connector_router.post(
+    "/google_calendar",
+    tags=["connectors"],
+    description="Store or update a user's Google Calendar connector",
+)
+async def store_google_calendar_connector(
+    payload: GmailConnectorRequest,
+    x_connector_secret: str | None = Header(default=None),
+    session: AsyncSession = Depends(get_session),
+):
+    return await store_connector(
+        "google_calendar", "Google Calendar", payload, x_connector_secret, session
+    )
+
+
+@connector_router.post(
+    "/google_drive",
+    tags=["connectors"],
+    description="Store or update a user's Google Drive connector",
+)
+async def store_google_drive_connector(
+    payload: GmailConnectorRequest,
+    x_connector_secret: str | None = Header(default=None),
+    session: AsyncSession = Depends(get_session),
+):
+    return await store_connector(
+        "google_drive", "Google Drive", payload, x_connector_secret, session
+    )
+
+
+@connector_router.post(
     "/gmail/send",
     tags=["connectors"],
     description="Send an email the user confirmed in the chat",

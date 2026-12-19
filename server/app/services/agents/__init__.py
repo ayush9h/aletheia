@@ -7,6 +7,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from .github.agent import create_github_agent
 from .gmail.agent import create_gmail_agent
+from .google_calendar.agent import create_calendar_agent
+from .google_drive.agent import create_drive_agent
 from .slack.agent import create_slack_agent
 from .visualize.agent import create_visualize_agent
 from .web_search.agent import create_web_search_agent
@@ -68,6 +70,32 @@ AGENT_REGISTRY: dict[str, AgentSpec] = {
                 "email by itself."
             ),
             factory=lambda ctx: create_gmail_agent(
+                llm=ctx.llm, session=ctx.session, user_id=ctx.user_id
+            ),
+        ),
+        AgentSpec(
+            name="calendar_agent",
+            label="Google Calendar",
+            selectable=False,
+            description=(
+                "Works with the user's connected Google Calendar. "
+                "Can list and search upcoming events, check free time, "
+                "and add events the user asks to schedule."
+            ),
+            factory=lambda ctx: create_calendar_agent(
+                llm=ctx.llm, session=ctx.session, user_id=ctx.user_id
+            ),
+        ),
+        AgentSpec(
+            name="drive_agent",
+            label="Google Drive",
+            selectable=False,
+            description=(
+                "Reads the user's connected Google Drive. "
+                "Can search files and read Google Docs, Sheets, Slides "
+                "and text files to answer questions about them."
+            ),
+            factory=lambda ctx: create_drive_agent(
                 llm=ctx.llm, session=ctx.session, user_id=ctx.user_id
             ),
         ),

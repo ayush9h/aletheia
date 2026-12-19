@@ -28,7 +28,8 @@ class Step(BaseModel):
         default=None,
         description=(
             "Name of the specialist agent to execute, such as "
-            "github_agent, slack_agent, gmail_agent or web_search_agent. "
+            "github_agent, slack_agent, gmail_agent, calendar_agent, drive_agent "
+            "or web_search_agent. "
             "Null when no agent is required."
         ),
     )

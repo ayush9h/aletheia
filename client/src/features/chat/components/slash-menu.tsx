@@ -22,6 +22,23 @@ const AGENT_HINTS: Record<string, string> = {
   visualize_agent: "Turn data into a chart",
 };
 
+// What each tool can use, so people see the options before picking it
+const AGENT_CAPABILITIES: Record<string, string[]> = {
+  web_search_agent: ["TinyFish", "LangSearch", "Scrape links", "Scrape reports"],
+  visualize_agent: [
+    "Bar",
+    "Horizontal bar",
+    "Stacked bar",
+    "Line",
+    "Area",
+    "Stacked area",
+    "Pie",
+    "Donut",
+    "Scatter",
+    "Radar",
+  ],
+};
+
 export const SLASH_MENU_ID = "chat-slash-menu";
 
 type SlashMenuProps = {
@@ -44,7 +61,7 @@ export default function SlashMenu({
     <div
       className={cn(
         MENU_CONTENT,
-        "absolute inset-x-0 bottom-full z-20 mb-2 border bg-white dark:bg-stone-900",
+        "absolute inset-x-0 bottom-full z-20 mb-2 max-h-[50dvh] overflow-y-auto border bg-white dark:bg-stone-900",
       )}
     >
       <p className={MENU_LABEL}>Tools</p>
@@ -78,6 +95,18 @@ export default function SlashMenu({
                 {AGENT_HINTS[agent.name] && (
                   <span className="text-xs text-stone-500 dark:text-stone-400">
                     {AGENT_HINTS[agent.name]}
+                  </span>
+                )}
+                {AGENT_CAPABILITIES[agent.name] && (
+                  <span className="mt-1.5 flex flex-wrap gap-1">
+                    {AGENT_CAPABILITIES[agent.name].map((capability) => (
+                      <span
+                        key={capability}
+                        className="rounded-full bg-stone-100 px-2 py-0.5 text-[11px] leading-4 text-stone-600 dark:bg-stone-800 dark:text-stone-300"
+                      >
+                        {capability}
+                      </span>
+                    ))}
                   </span>
                 )}
               </span>
