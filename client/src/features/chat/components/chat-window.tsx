@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { GhostIntro } from "@/features/chat/components/ghost-mode";
 import MessageList from "@/features/chat/components/message-list";
 import GreetingWindow from "@/features/chat/components/greeting-window";
+import MemoryNudge from "@/features/chat/components/memory-nudge";
 import ChatInput from "@/features/chat/components/chat-input";
 
 import { useAutoScroll } from "@/features/chat/hooks/useAutoScroll";
@@ -75,7 +76,10 @@ export default function ChatWindow(props: ChatWindowProps) {
             {props.ghost ? (
               <GhostIntro />
             ) : (
-              <GreetingWindow userName={props.userName} />
+              <>
+                <GreetingWindow userName={props.userName} />
+                <MemoryNudge userPref={props.userPref} dispatch={props.dispatch} />
+              </>
             )}
           </div>
         )}
