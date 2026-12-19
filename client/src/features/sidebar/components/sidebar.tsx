@@ -282,6 +282,8 @@ export default function Sidebar({
           ? handleNewChat
           : event.shiftKey && key === "x"
           ? () => setConnectorsOpen((current) => !current)
+          : event.shiftKey && key === "f"
+          ? () => router.push("/finance")
           : null;
       if (!action) return;
       event.preventDefault();
@@ -290,7 +292,7 @@ export default function Sidebar({
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [open, onToggle, handleNewChat]);
+  }, [open, onToggle, handleNewChat, router]);
 
   const handleOpenSearch = useCallback(() => {
     setSearchOpen(true);
@@ -397,6 +399,7 @@ export default function Sidebar({
             label="Finance"
             icon={<TrendingUpIcon className="h-4 w-4" />}
             onClick={() => router.push("/finance")}
+            shortcut="Ctrl Shift F"
           />
         </nav>
 

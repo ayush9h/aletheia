@@ -56,17 +56,20 @@ export default function MemoryNudge({ userPref, dispatch }: MemoryNudgeProps) {
 
   return (
     <div className="font-paragraph mx-auto mt-3 flex max-w-md items-center gap-2 rounded-full border border-stone-200 bg-white/70 py-1 pl-3 pr-1 text-left text-xs text-stone-600 dark:border-stone-700/60 dark:bg-stone-900/60 dark:text-stone-300">
-      <Brain aria-hidden="true" className="size-3.5 shrink-0 text-brand-600 dark:text-brand-400" />
+      <Brain
+        aria-hidden="true"
+        className="size-3.5 text-brand-600 dark:text-brand-400 shrink-0"
+      />
 
       <span className="min-w-0 flex-1">
-        Turn on memory so Aletheia remembers you across chats.
+        Turn on memory so Aletheia remembers.
       </span>
 
       <button
         type="button"
         onClick={turnOn}
         disabled={saving}
-        className="shrink-0 cursor-pointer rounded-full px-2.5 py-1 font-medium text-brand-700 transition-colors hover:bg-brand-100 disabled:cursor-wait disabled:opacity-60 dark:text-brand-400 dark:hover:bg-brand-950/50"
+        className="text-brand-700 hover:bg-brand-100 dark:text-brand-400 dark:hover:bg-brand-950/50 shrink-0 cursor-pointer rounded-full px-2.5 py-1 font-medium transition-colors disabled:cursor-wait disabled:opacity-60"
       >
         Turn on
       </button>
@@ -75,7 +78,7 @@ export default function MemoryNudge({ userPref, dispatch }: MemoryNudgeProps) {
         type="button"
         onClick={dismiss}
         aria-label="Dismiss memory suggestion"
-        className="relative flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-stone-400 transition-colors after:absolute after:-inset-2.5 hover:bg-stone-100 hover:text-stone-600 dark:text-stone-500 dark:hover:bg-stone-800 dark:hover:text-stone-300"
+        className="size-6 relative flex shrink-0 cursor-pointer items-center justify-center rounded-full text-stone-400 transition-colors after:absolute after:-inset-2.5 hover:bg-stone-100 hover:text-stone-600 dark:text-stone-500 dark:hover:bg-stone-800 dark:hover:text-stone-300"
       >
         <X className="size-3.5" />
       </button>
