@@ -16,9 +16,7 @@ TOKEN_URL = "https://oauth2.googleapis.com/token"
 NOT_CONNECTED_MESSAGE = (
     "Gmail isn't connected. Connect it from Connectors in the sidebar, then ask again."
 )
-REAUTH_MESSAGE = (
-    "Gmail access expired. Reconnect Gmail from Connectors in the sidebar, then ask again."
-)
+REAUTH_MESSAGE = "Gmail access expired. Reconnect Gmail from Connectors in the sidebar, then ask again."
 
 
 class GmailClient:

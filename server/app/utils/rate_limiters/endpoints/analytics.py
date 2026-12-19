@@ -1,8 +1,8 @@
 from fastapi import Depends, HTTPException, status
 from throttled.asyncio import RateLimiterType, Throttled, store
 
-from app.utils.core.security import current_user_id
 from app.utils.config import settings
+from app.utils.core.security import current_user_id
 
 ANALYTICS_RATE_LIMIT = "60/m"
 

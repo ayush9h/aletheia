@@ -16,7 +16,11 @@ async def test_get_markets_returns_cached_data(mock_cached: AsyncMock) -> None:
 
 
 @pytest.mark.asyncio
-@patch("app.api.markets.cached", new_callable=AsyncMock, side_effect=RuntimeError("yahoo down"))
+@patch(
+    "app.api.markets.cached",
+    new_callable=AsyncMock,
+    side_effect=RuntimeError("yahoo down"),
+)
 async def test_get_markets_maps_failure_to_503(_: AsyncMock) -> None:
     with pytest.raises(HTTPException) as error:
         await get_markets(None, AsyncMock())
@@ -26,7 +30,11 @@ async def test_get_markets_maps_failure_to_503(_: AsyncMock) -> None:
 
 
 @pytest.mark.asyncio
-@patch("app.api.markets.cached", new_callable=AsyncMock, side_effect=RuntimeError("search down"))
+@patch(
+    "app.api.markets.cached",
+    new_callable=AsyncMock,
+    side_effect=RuntimeError("search down"),
+)
 async def test_get_market_summary_maps_failure_to_503(_: AsyncMock) -> None:
     with pytest.raises(HTTPException) as error:
         await get_market_summary(None, AsyncMock(), "in")
@@ -35,7 +43,11 @@ async def test_get_market_summary_maps_failure_to_503(_: AsyncMock) -> None:
 
 
 @pytest.mark.asyncio
-@patch("app.api.markets.cached", new_callable=AsyncMock, side_effect=RuntimeError("screener down"))
+@patch(
+    "app.api.markets.cached",
+    new_callable=AsyncMock,
+    side_effect=RuntimeError("screener down"),
+)
 async def test_get_market_movers_maps_failure_to_503(_: AsyncMock) -> None:
     with pytest.raises(HTTPException) as error:
         await get_market_movers(None, AsyncMock(), "in")

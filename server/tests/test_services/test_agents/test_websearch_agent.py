@@ -1,8 +1,11 @@
 from unittest.mock import MagicMock, patch
 
 from app.services.agents.web_search.agent import create_web_search_agent
-from app.services.agents.web_search.tools import (scrape_links, scrape_reports,
-                                                  tinyfish_web_search)
+from app.services.agents.web_search.tools import (
+    scrape_links,
+    scrape_reports,
+    web_search,
+)
 
 
 @patch("app.services.agents.web_search.agent.create_agent")
@@ -21,7 +24,7 @@ def test_create_web_search_agent(mock_create_agent: MagicMock) -> None:
 
     assert kwargs["model"] is llm
     assert kwargs["tools"] == [
-        tinyfish_web_search,
+        web_search,
         scrape_links,
         scrape_reports,
     ]

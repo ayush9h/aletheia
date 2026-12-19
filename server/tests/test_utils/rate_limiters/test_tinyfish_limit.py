@@ -1,9 +1,13 @@
 import pytest
 
 from app.utils.rate_limiters.core import RateLimitPolicy
-from app.utils.rate_limiters.tinyfish import (TinyFishGuard, TinyFishLimit,
-                                            TinyFishLimitExceeded,
-                                            get_tinyfish_guard, set_tinyfish_guard)
+from app.utils.rate_limiters.tinyfish import (
+    TinyFishGuard,
+    TinyFishLimit,
+    TinyFishLimitExceeded,
+    get_tinyfish_guard,
+    set_tinyfish_guard,
+)
 
 
 class MockDecision:

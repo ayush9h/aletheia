@@ -7,9 +7,7 @@ from app.db_service.models import UserConnectors
 NOT_CONNECTED_MESSAGE = (
     "GitHub isn't connected. Connect it from Connectors in the sidebar, then ask again."
 )
-REAUTH_MESSAGE = (
-    "GitHub access expired. Reconnect GitHub from Connectors in the sidebar, then ask again."
-)
+REAUTH_MESSAGE = "GitHub access expired. Reconnect GitHub from Connectors in the sidebar, then ask again."
 
 
 class GitHubClient:

@@ -3,8 +3,10 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from app.services.agents.web_search.tools.scrape_links import (scrape_links,
-                                                               scrape_reports)
+from app.services.agents.web_search.tools.scrape_links import (
+    scrape_links,
+    scrape_reports,
+)
 from app.utils.config import settings
 
 MODULE = "app.services.agents.web_search.tools.scrape_links"

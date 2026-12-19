@@ -8,8 +8,7 @@ from app.prompts.workflows.planner_prompt import planner_prompt_parser
 from app.schemas.workflows.planner_schema import Plan, Step
 from app.services.agent_state import AgentState
 from app.services.agents import AGENT_REGISTRY
-from app.services.workflows.planner.action_tree import (build_tree, decide,
-                                                        renumber)
+from app.services.workflows.planner.action_tree import build_tree, decide, renumber
 from app.services.workflows.planner.sampling import pick_option, sample_plans
 
 logger = structlog.get_logger(__name__)

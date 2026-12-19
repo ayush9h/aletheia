@@ -4,12 +4,14 @@ from sqlalchemy.exc import DatabaseError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import select
 
-from app.utils.core.security import current_user_id
 from app.db_service.db import get_session
 from app.db_service.models import UserPrefs
 from app.schemas.user_pref import UserPref
+from app.utils.core.security import current_user_id
 from app.utils.rate_limiters.endpoints.user_preferences import (
-    user_preferences_read_rate_limit, user_preferences_write_rate_limit)
+    user_preferences_read_rate_limit,
+    user_preferences_write_rate_limit,
+)
 
 logger = structlog.get_logger(__name__)
 

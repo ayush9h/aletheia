@@ -1,17 +1,19 @@
 from langchain.agents import create_agent
-from langchain.agents.middleware import (ModelFallbackMiddleware,
-                                         ToolCallLimitMiddleware)
+from langchain.agents.middleware import ModelFallbackMiddleware, ToolCallLimitMiddleware
 
+from app.services.agents.web_search.tools import (
+    scrape_links,
+    scrape_reports,
+    web_search,
+)
 from app.services.gemini import gemini_llm
-from app.services.agents.web_search.tools import (scrape_links, scrape_reports,
-                                                  tinyfish_web_search)
 
 
 def create_web_search_agent(llm):
     return create_agent(
         model=llm,
         tools=[
-            tinyfish_web_search,
+            web_search,
             scrape_links,
             scrape_reports,
         ],

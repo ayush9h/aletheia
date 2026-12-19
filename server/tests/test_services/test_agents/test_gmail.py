@@ -58,7 +58,10 @@ def test_extract_text_prefers_plain_part() -> None:
 
 
 def test_extract_text_falls_back_to_html() -> None:
-    payload = {"mimeType": "text/html", "body": {"data": b64("<p>Hello <b>you</b></p>")}}
+    payload = {
+        "mimeType": "text/html",
+        "body": {"data": b64("<p>Hello <b>you</b></p>")},
+    }
     assert extract_text(payload) == "Hello you"
 
 
@@ -109,7 +112,12 @@ async def test_client_send_builds_raw_message() -> None:
 
 
 def draft_call(args: dict) -> dict:
-    return {"name": "gmail_draft_email", "args": args, "id": "call-1", "type": "tool_call"}
+    return {
+        "name": "gmail_draft_email",
+        "args": args,
+        "id": "call-1",
+        "type": "tool_call",
+    }
 
 
 @pytest.mark.asyncio
@@ -163,7 +171,9 @@ async def test_search_tool_returns_compact_emails() -> None:
         "app.services.agents.gmail.tools.emails.get_gmail_client",
         new=AsyncMock(return_value=client),
     ):
-        result = json.loads(await tools["gmail_search_emails"].ainvoke({"query": "lunch"}))
+        result = json.loads(
+            await tools["gmail_search_emails"].ainvoke({"query": "lunch"})
+        )
 
     assert result["emails"] == [{"id": "m1", "Subject": "Lunch", "snippet": "See you"}]
 
@@ -183,7 +193,9 @@ async def test_send_endpoint_requires_secret() -> None:
 
     with patch("app.api.connectors.settings.CONNECTOR_SECRET", "secret"):
         with pytest.raises(HTTPException) as exc_info:
-            await send_gmail(payload=payload, x_connector_secret="wrong", session=AsyncMock())
+            await send_gmail(
+                payload=payload, x_connector_secret="wrong", session=AsyncMock()
+            )
 
     assert exc_info.value.status_code == 401
 
@@ -200,6 +212,8 @@ async def test_send_endpoint_reports_disconnected_gmail() -> None:
         ),
     ):
         with pytest.raises(HTTPException) as exc_info:
-            await send_gmail(payload=payload, x_connector_secret="secret", session=AsyncMock())
+            await send_gmail(
+                payload=payload, x_connector_secret="secret", session=AsyncMock()
+            )
 
     assert exc_info.value.status_code == 409

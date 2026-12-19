@@ -6,10 +6,10 @@ from sqlalchemy.exc import DatabaseError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import delete, select
 
-from app.utils.core.security import current_user_id
 from app.db_service.db import get_session
 from app.db_service.models import UserChats, UserSessions
 from app.schemas.session_schema import RenameSessionRequest
+from app.utils.core.security import current_user_id
 from app.utils.rate_limiters.endpoints.sessions import session_rate_limit
 
 logger = structlog.get_logger(__name__)

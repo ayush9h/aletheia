@@ -1,10 +1,8 @@
 from langchain.agents import create_agent
-from langchain.agents.middleware import (ModelFallbackMiddleware,
-                                         ToolCallLimitMiddleware)
+from langchain.agents.middleware import ModelFallbackMiddleware, ToolCallLimitMiddleware
 
+from app.services.agents.slack.tools import create_channel_tools, create_message_tools
 from app.services.gemini import gemini_llm
-from app.services.agents.slack.tools import (create_channel_tools,
-                                             create_message_tools)
 
 
 def create_slack_agent(

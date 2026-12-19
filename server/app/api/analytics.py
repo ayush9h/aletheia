@@ -7,11 +7,11 @@ from sqlalchemy.exc import DatabaseError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import select
 
-from app.utils.core.security import current_user_id
 from app.db_service.db import get_session
 from app.db_service.models import UserChats, UserSessions
 from app.services.token_usage import get_tokens_used
 from app.utils.config import settings
+from app.utils.core.security import current_user_id
 from app.utils.rate_limiters.endpoints.analytics import analytics_rate_limit
 
 logger = structlog.get_logger(__name__)

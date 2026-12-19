@@ -3,10 +3,12 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 from langchain_core.messages import HumanMessage
 
-from app.services.workflows.memory_retrieval import (memory_retrieve,
-                                                     memory_store,
-                                                     route_memory_retrieve,
-                                                     route_memory_store)
+from app.services.workflows.memory_retrieval import (
+    memory_retrieve,
+    memory_store,
+    route_memory_retrieve,
+    route_memory_store,
+)
 
 
 @patch("app.services.workflows.memory_retrieval.MemoryManager")

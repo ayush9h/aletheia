@@ -114,6 +114,9 @@ def create_email_tools(session, user_id: str):
             )
 
         draft = {"to": to, "subject": " ".join(subject.split()), "body": body}
-        return "Draft shown to the user for confirmation. It has NOT been sent yet.", draft
+        return (
+            "Draft shown to the user for confirmation. It has NOT been sent yet.",
+            draft,
+        )
 
     return [gmail_search_emails, gmail_read_email, gmail_draft_email]

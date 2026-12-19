@@ -4,9 +4,15 @@ import structlog
 from fastapi import APIRouter, Depends, HTTPException
 from redis.asyncio import Redis
 
-from app.services.markets import (QUOTES_TTL_SECONDS, SUMMARY_TTL_SECONDS,
-                                  Region, cached, load_markets, load_movers,
-                                  load_summary)
+from app.services.markets import (
+    QUOTES_TTL_SECONDS,
+    SUMMARY_TTL_SECONDS,
+    Region,
+    cached,
+    load_markets,
+    load_movers,
+    load_summary,
+)
 from app.utils.core.dependencies import get_redis
 from app.utils.rate_limiters.endpoints.markets import markets_rate_limit
 
@@ -28,7 +34,9 @@ async def get_markets(
         return await cached(redis, "markets:quotes", QUOTES_TTL_SECONDS, load_markets)
     except Exception as e:
         logger.exception("Failed to fetch market quotes")
-        raise HTTPException(status_code=503, detail="Unable to fetch market data") from e
+        raise HTTPException(
+            status_code=503, detail="Unable to fetch market data"
+        ) from e
 
 
 @markets_router.get(
@@ -42,10 +50,17 @@ async def get_market_movers(
     region: Region = "in",
 ):
     try:
-        return await cached(redis, f"markets:movers:{region}", QUOTES_TTL_SECONDS, partial(load_movers, region))
+        return await cached(
+            redis,
+            f"markets:movers:{region}",
+            QUOTES_TTL_SECONDS,
+            partial(load_movers, region),
+        )
     except Exception as e:
         logger.exception("Failed to fetch market movers")
-        raise HTTPException(status_code=503, detail="Unable to fetch market movers") from e
+        raise HTTPException(
+            status_code=503, detail="Unable to fetch market movers"
+        ) from e
 
 
 @markets_router.get(
@@ -59,7 +74,14 @@ async def get_market_summary(
     region: Region = "in",
 ):
     try:
-        return await cached(redis, f"markets:summary:{region}", SUMMARY_TTL_SECONDS, partial(load_summary, region))
+        return await cached(
+            redis,
+            f"markets:summary:{region}",
+            SUMMARY_TTL_SECONDS,
+            partial(load_summary, region),
+        )
     except Exception as e:
         logger.exception("Failed to fetch market summary")
-        raise HTTPException(status_code=503, detail="Unable to fetch market summary") from e
+        raise HTTPException(
+            status_code=503, detail="Unable to fetch market summary"
+        ) from e

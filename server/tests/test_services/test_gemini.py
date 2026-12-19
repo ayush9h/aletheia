@@ -2,8 +2,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from app.services.gemini import (GeminiFreeTierLimiter,
-                                 GeminiRateLimitExceeded)
+from app.services.gemini import GeminiFreeTierLimiter, GeminiRateLimitExceeded
 from app.utils.rate_limiters.core import RateLimitDecision
 
 

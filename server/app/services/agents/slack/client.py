@@ -7,9 +7,7 @@ from app.db_service.models import UserConnectors
 NOT_CONNECTED_MESSAGE = (
     "Slack isn't connected. Connect it from Connectors in the sidebar, then ask again."
 )
-REAUTH_MESSAGE = (
-    "Slack access expired. Reconnect Slack from Connectors in the sidebar, then ask again."
-)
+REAUTH_MESSAGE = "Slack access expired. Reconnect Slack from Connectors in the sidebar, then ask again."
 
 REAUTH_ERRORS = {"invalid_auth", "token_revoked", "token_expired", "account_inactive"}
 

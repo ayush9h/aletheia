@@ -6,8 +6,7 @@ from langchain.tools import tool
 
 from app.services.agents.web_search.schema import WebSearchSchema
 from app.utils.config import settings
-from app.utils.rate_limiters.tinyfish import (TinyFishLimitExceeded,
-                                              get_tinyfish_guard)
+from app.utils.rate_limiters.tinyfish import TinyFishLimitExceeded, get_tinyfish_guard
 
 logger = structlog.get_logger(__name__)
 

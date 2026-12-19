@@ -3,8 +3,7 @@ from unittest.mock import AsyncMock
 import pytest
 
 from app.schemas.workflows.planner_schema import Plan, Step
-from app.services.workflows.planner.action_tree import (build_tree, decide,
-                                                        renumber)
+from app.services.workflows.planner.action_tree import build_tree, decide, renumber
 
 
 def plan(*steps: tuple) -> Plan:
@@ -24,7 +23,9 @@ def plan(*steps: tuple) -> Plan:
 
 def test_renumber_remaps_ids_deps_and_evidence() -> None:
     steps = renumber(
-        plan((5, "web_search_agent", "Search.", []), (9, "gmail_agent", "Send #E5.", [5]))
+        plan(
+            (5, "web_search_agent", "Search.", []), (9, "gmail_agent", "Send #E5.", [5])
+        )
     )
 
     assert [s.step_id for s in steps] == [1, 2]
@@ -36,7 +37,10 @@ def test_build_tree_merges_shared_prefix() -> None:
     root = build_tree(
         [
             plan((1, "web_search_agent", "Search.", [])),
-            plan((1, "web_search_agent", "Look up.", []), (2, "gmail_agent", "Mail #E1.", [1])),
+            plan(
+                (1, "web_search_agent", "Look up.", []),
+                (2, "gmail_agent", "Mail #E1.", [1]),
+            ),
         ]
     )
 

@@ -17,10 +17,18 @@ from app.db_service.db import engine
 from app.services.gemini import set_gemini_limiter
 from app.utils import create_redis_client, setup_logging, shutdown_logging
 from app.utils.config import settings
-from app.utils.rate_limiters import (GroqGuard, GroqModelLimit,
-                                     RedisSlidingWindowLimiter, TinyFishGuard,
-                                     TinyFishLimit, set_groq_guard,
-                                     set_tinyfish_guard)
+from app.utils.rate_limiters import (
+    GroqGuard,
+    GroqModelLimit,
+    RedisSlidingWindowLimiter,
+    TinyFishGuard,
+    TinyFishLimit,
+    set_groq_guard,
+    set_tinyfish_guard,
+    LangSearchGuard,
+    LangSearchLimit,
+    set_langsearch_guard,
+)
 
 logger = structlog.get_logger(__name__)
 origins = [
@@ -80,13 +88,23 @@ async def lifespan(app: FastAPI):
         },
     )
 
+    logger.info("langsearch guard init", status="startup")
+    langsearch_guard = LangSearchGuard(
+        limiter=rate_limiter,
+        model_limits={
+            "search": LangSearchLimit(rpm=settings.LANGSEARCH_RPM),
+        },
+    )
+
     app.state.rate_limiter = rate_limiter
     app.state.groq_guard = groq_guard
     app.state.tinyfish_guard = tinyfish_guard
+    app.state.langsearch_guard = langsearch_guard
 
     set_groq_guard(groq_guard)
     set_tinyfish_guard(tinyfish_guard)
     set_gemini_limiter(rate_limiter)
+    set_langsearch_guard(langsearch_guard)
 
     try:
         yield
@@ -95,6 +113,8 @@ async def lifespan(app: FastAPI):
         set_groq_guard(None)
         set_tinyfish_guard(None)
         set_gemini_limiter(None)
+        set_langsearch_guard(None)
+
         await redis_client.aclose()
         await engine.dispose()
 

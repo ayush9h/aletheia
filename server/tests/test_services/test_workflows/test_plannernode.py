@@ -4,9 +4,11 @@ import pytest
 from langchain_core.messages import HumanMessage
 
 from app.schemas.workflows.planner_schema import Plan, Step
-from app.services.workflows.planner.planner_node import (PLANNER_SYSTEM_PROMPT,
-                                                 add_missing_agents,
-                                                 planner_node)
+from app.services.workflows.planner.planner_node import (
+    PLANNER_SYSTEM_PROMPT,
+    add_missing_agents,
+    planner_node,
+)
 from app.services.workflows.planner.sampling import PLAN_SAMPLES
 
 
@@ -152,7 +154,11 @@ async def test_planner_node_decides_between_sampled_plans(
         return response
 
     mock_planner_llm.ainvoke = AsyncMock(
-        side_effect=[sample("github_agent"), sample("github_agent"), sample("web_search_agent")]
+        side_effect=[
+            sample("github_agent"),
+            sample("github_agent"),
+            sample("web_search_agent"),
+        ]
     )
     decision = MagicMock()
     decision.text = "<think>option 1 maybe</think>2"

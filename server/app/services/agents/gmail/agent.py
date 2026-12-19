@@ -1,6 +1,5 @@
 from langchain.agents import create_agent
-from langchain.agents.middleware import (ModelFallbackMiddleware,
-                                         ToolCallLimitMiddleware)
+from langchain.agents.middleware import ModelFallbackMiddleware, ToolCallLimitMiddleware
 
 from app.services.agents.gmail.tools import create_email_tools
 from app.services.gemini import gemini_llm
