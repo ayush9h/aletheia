@@ -164,7 +164,7 @@ async def get_user_analytics(
 @analytics_router.get(
     "/usage",
     tags=["Analytics"],
-    description="Get the user's token usage for the current month",
+    description="Get the user's token usage for the current week",
 )
 async def get_user_usage(
     user_id: str = Depends(current_user_id),
@@ -177,4 +177,4 @@ async def get_user_usage(
         logger.exception("Failed to fetch token usage", user_id=user_id)
         raise HTTPException(status_code=500, detail="Unable to fetch usage")
 
-    return {"tokens_used": tokens_used, "token_limit": settings.MONTHLY_TOKEN_CAP}
+    return {"tokens_used": tokens_used, "token_limit": settings.WEEKLY_TOKEN_CAP}

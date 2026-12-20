@@ -7,8 +7,8 @@ from sqlalchemy.dialects import postgresql
 from app.services.token_usage import add_tokens_used, current_period, get_tokens_used
 
 
-def test_current_period_is_first_of_month():
-    assert current_period().day == 1
+def test_current_period_is_monday():
+    assert current_period().weekday() == 0
 
 
 @pytest.mark.asyncio

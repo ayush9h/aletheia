@@ -28,7 +28,7 @@ import {
   type AnalyticsResponse,
   type UsageResponse,
 } from "@/lib/api/user-data";
-import { cn, getMonthlyResetDate } from "@/lib/utils";
+import { cn, getWeeklyResetDate } from "@/lib/utils";
 
 import WeeklyTokensChart from "@/features/analytics/components/weekly-chart";
 
@@ -92,7 +92,7 @@ const usageStatus = {
   },
 };
 
-function MonthlyUsageCard({ usage }: { usage: UsageResponse }) {
+function WeeklyUsageCard({ usage }: { usage: UsageResponse }) {
   const ratio = usage.tokens_used / usage.token_limit;
   const remaining = Math.max(usage.token_limit - usage.tokens_used, 0);
   const status =
@@ -103,7 +103,7 @@ function MonthlyUsageCard({ usage }: { usage: UsageResponse }) {
       : usageStatus.ok;
   const StatusIcon = status.icon;
 
-  const resetDate = getMonthlyResetDate();
+  const resetDate = getWeeklyResetDate();
   const daysToReset = Math.ceil(
     (resetDate.getTime() - Date.now()) / 86_400_000
   );
@@ -118,7 +118,7 @@ function MonthlyUsageCard({ usage }: { usage: UsageResponse }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs text-stone-500 dark:text-stone-400">
-            Monthly tokens
+            Weekly tokens
           </p>
 
           <p className="text-stone-950 mt-1.5 text-3xl font-medium tracking-[-0.04em] dark:text-white">
@@ -142,7 +142,7 @@ function MonthlyUsageCard({ usage }: { usage: UsageResponse }) {
 
       <div
         role="progressbar"
-        aria-label="Monthly token usage"
+        aria-label="Weekly token usage"
         aria-valuemin={0}
         aria-valuemax={usage.token_limit}
         aria-valuenow={Math.min(usage.tokens_used, usage.token_limit)}
@@ -320,8 +320,8 @@ export default function AnalyticsDialog({
               <div className="space-y-7">
                 {usage && (
                   <section>
-                    <SectionHeading title="This month" />
-                    <MonthlyUsageCard usage={usage} />
+                    <SectionHeading title="This week" />
+                    <WeeklyUsageCard usage={usage} />
                   </section>
                 )}
 

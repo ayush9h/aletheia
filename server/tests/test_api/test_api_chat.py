@@ -85,7 +85,7 @@ async def run_stream(payload, session, graph, patch_sessions=True):
     with ExitStack() as stack:
         enter = stack.enter_context
         enter(patch("app.api.chats.get_tokens_used", AsyncMock(return_value=0)))
-        enter(patch("app.api.chats.settings.MONTHLY_TOKEN_CAP", 20_000))
+        enter(patch("app.api.chats.settings.WEEKLY_TOKEN_CAP", 20_000))
         enter(patch("app.api.chats.graph", graph))
         enter(patch("app.api.chats.add_tokens_used", add_tokens))
         enter(patch("app.api.chats.propagate_attributes", MagicMock()))
@@ -113,7 +113,7 @@ async def run_stream(payload, session, graph, patch_sessions=True):
 
 
 @pytest.mark.asyncio
-async def test_chat_stream_rejects_when_monthly_cap_reached():
+async def test_chat_stream_rejects_when_weekly_cap_reached():
     rate_limiter = MagicMock()
     rate_limiter.acquire = AsyncMock(
         return_value=RateLimitDecision(
@@ -126,7 +126,7 @@ async def test_chat_stream_rejects_when_monthly_cap_reached():
 
     with (
         patch("app.api.chats.get_tokens_used", AsyncMock(return_value=20_000)),
-        patch("app.api.chats.settings.MONTHLY_TOKEN_CAP", 20_000),
+        patch("app.api.chats.settings.WEEKLY_TOKEN_CAP", 20_000),
     ):
         with pytest.raises(HTTPException) as exc:
             await chat_stream(

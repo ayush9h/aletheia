@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { getUserUsage, type UsageResponse } from "@/lib/api/user-data";
 
-// Fetch the user's monthly token usage; call refresh after each message
+// Fetch the user's weekly token usage; call refresh after each message
 export function useTokenUsage(userId: string | undefined) {
   const [usage, setUsage] = useState<UsageResponse | null>(null);
 

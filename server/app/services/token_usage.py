@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from sqlalchemy import func
 from sqlalchemy.dialects.postgresql import insert
@@ -9,7 +9,8 @@ from app.db_service.models import UserTokenUsage
 
 
 def current_period() -> date:
-    return datetime.utcnow().date().replace(day=1)
+    today = datetime.utcnow().date()
+    return today - timedelta(days=today.weekday())
 
 
 async def get_tokens_used(session: AsyncSession, user_id: str) -> int:

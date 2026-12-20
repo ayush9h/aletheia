@@ -54,7 +54,7 @@ class Settings(BaseSettings):
     CHAT_STREAM_REQUESTS_PER_MINUTE: int
     CHAT_STREAM_REQUESTS_PER_HOUR: int
     CONNECTOR_SECRET: str
-    MONTHLY_TOKEN_CAP: int
+    WEEKLY_TOKEN_CAP: int
     JWT_SECRET: str
     JWT_ALGORITHM: str
 

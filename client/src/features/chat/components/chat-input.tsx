@@ -28,7 +28,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import AppTooltip from "@/components/ui/app-tooltip";
-import { cn, getMonthlyResetDate } from "@/lib/utils";
+import { cn, getWeeklyResetDate } from "@/lib/utils";
 import {
   MENU_CONTENT,
   MENU_ITEM,
@@ -72,7 +72,7 @@ export default function ChatInput(props: ChatInputProps) {
   const usageRatio = usage ? usage.tokens_used / usage.token_limit : 0;
   const capReached = usageRatio >= 1;
   const showUsageWarning = !!usage && usageRatio >= 0.8;
-  const resetDate = getMonthlyResetDate().toLocaleDateString(undefined, {
+  const resetDate = getWeeklyResetDate().toLocaleDateString(undefined, {
     month: "short",
     day: "numeric",
     timeZone: "UTC",
@@ -120,7 +120,7 @@ export default function ChatInput(props: ChatInputProps) {
 
   return (
     <div className="font-paragraph mx-auto w-full max-w-3xl px-3 sm:px-4 md:px-0">
-      {/* Monthly token usage warning */}
+      {/* Weekly token usage warning */}
       {warningVisible && (
         <div
           role="status"
@@ -133,10 +133,10 @@ export default function ChatInput(props: ChatInputProps) {
         >
           <span className="flex-1">
             {capReached
-              ? `You've reached your monthly limit of ${usage.token_limit.toLocaleString()} tokens. It resets on ${resetDate}.`
+              ? `You've reached your weekly limit of ${usage.token_limit.toLocaleString()} tokens. It resets on ${resetDate}.`
               : `You've used ${Math.floor(
                   usageRatio * 100
-                )}% of your monthly tokens (${usage.tokens_used.toLocaleString()} / ${usage.token_limit.toLocaleString()}).`}
+                )}% of your weekly tokens (${usage.tokens_used.toLocaleString()} / ${usage.token_limit.toLocaleString()}).`}
           </span>
 
           <button

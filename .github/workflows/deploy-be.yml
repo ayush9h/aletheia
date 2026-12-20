@@ -45,7 +45,7 @@ jobs:
       LANGFUSE_BASE_URL: "https://example.com"
 
       CONNECTOR_SECRET: "test-connector-secret"
-      MONTHLY_TOKEN_CAP: "20000"
+      WEEKLY_TOKEN_CAP: "20000"
       FINANCE_MCP_URL: "https://example.com/mcp"
       FINANCE_MCP_TOKEN: "test-finance-mcp-token"
 

@@ -277,7 +277,7 @@ async def test_get_user_analytics_handles_database_error():
 async def test_get_user_usage_returns_used_and_limit():
     with (
         patch("app.api.analytics.get_tokens_used", AsyncMock(return_value=16_500)),
-        patch("app.api.analytics.settings.MONTHLY_TOKEN_CAP", 20_000),
+        patch("app.api.analytics.settings.WEEKLY_TOKEN_CAP", 20_000),
     ):
         response = await get_user_usage(user_id="user-1", _=None, session=MagicMock())
 

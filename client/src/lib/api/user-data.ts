@@ -89,7 +89,7 @@ export interface UsageResponse {
   token_limit: number;
 }
 
-// Fetch the user's token usage for the current month
+// Fetch the user's token usage for the current week
 export async function getUserUsage(userId: string): Promise<UsageResponse> {
   const response = await api.get<UsageResponse>("/usage", {
     params: { user_id: userId },

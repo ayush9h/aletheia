@@ -119,16 +119,16 @@ async def chat_stream(
 
     # Check before request
     tokens_used = await get_tokens_used(session, user_id)
-    if tokens_used >= settings.MONTHLY_TOKEN_CAP:
+    if tokens_used >= settings.WEEKLY_TOKEN_CAP:
         logger.warning(
-            "Monthly token cap reached", user_id=user_id, tokens_used=tokens_used
+            "Weekly token cap reached", user_id=user_id, tokens_used=tokens_used
         )
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail={
-                "message": "Monthly token limit reached",
+                "message": "Weekly token limit reached",
                 "tokens_used": tokens_used,
-                "token_limit": settings.MONTHLY_TOKEN_CAP,
+                "token_limit": settings.WEEKLY_TOKEN_CAP,
             },
         )
 
