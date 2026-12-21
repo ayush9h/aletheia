@@ -1,4 +1,5 @@
 import { useCallback, useRef } from "react";
+import { useT } from "next-i18next/client";
 import { streamChatMessage } from "@/features/chat/api/chat-service";
 import { ChatAction } from "@/features/chat/types/chat-action";
 import { UserPrefProps } from "@/types/user-pref";
@@ -16,18 +17,20 @@ type Params = {
   dispatch: React.Dispatch<ChatAction>;
 };
 
-function errorText(error: unknown) {
+// Returns an i18n key in the chat namespace
+function errorKey(error: unknown) {
   const status = (error as { status?: number } | null)?.status;
   if (status === 429) {
-    return "Too many requests right now. Wait a moment, then retry.";
+    return "error.rateLimited";
   }
   if (!navigator.onLine) {
-    return "You're offline. Reconnect, then retry.";
+    return "error.offline";
   }
-  return "The answer didn't finish.";
+  return "error.unfinished";
 }
 
 export function useSendMessage(params: Params) {
+  const { t } = useT("chat");
   const {
     input,
     selectedModel,
@@ -166,14 +169,14 @@ export function useSendMessage(params: Params) {
             });
           },
 
-          onError: (message) => fail(message || errorText(null)),
+          onError: (message) => fail(message || t(errorKey(null))),
         }
       );
 
       // The server can close the stream without a final or error event
-      if (!settled) fail(errorText(null));
+      if (!settled) fail(t(errorKey(null)));
     } catch (error) {
-      if (!settled) fail(errorText(error));
+      if (!settled) fail(t(errorKey(error)));
     }
   }, [
     input,
@@ -185,6 +188,7 @@ export function useSendMessage(params: Params) {
     tools,
     ghost,
     dispatch,
+    t,
   ]);
 
   return send;

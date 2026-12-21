@@ -3,6 +3,7 @@
 import { memo, useEffect, useState } from "react";
 import { CheckIcon, CopyIcon } from "@radix-ui/react-icons";
 import { toast } from "sonner";
+import { useT } from "next-i18next/client";
 
 interface CodeBlockProps {
   code: string;
@@ -35,6 +36,7 @@ function normalizeLanguage(language?: string) {
 }
 
 const CodeBlock = memo(function CodeBlock({ code, language }: CodeBlockProps) {
+  const { t } = useT("chat", { keyPrefix: "code" });
   const [html, setHtml] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -86,7 +88,7 @@ const CodeBlock = memo(function CodeBlock({ code, language }: CodeBlockProps) {
       }, 1500);
     } catch (error) {
       console.error("Failed to copy code:", error);
-      toast.error("Couldn't copy the code.");
+      toast.error(t("copyFailed"));
     }
   };
 
@@ -95,7 +97,7 @@ const CodeBlock = memo(function CodeBlock({ code, language }: CodeBlockProps) {
       {/* Header */}
       <div className="flex h-10 items-center justify-between border-b border-stone-200 bg-stone-100 px-3 dark:border-stone-800 dark:bg-stone-900">
         <span className="font-mono text-xs text-stone-500 dark:text-stone-400">
-          {language || "code"}
+          {language || t("code")}
         </span>
 
         <button
@@ -106,12 +108,12 @@ const CodeBlock = memo(function CodeBlock({ code, language }: CodeBlockProps) {
           {copied ? (
             <>
               <CheckIcon className="h-3.5 w-3.5 text-green-500" />
-              <span>Copied</span>
+              <span>{t("copied")}</span>
             </>
           ) : (
             <>
               <CopyIcon className="h-3.5 w-3.5" />
-              <span>Copy</span>
+              <span>{t("copy")}</span>
             </>
           )}
         </button>

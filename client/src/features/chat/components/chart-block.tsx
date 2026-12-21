@@ -27,6 +27,7 @@ import {
   YAxis,
 } from "recharts";
 import { toast } from "sonner";
+import { useT } from "next-i18next/client";
 
 const CARTESIAN = {
   bar: BarChart,
@@ -311,8 +312,9 @@ async function downloadPng(svg: SVGSVGElement, name: string) {
 }
 
 const ChartBlock = memo(function ChartBlock({ spec }: { spec: ChartSpec }) {
+  const { t } = useT("chat", { keyPrefix: "chart" });
   const chartRef = useRef<HTMLDivElement>(null);
-  const label = spec.title ?? `${spec.type} chart`;
+  const label = spec.title ?? t("fallbackTitle", { type: spec.type });
 
   const handleDownload = async () => {
     // Skip legend icon svgs
@@ -324,7 +326,7 @@ const ChartBlock = memo(function ChartBlock({ spec }: { spec: ChartSpec }) {
       await downloadPng(svg, label.replace(/[^\w-]+/g, "_"));
     } catch (error) {
       console.error("Chart download failed:", error);
-      toast.error("Couldn't download the chart.");
+      toast.error(t("downloadFailed"));
     }
   };
 
@@ -337,8 +339,8 @@ const ChartBlock = memo(function ChartBlock({ spec }: { spec: ChartSpec }) {
         <button
           type="button"
           onClick={handleDownload}
-          aria-label="Download chart as PNG"
-          title="Download PNG"
+          aria-label={t("downloadLabel")}
+          title={t("downloadTitle")}
           className="flex h-7 items-center gap-1.5 rounded-md px-2 text-xs text-stone-500 transition-colors hover:bg-stone-200 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100"
         >
           <DownloadIcon className="h-3.5 w-3.5" />

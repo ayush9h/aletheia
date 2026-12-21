@@ -1,6 +1,7 @@
 "use client";
 
 import { useTheme } from "next-themes";
+import { Trans, useT } from "next-i18next/client";
 
 import {
   Select,
@@ -21,6 +22,7 @@ import {
 import { MENU_CONTENT, MENU_SELECT_ITEM } from "@/lib/menu";
 
 export default function GeneralSettings() {
+  const { t } = useT("settings", { keyPrefix: "general" });
   const { theme, setTheme, resolvedTheme } = useTheme();
   const [accent, setAccent] = useAppearance("accent", "blue");
   const [font, setFont] = useAppearance("font", "default");
@@ -30,47 +32,49 @@ export default function GeneralSettings() {
   return (
     <div className="flex h-full min-h-0 flex-col">
       <SettingsHeader
-        title="General"
-        description="Manage your application appearance and general preferences."
+        title={t("title")}
+        description={t("description")}
       />
 
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <SettingSection title="Appearance">
+        <SettingSection title={t("appearance")}>
           <SettingRow
-            title="Dark mode"
+            title={t("darkMode")}
             description={
-              <>
-                Toggle with <kbd className="font-paragraph">Ctrl Shift D</kbd> / <kbd className="font-paragraph">Ctrl Shift L</kbd>
-              </>
+              <Trans
+                t={t}
+                i18nKey="darkModeHint"
+                components={{ kbd: <kbd className="font-paragraph" /> }}
+              />
             }
           >
             <Switch
-              aria-label="Dark mode"
+              aria-label={t("darkMode")}
               checked={isDark}
               onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
               className="cursor-pointer data-[state=checked]:bg-brand-600"
             />
           </SettingRow>
 
-          <SettingRow title="Accent color" description="Highlight color used across Aletheia.">
+          <SettingRow title={t("accent")} description={t("accentHint")}>
             <Select value={accent} onValueChange={setAccent}>
-              <SelectTrigger aria-label="Accent color" className={SELECT_TRIGGER}>
+              <SelectTrigger aria-label={t("accent")} className={SELECT_TRIGGER}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent position="popper" sideOffset={6} className={MENU_CONTENT}>
                 {ACCENTS.map(({ id, swatch }) => (
-                  <SelectItem key={id} value={id} className={`${MENU_SELECT_ITEM} capitalize`}>
+                  <SelectItem key={id} value={id} className={MENU_SELECT_ITEM}>
                     <span className={`size-2.5 rounded-full ${swatch}`} />
-                    {id}
+                    {t(`accents.${id}`)}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </SettingRow>
 
-          <SettingRow title="Font" description="OpenDyslexic improves readability for dyslexic readers.">
+          <SettingRow title={t("font")} description={t("fontHint")}>
             <Select value={font} onValueChange={setFont}>
-              <SelectTrigger aria-label="Font" className={SELECT_TRIGGER}>
+              <SelectTrigger aria-label={t("font")} className={SELECT_TRIGGER}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent position="popper" sideOffset={6} className={MENU_CONTENT}>

@@ -1,0 +1,87 @@
+{
+  "soon": "Bald",
+  "closeSidebar": "Seitenleiste schließen",
+  "chatSidebar": "Chat-Seitenleiste",
+  "home": "Startseite der App",
+  "openSidebar": "Seitenleiste öffnen",
+  "collapseSidebar": "Seitenleiste einklappen",
+  "chatActions": "Chat-Aktionen",
+  "newChat": "Neuer Chat",
+  "searchChats": "Chats durchsuchen",
+  "connectors": "Konnektoren",
+  "finance": "Finanzen",
+  "chats": "Chats",
+  "newest": "Neueste",
+  "oldest": "Älteste",
+  "newestFirst": "Neueste zuerst",
+  "oldestFirst": "Älteste zuerst",
+  "pinnedChats": "Angeheftete Chats",
+  "recentChats": "Letzte Chats",
+  "emptyChats": "Deine letzten Chats erscheinen hier.",
+  "toast": {
+    "renamed": "Chat umbenannt",
+    "renameFailed": "Chat konnte nicht umbenannt werden. Versuche es erneut.",
+    "pinned": "Chat angeheftet",
+    "unpinned": "Chat losgelöst",
+    "pinFailed": "Anheften konnte nicht aktualisiert werden. Versuche es erneut.",
+    "deleted": "Chat gelöscht",
+    "deleteFailed": "Chat konnte nicht gelöscht werden. Versuche es erneut."
+  },
+  "item": {
+    "renameChat": "Chat umbenennen",
+    "options": "Optionen für {{title}}",
+    "pin": "Anheften",
+    "unpin": "Loslösen",
+    "rename": "Umbenennen",
+    "delete": "Löschen"
+  },
+  "search": {
+    "placeholder": "Chats durchsuchen...",
+    "empty": "Keine Chats gefunden.",
+    "untitled": "Unbenannter Chat",
+    "navigate": "Navigieren",
+    "open": "Öffnen",
+    "toggle": "Umschalten"
+  },
+  "delete": {
+    "title": "Chat löschen?",
+    "description": "<b>{{title}}</b> wird dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
+    "deleting": "Wird gelöscht..."
+  },
+  "account": {
+    "user": "Benutzer",
+    "signOutFailed": "Abmelden fehlgeschlagen. Versuche es erneut.",
+    "open": "Kontomenü für {{name}} öffnen",
+    "account": "Konto",
+    "settings": "Einstellungen",
+    "usage": "Nutzung",
+    "language": "Sprache",
+    "help": "Hilfe",
+    "shortcuts": "Tastenkürzel",
+    "aboutDeveloper": "Über den Entwickler",
+    "logOut": "Abmelden",
+    "loggingOut": "Wird abgemeldet..."
+  },
+  "shortcuts": {
+    "title": "Tastenkürzel",
+    "macHint": "Verwende unter macOS Cmd statt Strg.",
+    "general": "Allgemein",
+    "searchChats": "Chats durchsuchen",
+    "newChat": "Neuer Chat",
+    "toggleSidebar": "Seitenleiste ein-/ausblenden",
+    "ghostMode": "Geistermodus umschalten",
+    "connectors": "Konnektoren",
+    "finance": "Finanzen",
+    "settings": "Einstellungen",
+    "theme": "Design",
+    "darkMode": "Dunkelmodus",
+    "lightMode": "Hellmodus",
+    "chatOptions": "Chat-Optionsmenü",
+    "pin": "Anheften / loslösen",
+    "rename": "Umbenennen",
+    "delete": "Löschen"
+  },
+  "languageDialog": {
+    "description": "Wähle die Sprache, die Aletheia verwendet."
+  }
+}

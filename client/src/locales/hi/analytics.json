@@ -1,0 +1,37 @@
+{
+  "title": "उपयोग",
+  "description": "आपके प्लान का उपयोग और हाल की गतिविधि।",
+  "status": {
+    "onTrack": "सही चल रहा है",
+    "approaching": "सीमा के करीब",
+    "reached": "सीमा पूरी"
+  },
+  "weeklyTokens": "साप्ताहिक टोकन",
+  "weeklyUsage": "साप्ताहिक टोकन उपयोग",
+  "limitResetHint": "सीमा रीसेट होने पर आप नए संदेश भेज सकेंगे।",
+  "left": "{{remaining}} टोकन बाकी · {{percent}}% उपयोग",
+  "resets_one": "{{date}} को रीसेट ({{count}} दिन)",
+  "resets_other": "{{date}} को रीसेट ({{count}} दिन)",
+  "loading": "एनालिटिक्स लोड हो रहा है",
+  "thisWeek": "इस सप्ताह",
+  "activity": "गतिविधि",
+  "allTime": "अब तक",
+  "conversations": "बातचीत",
+  "messagesSent": "भेजे गए संदेश",
+  "avgSession": "औसत सत्र",
+  "last7Days": "टोकन, पिछले 7 दिन",
+  "total": "कुल {{total}}",
+  "noActivity": "इस सप्ताह कोई गतिविधि नहीं",
+  "noActivityHint": "चैट शुरू करें, आपका दैनिक उपयोग यहाँ दिखेगा।",
+  "allTimeTokens": "अब तक {{tokens}} टोकन उपयोग हुए",
+  "tokens": "टोकन",
+  "days": {
+    "Mon": "सोम",
+    "Tue": "मंगल",
+    "Wed": "बुध",
+    "Thu": "गुरु",
+    "Fri": "शुक्र",
+    "Sat": "शनि",
+    "Sun": "रवि"
+  }
+}

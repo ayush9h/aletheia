@@ -1,0 +1,12 @@
+{
+  "cancel": "Cancel",
+  "save": "Save",
+  "saving": "Saving...",
+  "retry": "Retry",
+  "close": "Close",
+  "notFound": {
+    "title": "This page isn't here.",
+    "description": "The link may be broken, or the page may have moved. Head back home and try again from there.",
+    "home": "Go to home"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "title": "Indstillinger",
+  "general": {
+    "title": "Generelt",
+    "description": "Administrer appens udseende og generelle præferencer.",
+    "appearance": "Udseende",
+    "darkMode": "Mørk tilstand",
+    "darkModeHint": "Skift med <kbd>Ctrl Shift D</kbd> / <kbd>Ctrl Shift L</kbd>",
+    "accent": "Accentfarve",
+    "accentHint": "Fremhævningsfarve, der bruges i hele Aletheia.",
+    "accents": {
+      "blue": "Blå",
+      "red": "Rød",
+      "green": "Grøn",
+      "orange": "Orange"
+    },
+    "font": "Skrifttype",
+    "fontHint": "OpenDyslexic gør teksten lettere at læse for ordblinde."
+  },
+  "personalization": {
+    "title": "Personalisering",
+    "description": "Tilpas, hvordan Aletheia svarer dig.",
+    "saved": "Præferencer gemt",
+    "saveFailed": "Kunne ikke gemme dine præferencer. Prøv igen.",
+    "responses": "Svar",
+    "tone": "Grundstil og tone",
+    "toneHint": "Dette styrer svarenes personlighed, ikke evnerne.",
+    "selectTone": "Vælg tone",
+    "tones": {
+      "Efficient": "Effektiv",
+      "Balanced": "Afbalanceret",
+      "Creative": "Kreativ",
+      "Technical": "Teknisk"
+    },
+    "memory": "Hukommelse",
+    "memoryHint": "Lad Aletheia huske nyttige detaljer og tilpasse fremtidige samtaler.",
+    "instructions": "Tilpassede instruktioner",
+    "instructionsPlaceholder": "Ekstra ønsker til adfærd, stil eller tone",
+    "aboutYou": "Om dig",
+    "nickname": "Kaldenavn",
+    "nicknamePlaceholder": "Hvad skal Aletheia kalde dig?",
+    "occupation": "Beskæftigelse",
+    "occupationPlaceholder": "Dit erhverv eller din rolle",
+    "more": "Mere om dig",
+    "morePlaceholder": "Interesser, værdier, præferencer"
+  },
+  "dataControls": {
+    "title": "Datakontrol",
+    "description": "Administrer din chathistorik, dine privatlivsvalg og juridiske oplysninger.",
+    "deleted": "Alle chats slettet",
+    "deleteFailed": "Kunne ikke slette dine chats. Intet blev fjernet. Prøv igen.",
+    "privacy": "Privatliv",
+    "privacySettings": "Privatlivsindstillinger",
+    "privacyHint": "Skift privatlivsindstillinger for personligt indhold, eller fravælg det.",
+    "modify": "Rediger",
+    "legal": "Juridisk",
+    "legalHint": "Hvordan vi håndterer dine data, og vilkårene for at bruge Aletheia.",
+    "links": {
+      "privacy": "Privatlivspolitik",
+      "terms": "Servicevilkår"
+    },
+    "danger": "Farezone",
+    "deleteAll": "Slet alle chats",
+    "deleteAllHint": "Slet hele din chathistorik permanent. Handlingen kan ikke fortrydes.",
+    "deleteAllButton": "Slet alle",
+    "confirmTitle": "Slet alle chats?",
+    "confirmDescription": "Alle chats i din historik slettes permanent. Det kan ikke fortrydes.",
+    "deleting": "Sletter..."
+  }
+}

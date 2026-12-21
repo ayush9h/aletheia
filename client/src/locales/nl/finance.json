@@ -1,0 +1,38 @@
+{
+  "loading": "Markten laden",
+  "openSidebar": "Zijbalk openen",
+  "markets": "Markten",
+  "region": "Marktregio",
+  "regions": {
+    "in": "Indiase markten",
+    "us": "Amerikaanse markten"
+  },
+  "sentiment": {
+    "bearish": "Negatief sentiment",
+    "bullish": "Positief sentiment",
+    "neutral": "Neutraal sentiment"
+  },
+  "open": "Markten open",
+  "closed": "Markten gesloten",
+  "topAssets": "Belangrijkste activa",
+  "summary": "Marktoverzicht",
+  "updated": "Bijgewerkt {{ago}}",
+  "heatmap": "Sector-heatmap",
+  "movers": "Grootste bewegers",
+  "crypto": "Populaire cryptovaluta",
+  "unavailable": {
+    "markets": "Marktgegevens zijn nu niet beschikbaar. Probeer het over een minuut opnieuw.",
+    "summary": "Het marktoverzicht van vandaag is nu niet beschikbaar.",
+    "heatmap": "De sector-heatmap is nu niet beschikbaar.",
+    "movers": "De grootste bewegers zijn nu niet beschikbaar.",
+    "crypto": "Cryptoprijzen zijn nu niet beschikbaar."
+  },
+  "tabs": {
+    "gainers": "Stijgers",
+    "losers": "Dalers",
+    "active": "Meest verhandeld"
+  },
+  "noHeadlines": "Vandaag nog geen marktkoppen.",
+  "sources_one": "{{count}} bron",
+  "sources_other": "{{count}} bronnen"
+}

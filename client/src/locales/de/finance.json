@@ -1,0 +1,38 @@
+{
+  "loading": "Märkte werden geladen",
+  "openSidebar": "Seitenleiste öffnen",
+  "markets": "Märkte",
+  "region": "Marktregion",
+  "regions": {
+    "in": "Indische Märkte",
+    "us": "US-Märkte"
+  },
+  "sentiment": {
+    "bearish": "Bärische Stimmung",
+    "bullish": "Bullische Stimmung",
+    "neutral": "Neutrale Stimmung"
+  },
+  "open": "Märkte geöffnet",
+  "closed": "Märkte geschlossen",
+  "topAssets": "Top-Werte",
+  "summary": "Marktüberblick",
+  "updated": "Aktualisiert {{ago}}",
+  "heatmap": "Sektor-Heatmap",
+  "movers": "Marktbewegungen",
+  "crypto": "Beliebte Kryptowährungen",
+  "unavailable": {
+    "markets": "Marktdaten sind gerade nicht verfügbar. Versuche es in einer Minute erneut.",
+    "summary": "Der heutige Marktüberblick ist gerade nicht verfügbar.",
+    "heatmap": "Die Sektor-Heatmap ist gerade nicht verfügbar.",
+    "movers": "Marktbewegungen sind gerade nicht verfügbar.",
+    "crypto": "Kryptopreise sind gerade nicht verfügbar."
+  },
+  "tabs": {
+    "gainers": "Gewinner",
+    "losers": "Verlierer",
+    "active": "Aktivste"
+  },
+  "noHeadlines": "Heute noch keine Marktschlagzeilen.",
+  "sources_one": "{{count}} Quelle",
+  "sources_other": "{{count}} Quellen"
+}

@@ -1,0 +1,70 @@
+{
+  "title": "Settings",
+  "general": {
+    "title": "General",
+    "description": "Manage your application appearance and general preferences.",
+    "appearance": "Appearance",
+    "darkMode": "Dark mode",
+    "darkModeHint": "Toggle with <kbd>Ctrl Shift D</kbd> / <kbd>Ctrl Shift L</kbd>",
+    "accent": "Accent color",
+    "accentHint": "Highlight color used across Aletheia.",
+    "accents": {
+      "blue": "Blue",
+      "red": "Red",
+      "green": "Green",
+      "orange": "Orange"
+    },
+    "font": "Font",
+    "fontHint": "OpenDyslexic improves readability for dyslexic readers."
+  },
+  "personalization": {
+    "title": "Personalization",
+    "description": "Customize how Aletheia responds to you.",
+    "saved": "Preferences saved",
+    "saveFailed": "Couldn't save your preferences. Try again.",
+    "responses": "Responses",
+    "tone": "Base style and tone",
+    "toneHint": "This controls response personality, not capability.",
+    "selectTone": "Select tone",
+    "tones": {
+      "Efficient": "Efficient",
+      "Balanced": "Balanced",
+      "Creative": "Creative",
+      "Technical": "Technical"
+    },
+    "memory": "Memory storage",
+    "memoryHint": "Allow Aletheia to remember useful details and personalize future conversations.",
+    "instructions": "Custom instructions",
+    "instructionsPlaceholder": "Additional behavior, style, or tone preferences",
+    "aboutYou": "About you",
+    "nickname": "Nickname",
+    "nicknamePlaceholder": "What should Aletheia call you?",
+    "occupation": "Occupation",
+    "occupationPlaceholder": "Your profession or role",
+    "more": "More about you",
+    "morePlaceholder": "Interests, values, preferences"
+  },
+  "dataControls": {
+    "title": "Data Controls",
+    "description": "Manage your chat history, privacy choices and legal information.",
+    "deleted": "All chats deleted",
+    "deleteFailed": "Couldn't delete your chats. Nothing was removed. Try again.",
+    "privacy": "Privacy",
+    "privacySettings": "Privacy settings",
+    "privacyHint": "Change privacy options for personalized content, or opt out of it.",
+    "modify": "Modify",
+    "legal": "Legal",
+    "legalHint": "How we handle your data and the terms of using Aletheia.",
+    "links": {
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service"
+    },
+    "danger": "Danger zone",
+    "deleteAll": "Delete all chats",
+    "deleteAllHint": "Permanently delete your entire chat history. This action cannot be undone.",
+    "deleteAllButton": "Delete all",
+    "confirmTitle": "Delete all chats?",
+    "confirmDescription": "Every chat in your history will be permanently deleted. This can't be undone.",
+    "deleting": "Deleting..."
+  }
+}

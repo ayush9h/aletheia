@@ -1,0 +1,35 @@
+{
+  "title": "कनेक्टर",
+  "beta": "बीटा",
+  "description": "Aletheia को अपने ऐप्स तक सुरक्षित पहुँच दें। {{total}} में से {{count}} जुड़े",
+  "loadFailed": "आपके कनेक्टर लोड नहीं हो सके।",
+  "footer": "OAuth से सुरक्षित। पहुँच खत्म होने पर फिर से जोड़ें।",
+  "expired": "पहुँच समाप्त",
+  "connected": "जुड़ा हुआ",
+  "connect": "जोड़ें",
+  "reconnect": "फिर से जोड़ें",
+  "connecting": "जोड़ा जा रहा है",
+  "connectName": "{{name}} जोड़ें",
+  "reconnectName": "{{name}} फिर से जोड़ें",
+  "categories": {
+    "All": "सभी",
+    "Email": "ईमेल",
+    "Files": "फ़ाइलें",
+    "Calendar": "कैलेंडर",
+    "Communication": "संचार",
+    "Knowledge": "ज्ञान",
+    "Development": "डेवलपमेंट",
+    "Productivity": "उत्पादकता"
+  },
+  "items": {
+    "gmail": "ईमेल पढ़ें और आपकी मंज़ूरी वाले जवाब ड्राफ़्ट करें",
+    "google_calendar": "अपना शेड्यूल देखें और कहे गए इवेंट जोड़ें",
+    "google_drive": "अपने दस्तावेज़ खोजें और पढ़ें",
+    "github": "रिपॉज़िटरी और इश्यू खोजें",
+    "slack": "संदेश खोजें और चैनल पढ़ें"
+  },
+  "toast": {
+    "connected": "{{name}} सफलतापूर्वक जुड़ गया",
+    "failed": "{{name}} नहीं जुड़ सका"
+  }
+}

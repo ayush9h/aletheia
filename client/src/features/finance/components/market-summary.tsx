@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { useT } from "next-i18next/client";
 import type { MarketSummary as Summary } from "@/features/finance/types/markets.types";
 
 function sourceHost(url: string) {
@@ -18,10 +19,11 @@ function sourceHost(url: string) {
 }
 
 export default function MarketSummary({ summary }: { summary: Summary }) {
+  const { t } = useT("finance");
   if (!summary.headlines.length) {
     return (
       <p className="px-5 py-6 text-sm text-stone-500 dark:text-stone-400">
-        No market headlines yet today.
+        {t("noHeadlines")}
       </p>
     );
   }
@@ -55,7 +57,7 @@ export default function MarketSummary({ summary }: { summary: Summary }) {
         ))}
       </Accordion>
       <p className="border-t border-stone-200 px-5 py-3 text-xs text-stone-500 dark:border-stone-700/50 dark:text-stone-400">
-        {summary.headlines.length} sources
+        {t("sources", { count: summary.headlines.length })}
       </p>
     </>
   );

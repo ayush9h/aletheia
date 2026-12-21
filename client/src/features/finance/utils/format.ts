@@ -28,10 +28,8 @@ export function tickerLabel(symbol: string) {
   return { ticker: symbol, market: "US" };
 }
 
-const relativeTime = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
-
-export function updatedAgo(iso: string) {
-  return relativeTime.format(
+export function updatedAgo(iso: string, lng: string) {
+  return new Intl.RelativeTimeFormat(lng, { numeric: "auto" }).format(
     Math.round((new Date(iso).getTime() - Date.now()) / 60_000),
     "minute"
   );

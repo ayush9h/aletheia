@@ -1,0 +1,70 @@
+{
+  "title": "Paramètres",
+  "general": {
+    "title": "Général",
+    "description": "Gérez l'apparence de l'application et les préférences générales.",
+    "appearance": "Apparence",
+    "darkMode": "Mode sombre",
+    "darkModeHint": "Basculez avec <kbd>Ctrl Shift D</kbd> / <kbd>Ctrl Shift L</kbd>",
+    "accent": "Couleur d'accent",
+    "accentHint": "Couleur de mise en évidence utilisée dans Aletheia.",
+    "accents": {
+      "blue": "Bleu",
+      "red": "Rouge",
+      "green": "Vert",
+      "orange": "Orange"
+    },
+    "font": "Police",
+    "fontHint": "OpenDyslexic améliore la lisibilité pour les lecteurs dyslexiques."
+  },
+  "personalization": {
+    "title": "Personnalisation",
+    "description": "Personnalisez la façon dont Aletheia vous répond.",
+    "saved": "Préférences enregistrées",
+    "saveFailed": "Impossible d'enregistrer vos préférences. Réessayez.",
+    "responses": "Réponses",
+    "tone": "Style et ton de base",
+    "toneHint": "Cela contrôle la personnalité des réponses, pas leurs capacités.",
+    "selectTone": "Choisir un ton",
+    "tones": {
+      "Efficient": "Efficace",
+      "Balanced": "Équilibré",
+      "Creative": "Créatif",
+      "Technical": "Technique"
+    },
+    "memory": "Stockage de la mémoire",
+    "memoryHint": "Permettez à Aletheia de retenir des détails utiles et de personnaliser vos prochaines discussions.",
+    "instructions": "Instructions personnalisées",
+    "instructionsPlaceholder": "Préférences supplémentaires de comportement, de style ou de ton",
+    "aboutYou": "À propos de vous",
+    "nickname": "Surnom",
+    "nicknamePlaceholder": "Comment Aletheia doit-il vous appeler ?",
+    "occupation": "Profession",
+    "occupationPlaceholder": "Votre métier ou votre rôle",
+    "more": "Plus sur vous",
+    "morePlaceholder": "Centres d'intérêt, valeurs, préférences"
+  },
+  "dataControls": {
+    "title": "Contrôle des données",
+    "description": "Gérez votre historique de discussions, vos choix de confidentialité et les informations légales.",
+    "deleted": "Toutes les discussions ont été supprimées",
+    "deleteFailed": "Impossible de supprimer vos discussions. Rien n'a été supprimé. Réessayez.",
+    "privacy": "Confidentialité",
+    "privacySettings": "Paramètres de confidentialité",
+    "privacyHint": "Modifiez les options de confidentialité du contenu personnalisé ou désactivez-le.",
+    "modify": "Modifier",
+    "legal": "Mentions légales",
+    "legalHint": "Comment nous traitons vos données et les conditions d'utilisation d'Aletheia.",
+    "links": {
+      "privacy": "Politique de confidentialité",
+      "terms": "Conditions d'utilisation"
+    },
+    "danger": "Zone de danger",
+    "deleteAll": "Supprimer toutes les discussions",
+    "deleteAllHint": "Supprime définitivement tout votre historique de discussions. Cette action est irréversible.",
+    "deleteAllButton": "Tout supprimer",
+    "confirmTitle": "Supprimer toutes les discussions ?",
+    "confirmDescription": "Toutes les discussions de votre historique seront définitivement supprimées. C'est irréversible.",
+    "deleting": "Suppression..."
+  }
+}

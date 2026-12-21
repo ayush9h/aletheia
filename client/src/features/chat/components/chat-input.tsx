@@ -11,6 +11,8 @@ import {
 import { Check, LoaderCircle, Mic, Square } from "lucide-react";
 import TextareaAutosize from "react-textarea-autosize";
 import Image from "next/image";
+import { useT } from "next-i18next/client";
+import { LANGUAGES } from "@/lib/i18n/config";
 
 import type { inputProps as ChatInputProps } from "@/features/chat/types/chats.types";
 import { useSpeechToText } from "@/features/voice/hooks/useSpeechToText";
@@ -38,6 +40,7 @@ import {
 import { Button } from "@/components/ui/button";
 
 export default function ChatInput(props: ChatInputProps) {
+  const { t, i18n } = useT("chat");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const optionList = props.tools;
@@ -53,9 +56,9 @@ export default function ChatInput(props: ChatInputProps) {
     return (
       MODEL_GROUPS.flatMap((group) => group.models).find(
         (model) => model.value === props.selectedModel
-      )?.label ?? "Select model"
+      )?.label ?? t("input.selectModel")
     );
-  }, [props.selectedModel]);
+  }, [props.selectedModel, t]);
 
   const {
     isListening,
@@ -65,7 +68,8 @@ export default function ChatInput(props: ChatInputProps) {
   } = useSpeechToText({
     value: props.value,
     onChange: props.onChange,
-    language: "en-US",
+    language:
+      LANGUAGES.find((l) => l.code === i18n.resolvedLanguage)?.speech ?? "en-US",
   });
 
   const usage = props.usage;
@@ -133,16 +137,21 @@ export default function ChatInput(props: ChatInputProps) {
         >
           <span className="flex-1">
             {capReached
-              ? `You've reached your weekly limit of ${usage.token_limit.toLocaleString()} tokens. It resets on ${resetDate}.`
-              : `You've used ${Math.floor(
-                  usageRatio * 100
-                )}% of your weekly tokens (${usage.tokens_used.toLocaleString()} / ${usage.token_limit.toLocaleString()}).`}
+              ? t("input.capReached", {
+                  limit: usage.token_limit.toLocaleString(),
+                  date: resetDate,
+                })
+              : t("input.capWarning", {
+                  percent: Math.floor(usageRatio * 100),
+                  used: usage.tokens_used.toLocaleString(),
+                  limit: usage.token_limit.toLocaleString(),
+                })}
           </span>
 
           <button
             type="button"
             onClick={() => setDismissedWarning(capReached)}
-            aria-label="Dismiss usage warning"
+            aria-label={t("input.dismissWarning")}
             className="max-md:after:absolute max-md:after:-inset-2 relative flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md opacity-70 transition-opacity hover:opacity-100"
           >
             <Cross2Icon className="h-3.5 w-3.5" />
@@ -217,12 +226,12 @@ export default function ChatInput(props: ChatInputProps) {
             maxRows={6}
             placeholder={
               isListening
-                ? "Listening…"
+                ? t("input.listening")
                 : props.ghost
-                ? "Ask anything"
-                : "Ask anything, or type / for tools"
+                ? t("input.placeholderGhost")
+                : t("input.placeholder")
             }
-            aria-label="Message"
+            aria-label={t("input.message")}
             role="combobox"
             aria-autocomplete="list"
             aria-expanded={slashOpen}
@@ -262,7 +271,7 @@ export default function ChatInput(props: ChatInputProps) {
                         )
                       }
                       className="text-brand-600 hover:text-brand-800 dark:text-brand-400 dark:hover:text-brand-300 relative ml-1 shrink-0 cursor-pointer after:absolute after:-inset-3.5"
-                      aria-label={`Remove ${agent.label}`}
+                      aria-label={t("input.removeTool", { tool: agent.label })}
                     >
                       <Cross2Icon className="h-4 w-4" />
                     </button>
@@ -275,7 +284,7 @@ export default function ChatInput(props: ChatInputProps) {
             <div className="flex shrink-0 items-center gap-1">
               {/* Model selector */}
               <DropdownMenu>
-                <AppTooltip label="Choose model">
+                <AppTooltip label={t("input.chooseModel")}>
                   <DropdownMenuTrigger asChild>
                     <button
                       type="button"
@@ -343,13 +352,13 @@ export default function ChatInput(props: ChatInputProps) {
               {/* Microphone */}
               {isSpeechSupported && (
                 <AppTooltip
-                  label={isListening ? "Stop voice input" : "Start voice input"}
+                  label={isListening ? t("input.stopVoice") : t("input.startVoice")}
                 >
                   <button
                     type="button"
                     onClick={toggleSpeechRecognition}
                     aria-label={
-                      isListening ? "Stop voice input" : "Start voice input"
+                      isListening ? t("input.stopVoice") : t("input.startVoice")
                     }
                     aria-pressed={isListening}
                     className={[
@@ -370,7 +379,7 @@ export default function ChatInput(props: ChatInputProps) {
 
               {/* Send; a spinner while an answer streams, so a second send waits */}
               <AppTooltip
-                label={props.isStreaming ? "Answering…" : "Send message"}
+                label={props.isStreaming ? t("input.answering") : t("input.send")}
               >
                 <Button
                   type="button"
@@ -384,7 +393,7 @@ export default function ChatInput(props: ChatInputProps) {
                       ? "disabled:opacity-100"
                       : "cursor-pointer disabled:opacity-50"
                   }`}
-                  aria-label={props.isStreaming ? "Answering" : "Send message"}
+                  aria-label={props.isStreaming ? t("input.answering") : t("input.send")}
                 >
                   {props.isStreaming ? (
                     <LoaderCircle className="h-3.5 w-3.5 animate-spin text-white motion-reduce:animate-none" />
@@ -403,7 +412,7 @@ export default function ChatInput(props: ChatInputProps) {
         <GhostNote />
       ) : (
         <p className="font-paragraph mt-2 text-center text-[11px] leading-4 text-stone-500 dark:text-stone-400 sm:text-xs">
-          Aletheia can make mistakes. Check important information.
+          {t("input.disclaimer")}
         </p>
       )}
     </div>

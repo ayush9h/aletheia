@@ -1,0 +1,38 @@
+{
+  "loading": "Loading markets",
+  "openSidebar": "Open sidebar",
+  "markets": "Markets",
+  "region": "Market region",
+  "regions": {
+    "in": "India Markets",
+    "us": "US Markets"
+  },
+  "sentiment": {
+    "bearish": "Bearish sentiment",
+    "bullish": "Bullish sentiment",
+    "neutral": "Neutral sentiment"
+  },
+  "open": "Markets open",
+  "closed": "Markets closed",
+  "topAssets": "Top assets",
+  "summary": "Market summary",
+  "updated": "Updated {{ago}}",
+  "heatmap": "Sector heatmap",
+  "movers": "Market movers",
+  "crypto": "Popular cryptocurrencies",
+  "unavailable": {
+    "markets": "Market data is unavailable right now. Try again in a minute.",
+    "summary": "Today's market summary is unavailable right now.",
+    "heatmap": "The sector heatmap is unavailable right now.",
+    "movers": "Market movers are unavailable right now.",
+    "crypto": "Crypto prices are unavailable right now."
+  },
+  "tabs": {
+    "gainers": "Gainers",
+    "losers": "Losers",
+    "active": "Active"
+  },
+  "noHeadlines": "No market headlines yet today.",
+  "sources_one": "{{count}} source",
+  "sources_other": "{{count}} sources"
+}

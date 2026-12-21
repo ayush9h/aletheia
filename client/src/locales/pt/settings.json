@@ -1,0 +1,70 @@
+{
+  "title": "Configurações",
+  "general": {
+    "title": "Geral",
+    "description": "Gerencie a aparência do aplicativo e as preferências gerais.",
+    "appearance": "Aparência",
+    "darkMode": "Modo escuro",
+    "darkModeHint": "Alterne com <kbd>Ctrl Shift D</kbd> / <kbd>Ctrl Shift L</kbd>",
+    "accent": "Cor de destaque",
+    "accentHint": "Cor de destaque usada em todo o Aletheia.",
+    "accents": {
+      "blue": "Azul",
+      "red": "Vermelho",
+      "green": "Verde",
+      "orange": "Laranja"
+    },
+    "font": "Fonte",
+    "fontHint": "A OpenDyslexic melhora a leitura para pessoas com dislexia."
+  },
+  "personalization": {
+    "title": "Personalização",
+    "description": "Personalize como o Aletheia responde a você.",
+    "saved": "Preferências salvas",
+    "saveFailed": "Não foi possível salvar suas preferências. Tente novamente.",
+    "responses": "Respostas",
+    "tone": "Estilo e tom básicos",
+    "toneHint": "Isso controla a personalidade das respostas, não a capacidade.",
+    "selectTone": "Selecionar tom",
+    "tones": {
+      "Efficient": "Eficiente",
+      "Balanced": "Equilibrado",
+      "Creative": "Criativo",
+      "Technical": "Técnico"
+    },
+    "memory": "Memória",
+    "memoryHint": "Permita que o Aletheia lembre detalhes úteis e personalize conversas futuras.",
+    "instructions": "Instruções personalizadas",
+    "instructionsPlaceholder": "Preferências extras de comportamento, estilo ou tom",
+    "aboutYou": "Sobre você",
+    "nickname": "Apelido",
+    "nicknamePlaceholder": "Como o Aletheia deve chamar você?",
+    "occupation": "Ocupação",
+    "occupationPlaceholder": "Sua profissão ou função",
+    "more": "Mais sobre você",
+    "morePlaceholder": "Interesses, valores, preferências"
+  },
+  "dataControls": {
+    "title": "Controles de dados",
+    "description": "Gerencie seu histórico de chats, suas escolhas de privacidade e informações legais.",
+    "deleted": "Todos os chats foram excluídos",
+    "deleteFailed": "Não foi possível excluir seus chats. Nada foi removido. Tente novamente.",
+    "privacy": "Privacidade",
+    "privacySettings": "Configurações de privacidade",
+    "privacyHint": "Altere as opções de privacidade para conteúdo personalizado ou desative-o.",
+    "modify": "Alterar",
+    "legal": "Jurídico",
+    "legalHint": "Como tratamos seus dados e os termos de uso do Aletheia.",
+    "links": {
+      "privacy": "Política de Privacidade",
+      "terms": "Termos de Serviço"
+    },
+    "danger": "Zona de perigo",
+    "deleteAll": "Excluir todos os chats",
+    "deleteAllHint": "Exclua permanentemente todo o seu histórico de chats. Esta ação não pode ser desfeita.",
+    "deleteAllButton": "Excluir tudo",
+    "confirmTitle": "Excluir todos os chats?",
+    "confirmDescription": "Todos os chats do seu histórico serão excluídos permanentemente. Isso não pode ser desfeito.",
+    "deleting": "Excluindo..."
+  }
+}

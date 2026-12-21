@@ -1,0 +1,87 @@
+{
+  "soon": "Soon",
+  "closeSidebar": "Close sidebar",
+  "chatSidebar": "Chat sidebar",
+  "home": "Application home",
+  "openSidebar": "Open sidebar",
+  "collapseSidebar": "Collapse sidebar",
+  "chatActions": "Chat actions",
+  "newChat": "New Chat",
+  "searchChats": "Search Chats",
+  "connectors": "Connectors",
+  "finance": "Finance",
+  "chats": "Chats",
+  "newest": "Newest",
+  "oldest": "Oldest",
+  "newestFirst": "Newest first",
+  "oldestFirst": "Oldest first",
+  "pinnedChats": "Pinned Chats",
+  "recentChats": "Recent Chats",
+  "emptyChats": "Your recent chats will appear here.",
+  "toast": {
+    "renamed": "Chat renamed",
+    "renameFailed": "Couldn't rename the chat. Try again.",
+    "pinned": "Chat pinned",
+    "unpinned": "Chat unpinned",
+    "pinFailed": "Couldn't update the pin. Try again.",
+    "deleted": "Chat deleted",
+    "deleteFailed": "Couldn't delete the chat. Try again."
+  },
+  "item": {
+    "renameChat": "Rename chat",
+    "options": "Options for {{title}}",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "rename": "Rename",
+    "delete": "Delete"
+  },
+  "search": {
+    "placeholder": "Search chats...",
+    "empty": "No chats found.",
+    "untitled": "Untitled chat",
+    "navigate": "Navigate",
+    "open": "Open",
+    "toggle": "Toggle"
+  },
+  "delete": {
+    "title": "Delete chat?",
+    "description": "This will permanently delete <b>{{title}}</b>. This action cannot be undone.",
+    "deleting": "Deleting..."
+  },
+  "account": {
+    "user": "User",
+    "signOutFailed": "Couldn't sign out. Try again.",
+    "open": "Open account menu for {{name}}",
+    "account": "Account",
+    "settings": "Settings",
+    "usage": "Usage",
+    "language": "Language",
+    "help": "Help",
+    "shortcuts": "Keyboard shortcuts",
+    "aboutDeveloper": "About developer",
+    "logOut": "Log out",
+    "loggingOut": "Logging out..."
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "macHint": "Use Cmd instead of Ctrl on macOS.",
+    "general": "General",
+    "searchChats": "Search chats",
+    "newChat": "New chat",
+    "toggleSidebar": "Toggle sidebar",
+    "ghostMode": "Toggle ghost mode",
+    "connectors": "Connectors",
+    "finance": "Finance",
+    "settings": "Settings",
+    "theme": "Theme",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode",
+    "chatOptions": "Chat options menu",
+    "pin": "Pin / unpin",
+    "rename": "Rename",
+    "delete": "Delete"
+  },
+  "languageDialog": {
+    "description": "Choose the language Aletheia uses."
+  }
+}

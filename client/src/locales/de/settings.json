@@ -1,0 +1,70 @@
+{
+  "title": "Einstellungen",
+  "general": {
+    "title": "Allgemein",
+    "description": "Verwalte das Erscheinungsbild der App und allgemeine Einstellungen.",
+    "appearance": "Erscheinungsbild",
+    "darkMode": "Dunkelmodus",
+    "darkModeHint": "Umschalten mit <kbd>Ctrl Shift D</kbd> / <kbd>Ctrl Shift L</kbd>",
+    "accent": "Akzentfarbe",
+    "accentHint": "Hervorhebungsfarbe in ganz Aletheia.",
+    "accents": {
+      "blue": "Blau",
+      "red": "Rot",
+      "green": "Grün",
+      "orange": "Orange"
+    },
+    "font": "Schriftart",
+    "fontHint": "OpenDyslexic verbessert die Lesbarkeit für Menschen mit Legasthenie."
+  },
+  "personalization": {
+    "title": "Personalisierung",
+    "description": "Lege fest, wie Aletheia dir antwortet.",
+    "saved": "Einstellungen gespeichert",
+    "saveFailed": "Deine Einstellungen konnten nicht gespeichert werden. Versuche es erneut.",
+    "responses": "Antworten",
+    "tone": "Grundstil und Ton",
+    "toneHint": "Das steuert die Persönlichkeit der Antworten, nicht ihre Fähigkeiten.",
+    "selectTone": "Ton wählen",
+    "tones": {
+      "Efficient": "Effizient",
+      "Balanced": "Ausgewogen",
+      "Creative": "Kreativ",
+      "Technical": "Technisch"
+    },
+    "memory": "Gedächtnisspeicher",
+    "memoryHint": "Erlaube Aletheia, sich nützliche Details zu merken und künftige Gespräche zu personalisieren.",
+    "instructions": "Eigene Anweisungen",
+    "instructionsPlaceholder": "Weitere Wünsche zu Verhalten, Stil oder Ton",
+    "aboutYou": "Über dich",
+    "nickname": "Spitzname",
+    "nicknamePlaceholder": "Wie soll Aletheia dich nennen?",
+    "occupation": "Beruf",
+    "occupationPlaceholder": "Dein Beruf oder deine Rolle",
+    "more": "Mehr über dich",
+    "morePlaceholder": "Interessen, Werte, Vorlieben"
+  },
+  "dataControls": {
+    "title": "Datenkontrolle",
+    "description": "Verwalte deinen Chatverlauf, deine Datenschutzoptionen und rechtliche Informationen.",
+    "deleted": "Alle Chats gelöscht",
+    "deleteFailed": "Deine Chats konnten nicht gelöscht werden. Nichts wurde entfernt. Versuche es erneut.",
+    "privacy": "Datenschutz",
+    "privacySettings": "Datenschutzeinstellungen",
+    "privacyHint": "Ändere die Datenschutzoptionen für personalisierte Inhalte oder widersprich ihnen.",
+    "modify": "Ändern",
+    "legal": "Rechtliches",
+    "legalHint": "Wie wir mit deinen Daten umgehen und die Nutzungsbedingungen von Aletheia.",
+    "links": {
+      "privacy": "Datenschutzerklärung",
+      "terms": "Nutzungsbedingungen"
+    },
+    "danger": "Gefahrenbereich",
+    "deleteAll": "Alle Chats löschen",
+    "deleteAllHint": "Lösche deinen gesamten Chatverlauf dauerhaft. Dies kann nicht rückgängig gemacht werden.",
+    "deleteAllButton": "Alle löschen",
+    "confirmTitle": "Alle Chats löschen?",
+    "confirmDescription": "Alle Chats in deinem Verlauf werden dauerhaft gelöscht. Das kann nicht rückgängig gemacht werden.",
+    "deleting": "Wird gelöscht..."
+  }
+}

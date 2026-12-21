@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useT } from "next-i18next/client";
 
 import AssetCard from "@/features/finance/components/asset-card";
 import {
@@ -39,16 +40,16 @@ function sentimentOf(assets: Asset[]) {
     Math.max(1, Math.round(position * SENTIMENT_BARS))
   );
   if (average <= -SENTIMENT_THRESHOLD)
-    return { label: "Bearish", tone: "text-red-500", bar: "bg-red-500", lit };
+    return { label: "bearish", tone: "text-red-500", bar: "bg-red-500", lit };
   if (average >= SENTIMENT_THRESHOLD)
     return {
-      label: "Bullish",
+      label: "bullish",
       tone: "text-emerald-600 dark:text-emerald-500",
       bar: "bg-emerald-500",
       lit,
     };
   return {
-    label: "Neutral",
+    label: "neutral",
     tone: "text-stone-500 dark:text-stone-400",
     bar: "bg-amber-400",
     lit,
@@ -61,6 +62,7 @@ function SentimentMeter({
   bar,
   lit,
 }: ReturnType<typeof sentimentOf>) {
+  const { t } = useT("finance");
   return (
     <p className={cn("inline-flex items-center gap-2", tone)}>
       {/* 4px bars and gaps stay whole pixels at 125% and 150% display scaling */}
@@ -75,7 +77,7 @@ function SentimentMeter({
           />
         ))}
       </span>
-      {label} sentiment
+      {t(`sentiment.${label}`)}
     </p>
   );
 }
@@ -120,6 +122,7 @@ function Unavailable({ children }: { children: ReactNode }) {
 }
 
 export default function FinanceDashboard() {
+  const { t, i18n } = useT("finance");
   const [region, setRegion] = useState<Region>("in");
   const markets = useMarkets();
   const movers = useMarketMovers(region);
@@ -139,8 +142,8 @@ export default function FinanceDashboard() {
   return (
     <div className={PAGE}>
       <header className="flex flex-wrap items-end justify-between gap-3">
-        <h1 className="sr-only">Markets</h1>
-        <div role="tablist" aria-label="Market region" className="flex gap-1.5">
+        <h1 className="sr-only">{t("markets")}</h1>
+        <div role="tablist" aria-label={t("region")} className="flex gap-1.5">
           {REGIONS.map(({ key, label, icon: Icon }) => (
             <button
               key={key}
@@ -156,7 +159,7 @@ export default function FinanceDashboard() {
               )}
             >
               <Icon className="size-3.5" aria-hidden />
-              {label}
+              {t(label)}
             </button>
           ))}
         </div>
@@ -166,8 +169,8 @@ export default function FinanceDashboard() {
           <p className="text-stone-500 dark:text-stone-400">
             {regionMarkets &&
               (regionMarkets.market_open
-                ? "Markets open · "
-                : "Markets closed · ")}
+                ? `${t("open")} · `
+                : `${t("closed")} · `)}
             {today}, {regionInfo.zone}
           </p>
         </div>
@@ -175,10 +178,10 @@ export default function FinanceDashboard() {
 
       <div className={COLUMNS}>
         <div className="min-w-0 space-y-8">
-          <Section title="Top assets">
+          <Section title={t("topAssets")}>
             {markets.status === "failed" ? (
               <Unavailable>
-                Market data is unavailable right now. Try again in a minute.
+                {t("unavailable.markets")}
               </Unavailable>
             ) : (
               <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
@@ -194,10 +197,10 @@ export default function FinanceDashboard() {
           </Section>
 
           <Section
-            title="Market summary"
+            title={t("summary")}
             meta={
               summary.status === "ready"
-                ? `Updated ${updatedAgo(summary.data.updated_at)}`
+                ? t("updated", { ago: updatedAgo(summary.data.updated_at, i18n.resolvedLanguage ?? "en") })
                 : undefined
             }
           >
@@ -207,21 +210,21 @@ export default function FinanceDashboard() {
               </div>
             ) : summary.status === "failed" ? (
               <Unavailable>
-                Today&apos;s market summary is unavailable right now.
+                {t("unavailable.summary")}
               </Unavailable>
             ) : (
               <Skeleton className="h-72" />
             )}
           </Section>
 
-          <Section title="Sector heatmap">
+          <Section title={t("heatmap")}>
             {movers.status === "ready" ? (
               <div className={CARD}>
                 <SectorHeatmap movers={movers.data} region={regionInfo} />
               </div>
             ) : movers.status === "failed" ? (
               <Unavailable>
-                The sector heatmap is unavailable right now.
+                {t("unavailable.heatmap")}
               </Unavailable>
             ) : (
               <Skeleton className="h-[29rem]" />
@@ -230,28 +233,28 @@ export default function FinanceDashboard() {
         </div>
 
         <div className="min-w-0 space-y-8">
-          <Section title="Market movers">
+          <Section title={t("movers")}>
             {movers.status === "ready" ? (
               <div className={CARD}>
                 <MoversTabs movers={movers.data} />
               </div>
             ) : movers.status === "failed" ? (
               <Unavailable>
-                Market movers are unavailable right now.
+                {t("unavailable.movers")}
               </Unavailable>
             ) : (
               <Skeleton className="h-80" />
             )}
           </Section>
 
-          <Section title="Popular cryptocurrencies">
+          <Section title={t("crypto")}>
             {markets.status === "ready" ? (
               <div className={CARD}>
                 <QuoteList quotes={markets.data.crypto} />
               </div>
             ) : markets.status === "failed" ? (
               <Unavailable>
-                Crypto prices are unavailable right now.
+                {t("unavailable.crypto")}
               </Unavailable>
             ) : (
               <Skeleton className="h-64" />

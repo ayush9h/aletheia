@@ -41,7 +41,8 @@ export function buildSidebarRows(
     rows.push({
       type: "section",
       id: "pinned",
-      label: "Pinned Chats",
+      // i18n key in the sidebar namespace
+      label: "pinnedChats",
     });
 
     // Pinned chat history
@@ -59,7 +60,7 @@ export function buildSidebarRows(
   rows.push({
     type: "section",
     id: "recent",
-    label: "Recent Chats",
+    label: "recentChats",
   });
 
   // unpinned or recent chat histories

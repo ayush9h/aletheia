@@ -4,12 +4,15 @@ import { Dispatch, useCallback } from "react";
 import { ChatAction } from "@/features/chat/types/chat-action";
 import { deleteUserSession } from "@/lib/api/user-data";
 import { toast } from "sonner";
+import { useT } from "next-i18next/client";
 
 export function useChatSession(
   authuserId: string | undefined,
   dispatch: Dispatch<ChatAction>,
   selectedSessionId: number | null
 ) {
+  const { t } = useT("sidebar");
+
   // Deletes a chat session and updates reducer state accordingly
   return useCallback(
     async (sessionId: number) => {
@@ -24,12 +27,12 @@ export function useChatSession(
           dispatch({ type: "SET_SELECTED_SESSION", payload: null });
           dispatch({ type: "SET_MESSAGES", payload: [] });
         }
-        toast.success("Chat deleted");
+        toast.success(t("toast.deleted"));
       } catch (err) {
         console.error("Failed to delete session", err);
-        toast.error("Couldn't delete the chat. Try again.");
+        toast.error(t("toast.deleteFailed"));
       }
     },
-    [authuserId, dispatch, selectedSessionId]
+    [authuserId, dispatch, selectedSessionId, t]
   );
 }

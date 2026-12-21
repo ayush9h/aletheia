@@ -1,0 +1,37 @@
+{
+  "title": "Utilisation",
+  "description": "L'utilisation de votre forfait et votre activité récente.",
+  "status": {
+    "onTrack": "Dans les clous",
+    "approaching": "Limite proche",
+    "reached": "Limite atteinte"
+  },
+  "weeklyTokens": "Jetons hebdomadaires",
+  "weeklyUsage": "Utilisation hebdomadaire des jetons",
+  "limitResetHint": "Vous pourrez envoyer de nouveaux messages une fois votre limite réinitialisée.",
+  "left": "{{remaining}} jetons restants · {{percent}} % utilisés",
+  "resets_one": "Réinitialisation le {{date}} ({{count}} jour)",
+  "resets_other": "Réinitialisation le {{date}} ({{count}} jours)",
+  "loading": "Chargement des statistiques",
+  "thisWeek": "Cette semaine",
+  "activity": "Activité",
+  "allTime": "Depuis le début",
+  "conversations": "Discussions",
+  "messagesSent": "Messages envoyés",
+  "avgSession": "Session moy.",
+  "last7Days": "Jetons, 7 derniers jours",
+  "total": "{{total}} au total",
+  "noActivity": "Aucune activité cette semaine",
+  "noActivityHint": "Lancez une discussion et votre utilisation quotidienne apparaîtra ici.",
+  "allTimeTokens": "{{tokens}} jetons utilisés depuis le début",
+  "tokens": "jetons",
+  "days": {
+    "Mon": "lun.",
+    "Tue": "mar.",
+    "Wed": "mer.",
+    "Thu": "jeu.",
+    "Fri": "ven.",
+    "Sat": "sam.",
+    "Sun": "dim."
+  }
+}

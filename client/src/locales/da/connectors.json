@@ -1,0 +1,35 @@
+{
+  "title": "Forbindelser",
+  "beta": "Beta",
+  "description": "Giv Aletheia sikker adgang til dine apps. {{count}} af {{total}} forbundet",
+  "loadFailed": "Kunne ikke indlæse dine forbindelser.",
+  "footer": "Sikret med OAuth. Forbind igen, hvis adgangen udløber.",
+  "expired": "Adgangen er udløbet",
+  "connected": "Forbundet",
+  "connect": "Forbind",
+  "reconnect": "Forbind igen",
+  "connecting": "Forbinder",
+  "connectName": "Forbind {{name}}",
+  "reconnectName": "Forbind {{name}} igen",
+  "categories": {
+    "All": "Alle",
+    "Email": "E-mail",
+    "Files": "Filer",
+    "Calendar": "Kalender",
+    "Communication": "Kommunikation",
+    "Knowledge": "Viden",
+    "Development": "Udvikling",
+    "Productivity": "Produktivitet"
+  },
+  "items": {
+    "gmail": "Læs e-mails og skriv svar, som du godkender",
+    "google_calendar": "Tjek din kalender, og tilføj de begivenheder, du beder om",
+    "google_drive": "Søg i og læs dine dokumenter",
+    "github": "Søg i repositorier og issues",
+    "slack": "Søg i beskeder, og læs kanaler"
+  },
+  "toast": {
+    "connected": "{{name}} er forbundet",
+    "failed": "Kunne ikke forbinde {{name}}"
+  }
+}

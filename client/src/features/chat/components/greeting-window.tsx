@@ -2,51 +2,36 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
+import { useT } from "next-i18next/client";
 
-const EMPTY_STATE_MESSAGES = (name: string) => [
-  `Hello ${name}, ready when you are.`,
-  `${name} is back. Let's think.`,
-  `Alright ${name}, what are we solving today?`,
-  `${name}'s here. Let's get into it.`,
-  `Good to see you, ${name}. What's on your mind?`,
-  `${name}, the blank page awaits.`,
-  `${name} returns!`,
-  `Where should we start, ${name}?`,
-  `Got something in mind, ${name}?`,
-];
-
-const TIME_MESSAGES = (name: string, hour: number) => {
-  if (hour < 5)
-    return [`Up late, ${name}?`, `Burning the midnight oil, ${name}?`];
-  if (hour < 12)
-    return [`Morning, ${name}.`, `Fresh start, ${name}. What's first?`];
-  if (hour < 17)
-    return [`Afternoon, ${name}.`, `Good afternoon, ${name}. What's next?`];
-  if (hour < 22)
-    return [
-      `Evening, ${name}.`,
-      `Evening, ${name}. What are we thinking about?`,
-    ];
-  return [`Late one, ${name}?`, `Night owl mode, ${name}?`];
-};
+// Keys under "greeting" in the chat namespace; each holds a list of lines
+const timeKey = (hour: number) =>
+  hour < 5
+    ? "lateNight"
+    : hour < 12
+    ? "morning"
+    : hour < 17
+    ? "afternoon"
+    : hour < 22
+    ? "evening"
+    : "night";
 
 const pick = <T,>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)];
 
 export default function GreetingWindow({ userName }: { userName: string }) {
+  const { t } = useT("chat");
   const [greeting, setGreeting] = useState<string | null>(null);
 
   useEffect(() => {
-    const firstName = userName?.trim().split(/\s+/)[0] || "there";
+    const name = userName?.trim().split(/\s+/)[0] || t("greeting.fallbackName");
     const hour = new Date().getHours();
 
     // 30% chance of appearing between time messages and empty state
-    const pool =
-      Math.random() < 0.3
-        ? TIME_MESSAGES(firstName, hour)
-        : EMPTY_STATE_MESSAGES(firstName);
+    const key = Math.random() < 0.3 ? timeKey(hour) : "any";
+    const pool = t(`greeting.${key}`, { returnObjects: true, name }) as string[];
 
     setGreeting(pick(pool));
-  }, [userName]);
+  }, [userName, t]);
 
   return (
     <div className="min-h-9 flex items-center justify-center px-2">

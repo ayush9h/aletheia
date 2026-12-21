@@ -4,6 +4,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { MessageSquare, Pin, SearchX } from "lucide-react";
 import { Command } from "cmdk";
+import { useT } from "next-i18next/client";
 
 import type { Session } from "@/types/user-message";
 
@@ -13,9 +14,6 @@ interface SessionSearchDialogProps {
   onOpenChange: (open: boolean) => void;
   onSelectSession: (sessionId: number) => void;
 }
-
-const getSessionTitle = (session: Session) =>
-  session.session_title?.trim() || "Untitled chat";
 
 // Wrap in new Date: JSON responses deliver created_at as a string despite the Date type
 const formatDate = (value: Date) =>
@@ -30,6 +28,7 @@ export function SessionSearchDialog({
   onOpenChange,
   onSelectSession,
 }: SessionSearchDialogProps) {
+  const { t } = useT("sidebar");
   const handleSelect = (sessionId: number) => {
     onSelectSession(sessionId);
     onOpenChange(false);
@@ -39,14 +38,14 @@ export function SessionSearchDialog({
     <Command.Dialog
       open={open}
       onOpenChange={onOpenChange}
-      label="Search chats"
+      label={t("searchChats")}
       loop
       overlayClassName="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
       contentClassName="fixed left-1/2 top-[20%] z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xl shadow-stone-900/10 dark:border-stone-700/60 dark:bg-stone-900 dark:shadow-black/50"
       className="font-paragraph"
     >
       <DialogPrimitive.Title className="sr-only">
-        Search chats
+        {t("searchChats")}
       </DialogPrimitive.Title>
 
       <div className="flex items-center gap-3 border-b border-stone-200 px-4 dark:border-stone-700/60">
@@ -57,7 +56,7 @@ export function SessionSearchDialog({
 
         <Command.Input
           autoFocus
-          placeholder="Search chats..."
+          placeholder={t("search.placeholder")}
           className="h-14 w-full bg-transparent text-[15px] text-stone-900 outline-none placeholder:text-stone-400 dark:text-stone-100 dark:placeholder:text-stone-500"
         />
 
@@ -67,15 +66,15 @@ export function SessionSearchDialog({
       <Command.List className="max-h-[22rem] overflow-y-auto p-1.5">
         <Command.Empty className="flex flex-col items-center gap-2 px-6 py-10 text-center text-sm text-stone-500 dark:text-stone-400">
           <SearchX aria-hidden="true" className="size-5 text-stone-400 dark:text-stone-500" />
-          No chats found.
+          {t("search.empty")}
         </Command.Empty>
 
         <Command.Group
-          heading="Chats"
+          heading={t("chats")}
           className="[&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-stone-500 dark:[&_[cmdk-group-heading]]:text-stone-400"
         >
           {sessions.map((session) => {
-            const title = getSessionTitle(session);
+            const title = session.session_title?.trim() || t("search.untitled");
             const Icon = session.is_pinned ? Pin : MessageSquare;
 
             return (
@@ -109,15 +108,15 @@ export function SessionSearchDialog({
         <span className="flex items-center gap-1.5">
           <kbd className={KBD}>↑</kbd>
           <kbd className={KBD}>↓</kbd>
-          Navigate
+          {t("search.navigate")}
         </span>
         <span className="flex items-center gap-1.5">
           <kbd className={KBD}>↵</kbd>
-          Open
+          {t("search.open")}
         </span>
         <span className="ml-auto flex items-center gap-1.5">
           <kbd className={KBD}>Ctrl K</kbd>
-          Toggle
+          {t("search.toggle")}
         </span>
       </div>
     </Command.Dialog>

@@ -1,0 +1,12 @@
+{
+  "cancel": "Annuler",
+  "save": "Enregistrer",
+  "saving": "Enregistrement...",
+  "retry": "Réessayer",
+  "close": "Fermer",
+  "notFound": {
+    "title": "Cette page n'est pas là.",
+    "description": "Le lien est peut-être cassé, ou la page a été déplacée. Revenez à l'accueil et réessayez à partir de là.",
+    "home": "Retour à l'accueil"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "cancel": "İptal",
+  "save": "Kaydet",
+  "saving": "Kaydediliyor...",
+  "retry": "Yeniden dene",
+  "close": "Kapat",
+  "notFound": {
+    "title": "Bu sayfa burada değil.",
+    "description": "Bağlantı bozuk olabilir veya sayfa taşınmış olabilir. Ana sayfaya dönüp oradan tekrar deneyin.",
+    "home": "Ana sayfaya git"
+  }
+}

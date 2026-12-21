@@ -1,0 +1,70 @@
+{
+  "title": "Instellingen",
+  "general": {
+    "title": "Algemeen",
+    "description": "Beheer het uiterlijk van de app en algemene voorkeuren.",
+    "appearance": "Weergave",
+    "darkMode": "Donkere modus",
+    "darkModeHint": "Wissel met <kbd>Ctrl Shift D</kbd> / <kbd>Ctrl Shift L</kbd>",
+    "accent": "Accentkleur",
+    "accentHint": "Markeringskleur die overal in Aletheia wordt gebruikt.",
+    "accents": {
+      "blue": "Blauw",
+      "red": "Rood",
+      "green": "Groen",
+      "orange": "Oranje"
+    },
+    "font": "Lettertype",
+    "fontHint": "OpenDyslexic maakt tekst beter leesbaar voor mensen met dyslexie."
+  },
+  "personalization": {
+    "title": "Personalisatie",
+    "description": "Pas aan hoe Aletheia je antwoordt.",
+    "saved": "Voorkeuren opgeslagen",
+    "saveFailed": "Kan je voorkeuren niet opslaan. Probeer het opnieuw.",
+    "responses": "Antwoorden",
+    "tone": "Basisstijl en toon",
+    "toneHint": "Dit bepaalt de persoonlijkheid van antwoorden, niet de mogelijkheden.",
+    "selectTone": "Toon selecteren",
+    "tones": {
+      "Efficient": "Efficiënt",
+      "Balanced": "Gebalanceerd",
+      "Creative": "Creatief",
+      "Technical": "Technisch"
+    },
+    "memory": "Geheugen",
+    "memoryHint": "Laat Aletheia nuttige details onthouden en toekomstige gesprekken personaliseren.",
+    "instructions": "Aangepaste instructies",
+    "instructionsPlaceholder": "Extra voorkeuren voor gedrag, stijl of toon",
+    "aboutYou": "Over jou",
+    "nickname": "Bijnaam",
+    "nicknamePlaceholder": "Hoe moet Aletheia je noemen?",
+    "occupation": "Beroep",
+    "occupationPlaceholder": "Je beroep of functie",
+    "more": "Meer over jou",
+    "morePlaceholder": "Interesses, waarden, voorkeuren"
+  },
+  "dataControls": {
+    "title": "Gegevensbeheer",
+    "description": "Beheer je chatgeschiedenis, privacykeuzes en juridische informatie.",
+    "deleted": "Alle chats verwijderd",
+    "deleteFailed": "Kan je chats niet verwijderen. Er is niets verwijderd. Probeer het opnieuw.",
+    "privacy": "Privacy",
+    "privacySettings": "Privacyinstellingen",
+    "privacyHint": "Wijzig privacyopties voor gepersonaliseerde inhoud of meld je ervoor af.",
+    "modify": "Wijzigen",
+    "legal": "Juridisch",
+    "legalHint": "Hoe we met je gegevens omgaan en de voorwaarden voor het gebruik van Aletheia.",
+    "links": {
+      "privacy": "Privacybeleid",
+      "terms": "Servicevoorwaarden"
+    },
+    "danger": "Gevarenzone",
+    "deleteAll": "Alle chats verwijderen",
+    "deleteAllHint": "Verwijder je volledige chatgeschiedenis definitief. Dit kan niet ongedaan worden gemaakt.",
+    "deleteAllButton": "Alles verwijderen",
+    "confirmTitle": "Alle chats verwijderen?",
+    "confirmDescription": "Elke chat in je geschiedenis wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "deleting": "Verwijderen..."
+  }
+}

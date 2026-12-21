@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "next-i18next/client";
 import {
   Bar,
   BarChart,
@@ -32,6 +33,9 @@ const formatAxisValue = (value: number) => {
 export default function WeeklyTokensChart({
   data,
 }: WeeklyTokensChartProps) {
+  const { t } = useT("analytics");
+  // The API sends English day names; show them in the active language
+  const dayLabel = (day: string) => t(`days.${day}`, { defaultValue: day });
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className="min-h-0 flex-1">
@@ -71,6 +75,7 @@ export default function WeeklyTokensChart({
               tickLine={false}
               tickMargin={10}
               tick={{ fontSize: 11 }}
+              tickFormatter={dayLabel}
               className="fill-stone-400 dark:fill-stone-500"
             />
 
@@ -95,13 +100,13 @@ export default function WeeklyTokensChart({
                 return (
                   <div className="rounded-xl border border-stone-200 bg-white px-3 py-2.5 shadow-lg dark:border-stone-700 dark:bg-stone-900">
                     <p className="text-[11px] font-medium text-stone-900 dark:text-stone-100">
-                      {item.day}
+                      {dayLabel(item.day)}
                     </p>
 
                     <p className="mt-1 text-sm font-medium text-brand-500">
                       {formatTokens(item.tokens)}{" "}
                       <span className="text-xs font-normal text-stone-400 dark:text-stone-500">
-                        tokens
+                        {t("tokens")}
                       </span>
                     </p>
                   </div>

@@ -1,0 +1,162 @@
+{
+  "greeting": {
+    "fallbackName": "du",
+    "any": [
+      "Hej {{name}}, redo när du är det.",
+      "{{name}} är tillbaka. Nu tänker vi.",
+      "Okej {{name}}, vad löser vi i dag?",
+      "{{name}} är här. Nu kör vi.",
+      "Kul att se dig, {{name}}. Vad funderar du på?",
+      "{{name}}, den tomma sidan väntar.",
+      "{{name}} är tillbaka!",
+      "Var ska vi börja, {{name}}?",
+      "Har du något i tankarna, {{name}}?"
+    ],
+    "lateNight": [
+      "Uppe sent, {{name}}?",
+      "Jobbar du till långt in på natten, {{name}}?"
+    ],
+    "morning": [
+      "God morgon, {{name}}.",
+      "Ny start, {{name}}. Vad blir först?"
+    ],
+    "afternoon": [
+      "God eftermiddag, {{name}}.",
+      "God eftermiddag, {{name}}. Vad blir nästa?"
+    ],
+    "evening": [
+      "God kväll, {{name}}.",
+      "God kväll, {{name}}. Vad funderar vi på?"
+    ],
+    "night": [
+      "En sen kväll, {{name}}?",
+      "Nattuggla i kväll, {{name}}?"
+    ]
+  },
+  "ghost": {
+    "close": "Stäng spökchatten",
+    "intro": "Du är aoratos",
+    "note": "Borta när du laddar om."
+  },
+  "status": {
+    "answering": "Aletheia svarar",
+    "ready": "Svaret är klart",
+    "loading": "Läser in chatten",
+    "loadFailed": "Det gick inte att läsa in chatten. Kontrollera anslutningen och försök igen."
+  },
+  "error": {
+    "rateLimited": "För många förfrågningar just nu. Vänta en stund och försök igen.",
+    "offline": "Du är offline. Anslut igen och försök sedan på nytt.",
+    "unfinished": "Svaret blev inte klart."
+  },
+  "memory": {
+    "turnedOn": "Minnet är på",
+    "failed": "Det gick inte att slå på minnet. Försök igen i Inställningar.",
+    "prompt": "Slå på minnet så att Aletheia kommer ihåg.",
+    "turnOn": "Slå på",
+    "dismiss": "Stäng minnesförslaget"
+  },
+  "input": {
+    "selectModel": "Välj modell",
+    "capReached": "Du har nått din veckogräns på {{limit}} tokens. Den återställs {{date}}.",
+    "capWarning": "Du har använt {{percent}}% av dina veckotokens ({{used}} / {{limit}}).",
+    "dismissWarning": "Stäng användningsvarningen",
+    "listening": "Lyssnar…",
+    "placeholderGhost": "Fråga vad som helst",
+    "placeholder": "Fråga vad som helst, eller skriv / för verktyg",
+    "message": "Meddelande",
+    "removeTool": "Ta bort {{tool}}",
+    "chooseModel": "Välj modell",
+    "stopVoice": "Stoppa röstinmatning",
+    "startVoice": "Starta röstinmatning",
+    "answering": "Svarar…",
+    "send": "Skicka meddelande",
+    "disclaimer": "Aletheia kan göra misstag. Kontrollera viktig information."
+  },
+  "plan": {
+    "used_one": "Använde {{count}} steg",
+    "used_other": "Använde {{count}} steg",
+    "planning": "Planerar",
+    "writing": "Skriver svaret",
+    "parallel_one": "{{count}} steg parallellt",
+    "parallel_other": "{{count}} steg parallellt",
+    "starting": "Startar",
+    "direct": "Svarar direkt",
+    "progress": "{{done}} av {{total}} klara",
+    "unfinished_one": "{{count}} blev inte klart",
+    "unfinished_other": "{{count}} blev inte klara",
+    "state": {
+      "pending": "Inte startat",
+      "running": "Pågår",
+      "success": "Klart",
+      "failed": "Misslyckades",
+      "stopped": "Stoppat",
+      "pending_human_approval": "Väntar på ditt godkännande"
+    },
+    "showFound": "Visa vad den hittade",
+    "hideFound": "Dölj vad den hittade"
+  },
+  "email": {
+    "badRecipient": "Kontrollera mottagarens adress.",
+    "sendFailed": "Det gick inte att skicka e-postmeddelandet.",
+    "sent": "E-post skickad till {{to}}",
+    "discarded": "Utkastet har slängts",
+    "draft": "E-postutkast",
+    "header": "Utkast · granska innan du skickar",
+    "to": "Till",
+    "subject": "Ämne",
+    "body": "Meddelandetext",
+    "discard": "Släng",
+    "sending": "Skickar",
+    "send": "Skicka"
+  },
+  "message": {
+    "renderingChart": "Ritar diagram…",
+    "copyFailed": "Det gick inte att kopiera meddelandet.",
+    "youSaid": "Du sa:",
+    "aletheiaSaid": "Aletheia sa:",
+    "showLess": "Visa mindre",
+    "showMore": "Visa mer",
+    "partialKept": "Det som kom fram finns kvar ovan.",
+    "copied": "Kopierat",
+    "copy": "Kopiera svar",
+    "stopReading": "Sluta läsa upp",
+    "readAloud": "Läs upp"
+  },
+  "slash": {
+    "tools": "Verktyg",
+    "hint": {
+      "webSearch": "Sök på webben efter aktuell information",
+      "visualize": "Gör om data till ett diagram"
+    },
+    "chart": {
+      "bar": "Stapel",
+      "horizontalBar": "Liggande stapel",
+      "stackedBar": "Staplad stapel",
+      "line": "Linje",
+      "area": "Yta",
+      "stackedArea": "Staplad yta",
+      "pie": "Cirkel",
+      "donut": "Ring",
+      "scatter": "Punkt",
+      "radar": "Radar"
+    }
+  },
+  "code": {
+    "copyFailed": "Det gick inte att kopiera koden.",
+    "code": "kod",
+    "copied": "Kopierat",
+    "copy": "Kopiera"
+  },
+  "chart": {
+    "fallbackTitle": "{{type}}diagram",
+    "downloadFailed": "Det gick inte att ladda ned diagrammet.",
+    "downloadLabel": "Ladda ned diagrammet som PNG",
+    "downloadTitle": "Ladda ned PNG"
+  },
+  "app": {
+    "openSidebar": "Öppna sidofältet",
+    "ghostTooltip": "Aoratos-chatt",
+    "startGhost": "Starta en spökchatt"
+  }
+}

@@ -3,7 +3,8 @@ import { DollarSignIcon, IndianRupeeIcon } from "lucide-react";
 export const REGIONS = [
   {
     key: "in",
-    label: "India Markets",
+    // i18n key in the finance namespace
+    label: "regions.in",
     icon: IndianRupeeIcon,
     exchange: "NSE",
     timeZone: "Asia/Kolkata",
@@ -11,7 +12,7 @@ export const REGIONS = [
   },
   {
     key: "us",
-    label: "US Markets",
+    label: "regions.us",
     icon: DollarSignIcon,
     exchange: "US",
     timeZone: "America/New_York",

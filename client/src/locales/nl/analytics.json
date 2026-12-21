@@ -1,0 +1,37 @@
+{
+  "title": "Gebruik",
+  "description": "Je abonnementsgebruik en recente activiteit.",
+  "status": {
+    "onTrack": "Op schema",
+    "approaching": "Limiet bijna bereikt",
+    "reached": "Limiet bereikt"
+  },
+  "weeklyTokens": "Wekelijkse tokens",
+  "weeklyUsage": "Wekelijks tokengebruik",
+  "limitResetHint": "Je kunt weer berichten sturen zodra je limiet wordt gereset.",
+  "left": "{{remaining}} tokens over · {{percent}}% gebruikt",
+  "resets_one": "Reset op {{date}} ({{count}} dag)",
+  "resets_other": "Reset op {{date}} ({{count}} dagen)",
+  "loading": "Statistieken laden",
+  "thisWeek": "Deze week",
+  "activity": "Activiteit",
+  "allTime": "Altijd",
+  "conversations": "Gesprekken",
+  "messagesSent": "Verzonden berichten",
+  "avgSession": "Gem. sessie",
+  "last7Days": "Tokens, afgelopen 7 dagen",
+  "total": "{{total}} totaal",
+  "noActivity": "Geen activiteit deze week",
+  "noActivityHint": "Begin een chat, dan verschijnt je dagelijkse gebruik hier.",
+  "allTimeTokens": "{{tokens}} tokens in totaal gebruikt",
+  "tokens": "tokens",
+  "days": {
+    "Mon": "ma",
+    "Tue": "di",
+    "Wed": "wo",
+    "Thu": "do",
+    "Fri": "vr",
+    "Sat": "za",
+    "Sun": "zo"
+  }
+}

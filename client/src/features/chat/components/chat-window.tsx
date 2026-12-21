@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useT } from "next-i18next/client";
 
 import { GhostIntro } from "@/features/chat/components/ghost-mode";
 import MessageList from "@/features/chat/components/message-list";
@@ -10,6 +11,7 @@ import { useAutoScroll } from "@/features/chat/hooks/useAutoScroll";
 import type { ChatWindowProps } from "@/features/chat/types/chats.types";
 
 export default function ChatWindow(props: ChatWindowProps) {
+  const { t } = useT("chat");
   const { bottomRef } = useAutoScroll(props.messages.length);
 
   const isLoading = props.sessionStatus === "loading";
@@ -21,8 +23,8 @@ export default function ChatWindow(props: ChatWindowProps) {
   const announcement =
     last?.role === "assistant" && last.prompt
       ? last.isStreaming
-        ? "Aletheia is answering"
-        : last.error || "Answer ready"
+        ? t("status.answering")
+        : last.error || t("status.ready")
       : "";
 
   return (
@@ -48,7 +50,7 @@ export default function ChatWindow(props: ChatWindowProps) {
         )}
 
         {isLoading && (
-          <div aria-busy="true" aria-label="Loading chat" className="mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 pt-6">
+          <div aria-busy="true" aria-label={t("status.loading")} className="mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 pt-6">
             {["ml-auto w-2/5", "w-4/5", "w-3/5", "ml-auto w-1/3", "w-3/4"].map((width) => (
               <div
                 key={width}
@@ -60,13 +62,13 @@ export default function ChatWindow(props: ChatWindowProps) {
 
         {loadFailed && (
           <div role="alert" className="font-paragraph flex flex-1 flex-col items-center justify-center gap-3 px-4 text-center text-sm text-stone-600 dark:text-stone-300">
-            <p>Couldn&apos;t load this chat. Check your connection and try again.</p>
+            <p>{t("status.loadFailed")}</p>
             <button
               type="button"
               onClick={props.onRetryLoad}
               className="min-h-11 cursor-pointer rounded-md border border-stone-300 px-4 text-stone-800 transition-colors hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 dark:border-stone-600 dark:text-stone-100 dark:hover:bg-stone-800"
             >
-              Retry
+              {t("common:retry")}
             </button>
           </div>
         )}

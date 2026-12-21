@@ -1,0 +1,12 @@
+{
+  "cancel": "Avbryt",
+  "save": "Spara",
+  "saving": "Sparar...",
+  "retry": "Försök igen",
+  "close": "Stäng",
+  "notFound": {
+    "title": "Sidan finns inte här.",
+    "description": "Länken kan vara trasig eller så har sidan flyttats. Gå tillbaka till startsidan och försök igen därifrån.",
+    "home": "Till startsidan"
+  }
+}

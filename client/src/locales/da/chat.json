@@ -1,0 +1,162 @@
+{
+  "greeting": {
+    "fallbackName": "du",
+    "any": [
+      "Hej {{name}}, klar når du er.",
+      "{{name}} er tilbage. Lad os tænke.",
+      "Nå {{name}}, hvad løser vi i dag?",
+      "{{name}} er her. Lad os gå i gang.",
+      "Godt at se dig, {{name}}. Hvad tænker du på?",
+      "{{name}}, den tomme side venter.",
+      "{{name}} er tilbage!",
+      "Hvor skal vi starte, {{name}}?",
+      "Har du noget i tankerne, {{name}}?"
+    ],
+    "lateNight": [
+      "Sent oppe, {{name}}?",
+      "Arbejder du til langt ud på natten, {{name}}?"
+    ],
+    "morning": [
+      "Godmorgen, {{name}}.",
+      "Ny start, {{name}}. Hvad kommer først?"
+    ],
+    "afternoon": [
+      "God eftermiddag, {{name}}.",
+      "God eftermiddag, {{name}}. Hvad nu?"
+    ],
+    "evening": [
+      "Godaften, {{name}}.",
+      "Godaften, {{name}}. Hvad tænker vi over?"
+    ],
+    "night": [
+      "En sen en, {{name}}?",
+      "Natteravn i aften, {{name}}?"
+    ]
+  },
+  "ghost": {
+    "close": "Luk spøgelseschat",
+    "intro": "Du er aoratos",
+    "note": "Forsvinder, når du genindlæser."
+  },
+  "status": {
+    "answering": "Aletheia svarer",
+    "ready": "Svaret er klar",
+    "loading": "Indlæser chat",
+    "loadFailed": "Kunne ikke indlæse chatten. Tjek din forbindelse, og prøv igen."
+  },
+  "error": {
+    "rateLimited": "For mange forespørgsler lige nu. Vent et øjeblik, og prøv igen.",
+    "offline": "Du er offline. Opret forbindelse igen, og prøv igen.",
+    "unfinished": "Svaret blev ikke færdigt."
+  },
+  "memory": {
+    "turnedOn": "Hukommelse slået til",
+    "failed": "Kunne ikke slå hukommelse til. Prøv igen i Indstillinger.",
+    "prompt": "Slå hukommelse til, så Aletheia husker.",
+    "turnOn": "Slå til",
+    "dismiss": "Afvis forslag om hukommelse"
+  },
+  "input": {
+    "selectModel": "Vælg model",
+    "capReached": "Du har nået din ugentlige grænse på {{limit}} tokens. Den nulstilles {{date}}.",
+    "capWarning": "Du har brugt {{percent}}% af dine ugentlige tokens ({{used}} / {{limit}}).",
+    "dismissWarning": "Afvis forbrugsadvarsel",
+    "listening": "Lytter…",
+    "placeholderGhost": "Spørg om hvad som helst",
+    "placeholder": "Spørg om hvad som helst, eller skriv / for værktøjer",
+    "message": "Besked",
+    "removeTool": "Fjern {{tool}}",
+    "chooseModel": "Vælg model",
+    "stopVoice": "Stop stemmeinput",
+    "startVoice": "Start stemmeinput",
+    "answering": "Svarer…",
+    "send": "Send besked",
+    "disclaimer": "Aletheia kan tage fejl. Tjek vigtige oplysninger."
+  },
+  "plan": {
+    "used_one": "Brugte {{count}} trin",
+    "used_other": "Brugte {{count}} trin",
+    "planning": "Planlægger",
+    "writing": "Skriver svaret",
+    "parallel_one": "{{count}} trin parallelt",
+    "parallel_other": "{{count}} trin parallelt",
+    "starting": "Starter",
+    "direct": "Svarer direkte",
+    "progress": "{{done}} af {{total}} færdige",
+    "unfinished_one": "{{count}} blev ikke færdigt",
+    "unfinished_other": "{{count}} blev ikke færdige",
+    "state": {
+      "pending": "Ikke startet",
+      "running": "I gang",
+      "success": "Færdig",
+      "failed": "Mislykkedes",
+      "stopped": "Stoppet",
+      "pending_human_approval": "Venter på din godkendelse"
+    },
+    "showFound": "Vis hvad den fandt",
+    "hideFound": "Skjul hvad den fandt"
+  },
+  "email": {
+    "badRecipient": "Tjek modtagerens adresse.",
+    "sendFailed": "Kunne ikke sende e-mailen.",
+    "sent": "E-mail sendt til {{to}}",
+    "discarded": "Kladde kasseret",
+    "draft": "E-mailkladde",
+    "header": "E-mailkladde · gennemse før afsendelse",
+    "to": "Til",
+    "subject": "Emne",
+    "body": "E-mailens tekst",
+    "discard": "Kassér",
+    "sending": "Sender",
+    "send": "Send"
+  },
+  "message": {
+    "renderingChart": "Tegner diagram…",
+    "copyFailed": "Kunne ikke kopiere beskeden.",
+    "youSaid": "Du sagde:",
+    "aletheiaSaid": "Aletheia sagde:",
+    "showLess": "Vis mindre",
+    "showMore": "Vis mere",
+    "partialKept": "Det, der nåede frem, er bevaret ovenfor.",
+    "copied": "Kopieret",
+    "copy": "Kopiér svar",
+    "stopReading": "Stop oplæsning",
+    "readAloud": "Læs højt"
+  },
+  "slash": {
+    "tools": "Værktøjer",
+    "hint": {
+      "webSearch": "Søg på nettet efter aktuelle oplysninger",
+      "visualize": "Gør data til et diagram"
+    },
+    "chart": {
+      "bar": "Søjle",
+      "horizontalBar": "Vandret søjle",
+      "stackedBar": "Stablet søjle",
+      "line": "Linje",
+      "area": "Område",
+      "stackedArea": "Stablet område",
+      "pie": "Cirkel",
+      "donut": "Ring",
+      "scatter": "Punkt",
+      "radar": "Radar"
+    }
+  },
+  "code": {
+    "copyFailed": "Kunne ikke kopiere koden.",
+    "code": "kode",
+    "copied": "Kopieret",
+    "copy": "Kopiér"
+  },
+  "chart": {
+    "fallbackTitle": "{{type}}-diagram",
+    "downloadFailed": "Kunne ikke downloade diagrammet.",
+    "downloadLabel": "Download diagram som PNG",
+    "downloadTitle": "Download PNG"
+  },
+  "app": {
+    "openSidebar": "Åbn sidepanel",
+    "ghostTooltip": "Aoratos-chat",
+    "startGhost": "Start en spøgelseschat"
+  }
+}

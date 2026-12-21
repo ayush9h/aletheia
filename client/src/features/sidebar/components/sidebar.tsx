@@ -53,6 +53,7 @@ import type {
   SidebarRow,
 } from "@/features/sidebar/types/sidebar.types";
 import { toast } from "sonner";
+import { useT } from "next-i18next/client";
 
 // Dialogs load on demand, keeping cmdk and connectors out of the initial bundle
 const SessionSearchDialog = dynamic(() =>
@@ -99,6 +100,7 @@ function SidebarAction({
   disabledLabel,
   shortcut,
 }: SidebarActionProps) {
+  const { t } = useT("sidebar");
   const button = (
     <button
       type="button"
@@ -120,21 +122,24 @@ function SidebarAction({
 
       <span
         className={`overflow-hidden whitespace-nowrap ${
-          open ? "animate-sidebar-in max-w-[10rem]" : "max-w-0 opacity-0"
+          open
+            ? "animate-sidebar-in min-w-0 flex-1 text-left text-ellipsis"
+            : "max-w-0 opacity-0"
         }`}
       >
         {label}
       </span>
 
+      {/* Takes no space until shown, so long translated labels keep the full row */}
       {open && shortcut && !disabled && (
-        <kbd className="font-paragraph ml-auto text-xs text-stone-400 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 dark:text-stone-500">
+        <kbd className="font-paragraph hidden shrink-0 whitespace-nowrap text-xs text-stone-400 group-hover:inline group-focus-visible:inline dark:text-stone-500">
           {shortcut}
         </kbd>
       )}
 
       {open && disabled && (
-        <span className="animate-sidebar-in ml-auto rounded bg-stone-300/20 px-1.5 py-0.5 text-[10px] font-medium text-stone-600 dark:bg-stone-700/30 dark:text-stone-400">
-          Soon
+        <span className="animate-sidebar-in ml-auto shrink-0 rounded bg-stone-300/20 px-1.5 py-0.5 text-[10px] font-medium text-stone-600 dark:bg-stone-700/30 dark:text-stone-400">
+          {t("soon")}
         </span>
       )}
     </button>
@@ -171,6 +176,7 @@ export default function Sidebar({
   setUserPref,
 }: SidebarProps) {
   const { data: auth } = useSession();
+  const { t } = useT("sidebar");
   const router = useRouter();
 
   const [searchOpen, setSearchOpen] = useState(false);
@@ -207,16 +213,16 @@ export default function Sidebar({
             title,
           },
         });
-        toast.success("Chat renamed");
+        toast.success(t("toast.renamed"));
       } catch (error) {
         console.error("Unable to rename session", {
           sessionId,
           error,
         });
-        toast.error("Couldn't rename the chat. Try again.");
+        toast.error(t("toast.renameFailed"));
       }
     },
-    [auth?.user?.id, dispatch]
+    [auth?.user?.id, dispatch, t]
   );
 
   const handlePinSession = useCallback(
@@ -237,16 +243,16 @@ export default function Sidebar({
         const pinned = data.find(
           (s: Session) => s.session_id === sessionId
         )?.is_pinned;
-        toast.success(pinned ? "Chat pinned" : "Chat unpinned");
+        toast.success(pinned ? t("toast.pinned") : t("toast.unpinned"));
       } catch (error) {
         console.error("Unable to update session pin state", {
           sessionId,
           error,
         });
-        toast.error("Couldn't update the pin. Try again.");
+        toast.error(t("toast.pinFailed"));
       }
     },
-    [auth?.user?.id, dispatch]
+    [auth?.user?.id, dispatch, t]
   );
 
   const sessionRows = useMemo<SidebarRow[]>(
@@ -307,16 +313,16 @@ export default function Sidebar({
       {open && (
         <button
           type="button"
-          aria-label="Close sidebar"
+          aria-label={t("closeSidebar")}
           className="max-md:block fixed inset-0 z-40 hidden cursor-default bg-black/40 backdrop-blur-md"
           onClick={() => onToggle(false)}
         />
       )}
       <aside
-        aria-label="Chat sidebar"
-        className={`font-paragraph max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-50 max-md:w-64 max-md:bg-white max-md:shadow-2xl dark:max-md:bg-stone-900 flex h-full shrink-0 flex-col overflow-hidden border-r border-stone-200 bg-stone-100/20 px-3 py-3 text-[15px] text-stone-800 transition-transform duration-300 ease-in-out dark:border-stone-700/50 dark:bg-stone-800/50 dark:text-stone-200 ${
+        aria-label={t("chatSidebar")}
+        className={`font-paragraph max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-50 max-md:w-74 max-md:bg-white max-md:shadow-2xl dark:max-md:bg-stone-900 flex h-full shrink-0 flex-col overflow-hidden border-r border-stone-200 bg-stone-100/20 px-3 py-3 text-[15px] text-stone-800 transition-transform duration-300 ease-in-out dark:border-stone-700/50 dark:bg-stone-800/50 dark:text-stone-200 ${
           open
-            ? "w-64 translate-x-0"
+            ? "w-74 translate-x-0"
             : "max-md:-translate-x-full w-16 cursor-col-resize "
         }`}
         onClick={() => {
@@ -329,7 +335,7 @@ export default function Sidebar({
         <header className="flex h-10 shrink-0 items-center justify-between px-1.5">
           <button
             type="button"
-            aria-label={open ? "Application home" : "Open sidebar"}
+            aria-label={open ? t("home") : t("openSidebar")}
             className="group flex shrink-0 cursor-pointer items-center justify-center"
             onClick={(event) => {
               event.stopPropagation();
@@ -352,10 +358,10 @@ export default function Sidebar({
           </button>
 
           {open && (
-            <AppTooltip label="Collapse sidebar (Ctrl B)">
+            <AppTooltip label={`${t("collapseSidebar")} (Ctrl B)`}>
               <button
                 type="button"
-                aria-label="Collapse sidebar"
+                aria-label={t("collapseSidebar")}
                 className="animate-sidebar-in flex h-8 w-8 cursor-pointer items-center justify-center rounded-md hover:bg-stone-200/70 dark:hover:bg-stone-800"
                 onClick={(event) => {
                   event.stopPropagation();
@@ -369,10 +375,10 @@ export default function Sidebar({
         </header>
 
         {/* Sidebar Actions */}
-        <nav aria-label="Chat actions" className="mt-2 shrink-0 space-y-px">
+        <nav aria-label={t("chatActions")} className="mt-2 shrink-0 space-y-px">
           <SidebarAction
             open={open}
-            label="New Chat"
+            label={t("newChat")}
             icon={<Pencil2Icon className="h-4 w-4" />}
             onClick={handleNewChat}
             shortcut="Ctrl Shift O"
@@ -380,7 +386,7 @@ export default function Sidebar({
 
           <SidebarAction
             open={open}
-            label="Search Chats"
+            label={t("searchChats")}
             icon={<MagnifyingGlassIcon className="h-4 w-4" />}
             onClick={handleOpenSearch}
             shortcut="Ctrl K"
@@ -388,7 +394,7 @@ export default function Sidebar({
 
           <SidebarAction
             open={open}
-            label="Connectors"
+            label={t("connectors")}
             icon={<PlugIcon className="h-4 w-4" />}
             onClick={handleOpenConnectors}
             shortcut="Ctrl Shift X"
@@ -396,7 +402,7 @@ export default function Sidebar({
 
           <SidebarAction
             open={open}
-            label="Finance"
+            label={t("finance")}
             icon={<TrendingUpIcon className="h-4 w-4" />}
             onClick={() => router.push("/finance")}
             shortcut="Ctrl Shift F"
@@ -408,7 +414,7 @@ export default function Sidebar({
           <div className="font-paragraph animate-sidebar-in mt-4 flex min-h-0 flex-1 flex-col overflow-hidden">
             <div className="flex shrink-0 items-center justify-between px-3 pb-1">
               <span className="text-xs text-stone-500 dark:text-stone-400">
-                Chats
+                {t("chats")}
               </span>
 
               <DropdownMenu>
@@ -418,7 +424,7 @@ export default function Sidebar({
                     className="flex h-6 cursor-pointer items-center gap-1 px-2 text-xs text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200"
                   >
                     <CaretSortIcon className="h-3 w-3" />
-                    {sortOrder === "desc" ? "Newest" : "Oldest"}
+                    {sortOrder === "desc" ? t("newest") : t("oldest")}
                   </button>
                 </DropdownMenuTrigger>
 
@@ -430,14 +436,14 @@ export default function Sidebar({
                     className="cursor-pointer dark:text-stone-200 dark:focus:bg-stone-800 dark:focus:text-stone-100"
                     onSelect={() => setSortOrder("desc")}
                   >
-                    Newest first
+                    {t("newestFirst")}
                   </DropdownMenuItem>
 
                   <DropdownMenuItem
                     className="cursor-pointer dark:text-stone-200 dark:focus:bg-stone-800 dark:focus:text-stone-100"
                     onSelect={() => setSortOrder("asc")}
                   >
-                    Oldest first
+                    {t("oldestFirst")}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -462,7 +468,7 @@ export default function Sidebar({
                     return (
                       <AccordionItem value={row.id} className="border-none">
                         <AccordionTrigger className="[&>svg:last-child]:hidden group w-fit flex-none justify-start gap-1.5 px-3 py-2 text-xs leading-none text-stone-600 hover:no-underline dark:text-stone-400">
-                          <span>{row.label}</span>
+                          <span>{t(row.label)}</span>
 
                           <ChevronDownIcon className="group-data-[state=open]:rotate-90 h-3.5 w-3.5 shrink-0 cursor-pointer transition-transform duration-200" />
                         </AccordionTrigger>
@@ -473,7 +479,7 @@ export default function Sidebar({
                   if (row.type === "empty") {
                     return (
                       <p className="px-3 py-2 text-xs text-stone-500 dark:text-stone-500">
-                        Your recent chats will appear here.
+                        {t("emptyChats")}
                       </p>
                     );
                   }

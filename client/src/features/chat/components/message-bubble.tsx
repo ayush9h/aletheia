@@ -15,6 +15,7 @@ import PlanPanel from "@/features/chat/components/plan-panel";
 import { useReadAloud } from "@/features/voice/hooks/useReadAloud";
 import type { Message } from "@/types/user-message";
 import { toast } from "sonner";
+import { useT } from "next-i18next/client";
 
 // Module-level so markdown config isn't recreated on every streamed chunk
 const REMARK_PLUGINS = [remarkGfm];
@@ -79,16 +80,21 @@ const MARKDOWN_COMPONENTS: Components = {
   ),
 };
 
+function ChartPlaceholder() {
+  const { t } = useT("chat");
+  return (
+    <span className="my-4 flex h-72 items-center justify-center rounded-lg border border-stone-200 text-xs text-stone-500 dark:border-stone-800 dark:text-stone-400">
+      {t("message.renderingChart")}
+    </span>
+  );
+}
+
 // Placeholder for partial charts
 const STREAMING_COMPONENTS: Components = {
   ...MARKDOWN_COMPONENTS,
   code(props) {
     if (/language-chart\b/.test(props.className ?? "") && !parseChartSpec(String(props.children))) {
-      return (
-        <span className="my-4 flex h-72 items-center justify-center rounded-lg border border-stone-200 text-xs text-stone-500 dark:border-stone-800 dark:text-stone-400">
-          Rendering chart…
-        </span>
-      );
+      return <ChartPlaceholder />;
     }
     return <MarkdownCode {...props} />;
   },
@@ -104,6 +110,7 @@ const MessageBubble = memo(function MessageBubble({
   message: Message;
   onRetry?: (prompt: string) => void;
 }) {
+  const { t } = useT("chat", { keyPrefix: "message" });
   const isUser = message.role === "user";
   const [copied, setCopied] = useState(false);
   const text = String(message.text ?? "");
@@ -126,13 +133,13 @@ const MessageBubble = memo(function MessageBubble({
       window.setTimeout(() => setCopied(false), 1000);
     } catch (error) {
       console.error("Copy failed", error);
-      toast.error("Couldn't copy the message.");
+      toast.error(t("copyFailed"));
     }
-  }, [text]);
+  }, [text, t]);
 
   return (
     <div>
-      <span className="sr-only">{isUser ? "You said:" : "Aletheia said:"}</span>
+      <span className="sr-only">{isUser ? t("youSaid") : t("aletheiaSaid")}</span>
       <div className={`font-paragraph flex ${isUser ? "justify-end" : "justify-start"}`}>
         <div
           className={`rounded-md text-sm ${isUser ? "max-w-[60%] whitespace-pre-wrap break-words bg-brand-500 px-4 py-2 text-stone-100 [&_a]:text-white" : "w-full min-w-0 overflow-hidden text-stone-800 dark:text-stone-200"}`}
@@ -175,7 +182,7 @@ const MessageBubble = memo(function MessageBubble({
               aria-expanded={expanded}
               className="mt-1 cursor-pointer text-xs font-medium text-white/80 underline-offset-2 hover:text-white hover:underline"
             >
-              {expanded ? "Show less" : "Show more"}
+              {expanded ? t("showLess") : t("showMore")}
             </button>
           )}
         </div>
@@ -185,7 +192,7 @@ const MessageBubble = memo(function MessageBubble({
         <div className="font-paragraph mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-stone-600 dark:text-stone-300">
           <span>
             {message.error}
-            {message.text ? " What arrived is kept above." : ""}
+            {message.text ? ` ${t("partialKept")}` : ""}
           </span>
           {onRetry && message.prompt && (
             <button
@@ -193,7 +200,7 @@ const MessageBubble = memo(function MessageBubble({
               onClick={() => onRetry(message.prompt as string)}
               className="min-h-11 cursor-pointer rounded-md border border-stone-300 px-3 md:min-h-9 text-stone-800 transition-colors hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 dark:border-stone-600 dark:text-stone-100 dark:hover:bg-stone-800"
             >
-              Retry
+              {t("common:retry")}
             </button>
           )}
         </div>
@@ -205,7 +212,7 @@ const MessageBubble = memo(function MessageBubble({
             <button
               type="button"
               onClick={handleCopy}
-              aria-label={copied ? "Copied" : "Copy response"}
+              aria-label={copied ? t("copied") : t("copy")}
               className={ACTION_BUTTON}
             >
               {copied ? (
@@ -219,8 +226,8 @@ const MessageBubble = memo(function MessageBubble({
               type="button"
               onClick={handleReadAloud}
               disabled={!isSupported}
-              aria-label={isReading ? "Stop reading" : "Read aloud"}
-              title={isReading ? "Stop reading" : "Read aloud"}
+              aria-label={isReading ? t("stopReading") : t("readAloud")}
+              title={isReading ? t("stopReading") : t("readAloud")}
               className={`${ACTION_BUTTON} disabled:cursor-not-allowed disabled:opacity-40`}
             >
               {isReading ? <StopIcon className="h-4 w-4" /> : <SpeakerLoudIcon className="h-4 w-4" />}

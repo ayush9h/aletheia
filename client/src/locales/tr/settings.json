@@ -1,0 +1,70 @@
+{
+  "title": "Ayarlar",
+  "general": {
+    "title": "Genel",
+    "description": "Uygulama görünümünü ve genel tercihlerinizi yönetin.",
+    "appearance": "Görünüm",
+    "darkMode": "Koyu mod",
+    "darkModeHint": "<kbd>Ctrl Shift D</kbd> / <kbd>Ctrl Shift L</kbd> ile değiştirin",
+    "accent": "Vurgu rengi",
+    "accentHint": "Aletheia genelinde kullanılan vurgu rengi.",
+    "accents": {
+      "blue": "Mavi",
+      "red": "Kırmızı",
+      "green": "Yeşil",
+      "orange": "Turuncu"
+    },
+    "font": "Yazı tipi",
+    "fontHint": "OpenDyslexic, disleksisi olan okuyucular için okunabilirliği artırır."
+  },
+  "personalization": {
+    "title": "Kişiselleştirme",
+    "description": "Aletheia'nın size nasıl yanıt vereceğini özelleştirin.",
+    "saved": "Tercihler kaydedildi",
+    "saveFailed": "Tercihleriniz kaydedilemedi. Tekrar deneyin.",
+    "responses": "Yanıtlar",
+    "tone": "Temel üslup ve ton",
+    "toneHint": "Bu, yeteneği değil, yanıtların kişiliğini belirler.",
+    "selectTone": "Ton seç",
+    "tones": {
+      "Efficient": "Verimli",
+      "Balanced": "Dengeli",
+      "Creative": "Yaratıcı",
+      "Technical": "Teknik"
+    },
+    "memory": "Bellek",
+    "memoryHint": "Aletheia'nın faydalı ayrıntıları hatırlamasına ve gelecekteki sohbetleri kişiselleştirmesine izin verin.",
+    "instructions": "Özel talimatlar",
+    "instructionsPlaceholder": "Ek davranış, üslup veya ton tercihleri",
+    "aboutYou": "Hakkınızda",
+    "nickname": "Takma ad",
+    "nicknamePlaceholder": "Aletheia size ne diye seslensin?",
+    "occupation": "Meslek",
+    "occupationPlaceholder": "Mesleğiniz veya rolünüz",
+    "more": "Hakkınızda daha fazlası",
+    "morePlaceholder": "İlgi alanları, değerler, tercihler"
+  },
+  "dataControls": {
+    "title": "Veri denetimleri",
+    "description": "Sohbet geçmişinizi, gizlilik tercihlerinizi ve yasal bilgileri yönetin.",
+    "deleted": "Tüm sohbetler silindi",
+    "deleteFailed": "Sohbetleriniz silinemedi. Hiçbir şey kaldırılmadı. Tekrar deneyin.",
+    "privacy": "Gizlilik",
+    "privacySettings": "Gizlilik ayarları",
+    "privacyHint": "Kişiselleştirilmiş içerik için gizlilik seçeneklerini değiştirin veya bundan çıkın.",
+    "modify": "Değiştir",
+    "legal": "Yasal",
+    "legalHint": "Verilerinizi nasıl işlediğimiz ve Aletheia kullanım koşulları.",
+    "links": {
+      "privacy": "Gizlilik Politikası",
+      "terms": "Hizmet Koşulları"
+    },
+    "danger": "Tehlikeli bölge",
+    "deleteAll": "Tüm sohbetleri sil",
+    "deleteAllHint": "Tüm sohbet geçmişinizi kalıcı olarak silin. Bu işlem geri alınamaz.",
+    "deleteAllButton": "Tümünü sil",
+    "confirmTitle": "Tüm sohbetler silinsin mi?",
+    "confirmDescription": "Geçmişinizdeki her sohbet kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+    "deleting": "Siliniyor..."
+  }
+}

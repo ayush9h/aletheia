@@ -1,0 +1,12 @@
+{
+  "cancel": "Annuller",
+  "save": "Gem",
+  "saving": "Gemmer...",
+  "retry": "Prøv igen",
+  "close": "Luk",
+  "notFound": {
+    "title": "Siden findes ikke her.",
+    "description": "Linket kan være ødelagt, eller siden kan være flyttet. Gå tilbage til forsiden, og prøv igen derfra.",
+    "home": "Gå til forsiden"
+  }
+}

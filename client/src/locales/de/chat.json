@@ -1,0 +1,162 @@
+{
+  "greeting": {
+    "fallbackName": "du",
+    "any": [
+      "Hallo {{name}}, bereit, wenn du es bist.",
+      "{{name}} ist zurück. Lass uns nachdenken.",
+      "Also {{name}}, was lösen wir heute?",
+      "{{name}} ist da. Legen wir los.",
+      "Schön, dich zu sehen, {{name}}. Was beschäftigt dich?",
+      "{{name}}, die leere Seite wartet.",
+      "{{name}} ist zurück!",
+      "Wo fangen wir an, {{name}}?",
+      "Hast du etwas im Kopf, {{name}}?"
+    ],
+    "lateNight": [
+      "Noch so spät wach, {{name}}?",
+      "Nachtschicht, {{name}}?"
+    ],
+    "morning": [
+      "Guten Morgen, {{name}}.",
+      "Neuer Start, {{name}}. Was zuerst?"
+    ],
+    "afternoon": [
+      "Guten Tag, {{name}}.",
+      "Schönen Nachmittag, {{name}}. Was steht an?"
+    ],
+    "evening": [
+      "Guten Abend, {{name}}.",
+      "Guten Abend, {{name}}. Worüber denken wir nach?"
+    ],
+    "night": [
+      "Lange Nacht, {{name}}?",
+      "Nachteulen-Modus, {{name}}?"
+    ]
+  },
+  "ghost": {
+    "close": "Geister-Chat schließen",
+    "intro": "Du bist aoratos",
+    "note": "Weg, sobald du neu lädst."
+  },
+  "status": {
+    "answering": "Aletheia antwortet",
+    "ready": "Antwort bereit",
+    "loading": "Chat wird geladen",
+    "loadFailed": "Dieser Chat konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut."
+  },
+  "error": {
+    "rateLimited": "Gerade zu viele Anfragen. Warte kurz und versuche es erneut.",
+    "offline": "Du bist offline. Verbinde dich erneut und versuche es noch einmal.",
+    "unfinished": "Die Antwort wurde nicht fertig."
+  },
+  "memory": {
+    "turnedOn": "Gedächtnis aktiviert",
+    "failed": "Gedächtnis konnte nicht aktiviert werden. Versuche es in den Einstellungen erneut.",
+    "prompt": "Aktiviere das Gedächtnis, damit Aletheia sich erinnert.",
+    "turnOn": "Aktivieren",
+    "dismiss": "Gedächtnis-Vorschlag ausblenden"
+  },
+  "input": {
+    "selectModel": "Modell wählen",
+    "capReached": "Du hast dein Wochenlimit von {{limit}} Tokens erreicht. Es wird am {{date}} zurückgesetzt.",
+    "capWarning": "Du hast {{percent}} % deiner wöchentlichen Tokens verbraucht ({{used}} / {{limit}}).",
+    "dismissWarning": "Nutzungswarnung ausblenden",
+    "listening": "Hört zu…",
+    "placeholderGhost": "Frag irgendetwas",
+    "placeholder": "Frag irgendetwas oder tippe / für Tools",
+    "message": "Nachricht",
+    "removeTool": "{{tool}} entfernen",
+    "chooseModel": "Modell wählen",
+    "stopVoice": "Spracheingabe stoppen",
+    "startVoice": "Spracheingabe starten",
+    "answering": "Antwortet…",
+    "send": "Nachricht senden",
+    "disclaimer": "Aletheia kann Fehler machen. Prüfe wichtige Informationen."
+  },
+  "plan": {
+    "used_one": "{{count}} Schritt verwendet",
+    "used_other": "{{count}} Schritte verwendet",
+    "planning": "Plant",
+    "writing": "Schreibt die Antwort",
+    "parallel_one": "{{count}} Schritt parallel",
+    "parallel_other": "{{count}} Schritte parallel",
+    "starting": "Startet",
+    "direct": "Antwortet direkt",
+    "progress": "{{done}} von {{total}} erledigt",
+    "unfinished_one": "{{count}} nicht abgeschlossen",
+    "unfinished_other": "{{count}} nicht abgeschlossen",
+    "state": {
+      "pending": "Nicht gestartet",
+      "running": "Läuft",
+      "success": "Erledigt",
+      "failed": "Fehlgeschlagen",
+      "stopped": "Gestoppt",
+      "pending_human_approval": "Wartet auf deine Freigabe"
+    },
+    "showFound": "Gefundenes anzeigen",
+    "hideFound": "Gefundenes ausblenden"
+  },
+  "email": {
+    "badRecipient": "Prüfe die Empfängeradresse.",
+    "sendFailed": "Die E-Mail konnte nicht gesendet werden.",
+    "sent": "E-Mail an {{to}} gesendet",
+    "discarded": "Entwurf verworfen",
+    "draft": "E-Mail-Entwurf",
+    "header": "E-Mail-Entwurf · vor dem Senden prüfen",
+    "to": "An",
+    "subject": "Betreff",
+    "body": "E-Mail-Text",
+    "discard": "Verwerfen",
+    "sending": "Wird gesendet",
+    "send": "Senden"
+  },
+  "message": {
+    "renderingChart": "Diagramm wird erstellt…",
+    "copyFailed": "Die Nachricht konnte nicht kopiert werden.",
+    "youSaid": "Du hast gesagt:",
+    "aletheiaSaid": "Aletheia hat gesagt:",
+    "showLess": "Weniger anzeigen",
+    "showMore": "Mehr anzeigen",
+    "partialKept": "Was angekommen ist, bleibt oben erhalten.",
+    "copied": "Kopiert",
+    "copy": "Antwort kopieren",
+    "stopReading": "Vorlesen stoppen",
+    "readAloud": "Vorlesen"
+  },
+  "slash": {
+    "tools": "Tools",
+    "hint": {
+      "webSearch": "Im Web nach aktuellen Informationen suchen",
+      "visualize": "Daten in ein Diagramm verwandeln"
+    },
+    "chart": {
+      "bar": "Balken",
+      "horizontalBar": "Horizontale Balken",
+      "stackedBar": "Gestapelte Balken",
+      "line": "Linie",
+      "area": "Fläche",
+      "stackedArea": "Gestapelte Fläche",
+      "pie": "Kreis",
+      "donut": "Ring",
+      "scatter": "Streuung",
+      "radar": "Radar"
+    }
+  },
+  "code": {
+    "copyFailed": "Der Code konnte nicht kopiert werden.",
+    "code": "Code",
+    "copied": "Kopiert",
+    "copy": "Kopieren"
+  },
+  "chart": {
+    "fallbackTitle": "{{type}}-Diagramm",
+    "downloadFailed": "Das Diagramm konnte nicht heruntergeladen werden.",
+    "downloadLabel": "Diagramm als PNG herunterladen",
+    "downloadTitle": "PNG herunterladen"
+  },
+  "app": {
+    "openSidebar": "Seitenleiste öffnen",
+    "ghostTooltip": "Aoratos-Chat",
+    "startGhost": "Geister-Chat starten"
+  }
+}

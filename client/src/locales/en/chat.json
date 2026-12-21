@@ -1,0 +1,162 @@
+{
+  "greeting": {
+    "fallbackName": "there",
+    "any": [
+      "Hello {{name}}, ready when you are.",
+      "{{name}} is back. Let's think.",
+      "Alright {{name}}, what are we solving today?",
+      "{{name}}'s here. Let's get into it.",
+      "Good to see you, {{name}}. What's on your mind?",
+      "{{name}}, the blank page awaits.",
+      "{{name}} returns!",
+      "Where should we start, {{name}}?",
+      "Got something in mind, {{name}}?"
+    ],
+    "lateNight": [
+      "Up late, {{name}}?",
+      "Burning the midnight oil, {{name}}?"
+    ],
+    "morning": [
+      "Morning, {{name}}.",
+      "Fresh start, {{name}}. What's first?"
+    ],
+    "afternoon": [
+      "Afternoon, {{name}}.",
+      "Good afternoon, {{name}}. What's next?"
+    ],
+    "evening": [
+      "Evening, {{name}}.",
+      "Evening, {{name}}. What are we thinking about?"
+    ],
+    "night": [
+      "Late one, {{name}}?",
+      "Night owl mode, {{name}}?"
+    ]
+  },
+  "ghost": {
+    "close": "Close ghost chat",
+    "intro": "You're aoratos",
+    "note": "Gone when you refresh."
+  },
+  "status": {
+    "answering": "Aletheia is answering",
+    "ready": "Answer ready",
+    "loading": "Loading chat",
+    "loadFailed": "Couldn't load this chat. Check your connection and try again."
+  },
+  "error": {
+    "rateLimited": "Too many requests right now. Wait a moment, then retry.",
+    "offline": "You're offline. Reconnect, then retry.",
+    "unfinished": "The answer didn't finish."
+  },
+  "memory": {
+    "turnedOn": "Memory turned on",
+    "failed": "Couldn't turn on memory. Try again in Settings.",
+    "prompt": "Turn on memory so Aletheia remembers.",
+    "turnOn": "Turn on",
+    "dismiss": "Dismiss memory suggestion"
+  },
+  "input": {
+    "selectModel": "Select model",
+    "capReached": "You've reached your weekly limit of {{limit}} tokens. It resets on {{date}}.",
+    "capWarning": "You've used {{percent}}% of your weekly tokens ({{used}} / {{limit}}).",
+    "dismissWarning": "Dismiss usage warning",
+    "listening": "Listening…",
+    "placeholderGhost": "Ask anything",
+    "placeholder": "Ask anything, or type / for tools",
+    "message": "Message",
+    "removeTool": "Remove {{tool}}",
+    "chooseModel": "Choose model",
+    "stopVoice": "Stop voice input",
+    "startVoice": "Start voice input",
+    "answering": "Answering…",
+    "send": "Send message",
+    "disclaimer": "Aletheia can make mistakes. Check important information."
+  },
+  "plan": {
+    "used_one": "Used {{count}} step",
+    "used_other": "Used {{count}} steps",
+    "planning": "Planning",
+    "writing": "Writing the answer",
+    "parallel_one": "{{count}} step in parallel",
+    "parallel_other": "{{count}} steps in parallel",
+    "starting": "Starting",
+    "direct": "Answering directly",
+    "progress": "{{done}} of {{total}} done",
+    "unfinished_one": "{{count}} didn't finish",
+    "unfinished_other": "{{count}} didn't finish",
+    "state": {
+      "pending": "Not started",
+      "running": "In progress",
+      "success": "Done",
+      "failed": "Failed",
+      "stopped": "Stopped",
+      "pending_human_approval": "Waiting for your approval"
+    },
+    "showFound": "Show what it found",
+    "hideFound": "Hide what it found"
+  },
+  "email": {
+    "badRecipient": "Check the recipient address.",
+    "sendFailed": "Couldn't send the email.",
+    "sent": "Email sent to {{to}}",
+    "discarded": "Draft discarded",
+    "draft": "Email draft",
+    "header": "Draft email · review before sending",
+    "to": "To",
+    "subject": "Subject",
+    "body": "Email body",
+    "discard": "Discard",
+    "sending": "Sending",
+    "send": "Send"
+  },
+  "message": {
+    "renderingChart": "Rendering chart…",
+    "copyFailed": "Couldn't copy the message.",
+    "youSaid": "You said:",
+    "aletheiaSaid": "Aletheia said:",
+    "showLess": "Show less",
+    "showMore": "Show more",
+    "partialKept": "What arrived is kept above.",
+    "copied": "Copied",
+    "copy": "Copy response",
+    "stopReading": "Stop reading",
+    "readAloud": "Read aloud"
+  },
+  "slash": {
+    "tools": "Tools",
+    "hint": {
+      "webSearch": "Search the web for current information",
+      "visualize": "Turn data into a chart"
+    },
+    "chart": {
+      "bar": "Bar",
+      "horizontalBar": "Horizontal bar",
+      "stackedBar": "Stacked bar",
+      "line": "Line",
+      "area": "Area",
+      "stackedArea": "Stacked area",
+      "pie": "Pie",
+      "donut": "Donut",
+      "scatter": "Scatter",
+      "radar": "Radar"
+    }
+  },
+  "code": {
+    "copyFailed": "Couldn't copy the code.",
+    "code": "code",
+    "copied": "Copied",
+    "copy": "Copy"
+  },
+  "chart": {
+    "fallbackTitle": "{{type}} chart",
+    "downloadFailed": "Couldn't download the chart.",
+    "downloadLabel": "Download chart as PNG",
+    "downloadTitle": "Download PNG"
+  },
+  "app": {
+    "openSidebar": "Open sidebar",
+    "ghostTooltip": "Aoratos chat",
+    "startGhost": "Start a ghost chat"
+  }
+}

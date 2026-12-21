@@ -1,0 +1,70 @@
+{
+  "title": "Inställningar",
+  "general": {
+    "title": "Allmänt",
+    "description": "Hantera appens utseende och allmänna inställningar.",
+    "appearance": "Utseende",
+    "darkMode": "Mörkt läge",
+    "darkModeHint": "Växla med <kbd>Ctrl Shift D</kbd> / <kbd>Ctrl Shift L</kbd>",
+    "accent": "Accentfärg",
+    "accentHint": "Markeringsfärg som används i hela Aletheia.",
+    "accents": {
+      "blue": "Blå",
+      "red": "Röd",
+      "green": "Grön",
+      "orange": "Orange"
+    },
+    "font": "Typsnitt",
+    "fontHint": "OpenDyslexic gör texten lättare att läsa för personer med dyslexi."
+  },
+  "personalization": {
+    "title": "Anpassning",
+    "description": "Anpassa hur Aletheia svarar dig.",
+    "saved": "Inställningarna har sparats",
+    "saveFailed": "Det gick inte att spara dina inställningar. Försök igen.",
+    "responses": "Svar",
+    "tone": "Grundstil och ton",
+    "toneHint": "Detta styr svarens personlighet, inte förmågan.",
+    "selectTone": "Välj ton",
+    "tones": {
+      "Efficient": "Effektiv",
+      "Balanced": "Balanserad",
+      "Creative": "Kreativ",
+      "Technical": "Teknisk"
+    },
+    "memory": "Minne",
+    "memoryHint": "Låt Aletheia komma ihåg användbara detaljer och anpassa framtida samtal.",
+    "instructions": "Egna instruktioner",
+    "instructionsPlaceholder": "Fler önskemål om beteende, stil eller ton",
+    "aboutYou": "Om dig",
+    "nickname": "Smeknamn",
+    "nicknamePlaceholder": "Vad ska Aletheia kalla dig?",
+    "occupation": "Yrke",
+    "occupationPlaceholder": "Ditt yrke eller din roll",
+    "more": "Mer om dig",
+    "morePlaceholder": "Intressen, värderingar, preferenser"
+  },
+  "dataControls": {
+    "title": "Datakontroller",
+    "description": "Hantera din chatthistorik, dina integritetsval och juridisk information.",
+    "deleted": "Alla chattar har raderats",
+    "deleteFailed": "Det gick inte att radera dina chattar. Inget togs bort. Försök igen.",
+    "privacy": "Integritet",
+    "privacySettings": "Integritetsinställningar",
+    "privacyHint": "Ändra integritetsalternativ för anpassat innehåll, eller välj bort det.",
+    "modify": "Ändra",
+    "legal": "Juridiskt",
+    "legalHint": "Hur vi hanterar dina data och villkoren för att använda Aletheia.",
+    "links": {
+      "privacy": "Integritetspolicy",
+      "terms": "Användarvillkor"
+    },
+    "danger": "Riskzon",
+    "deleteAll": "Radera alla chattar",
+    "deleteAllHint": "Radera hela din chatthistorik permanent. Åtgärden kan inte ångras.",
+    "deleteAllButton": "Radera alla",
+    "confirmTitle": "Radera alla chattar?",
+    "confirmDescription": "Alla chattar i din historik raderas permanent. Det går inte att ångra.",
+    "deleting": "Raderar..."
+  }
+}

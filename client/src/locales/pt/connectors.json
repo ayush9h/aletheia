@@ -1,0 +1,35 @@
+{
+  "title": "Conectores",
+  "beta": "Beta",
+  "description": "Dê ao Aletheia acesso seguro aos seus apps. {{count}} de {{total}} conectados",
+  "loadFailed": "Não foi possível carregar seus conectores.",
+  "footer": "Protegido com OAuth. Reconecte se o acesso expirar.",
+  "expired": "Acesso expirado",
+  "connected": "Conectado",
+  "connect": "Conectar",
+  "reconnect": "Reconectar",
+  "connecting": "Conectando",
+  "connectName": "Conectar {{name}}",
+  "reconnectName": "Reconectar {{name}}",
+  "categories": {
+    "All": "Todos",
+    "Email": "E-mail",
+    "Files": "Arquivos",
+    "Calendar": "Agenda",
+    "Communication": "Comunicação",
+    "Knowledge": "Conhecimento",
+    "Development": "Desenvolvimento",
+    "Productivity": "Produtividade"
+  },
+  "items": {
+    "gmail": "Ler e-mails e rascunhar respostas que você aprova",
+    "google_calendar": "Ver sua agenda e adicionar os eventos que você pedir",
+    "google_drive": "Pesquisar e ler seus documentos",
+    "github": "Pesquisar repositórios e issues",
+    "slack": "Pesquisar mensagens e ler canais"
+  },
+  "toast": {
+    "connected": "{{name}} conectado com sucesso",
+    "failed": "Não foi possível conectar {{name}}"
+  }
+}

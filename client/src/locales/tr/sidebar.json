@@ -1,0 +1,87 @@
+{
+  "soon": "Yakında",
+  "closeSidebar": "Kenar çubuğunu kapat",
+  "chatSidebar": "Sohbet kenar çubuğu",
+  "home": "Uygulama ana sayfası",
+  "openSidebar": "Kenar çubuğunu aç",
+  "collapseSidebar": "Kenar çubuğunu daralt",
+  "chatActions": "Sohbet işlemleri",
+  "newChat": "Yeni sohbet",
+  "searchChats": "Sohbetlerde ara",
+  "connectors": "Bağlayıcılar",
+  "finance": "Finans",
+  "chats": "Sohbetler",
+  "newest": "En yeni",
+  "oldest": "En eski",
+  "newestFirst": "Önce en yeni",
+  "oldestFirst": "Önce en eski",
+  "pinnedChats": "Sabitlenmiş sohbetler",
+  "recentChats": "Son sohbetler",
+  "emptyChats": "Son sohbetleriniz burada görünecek.",
+  "toast": {
+    "renamed": "Sohbet yeniden adlandırıldı",
+    "renameFailed": "Sohbet yeniden adlandırılamadı. Tekrar deneyin.",
+    "pinned": "Sohbet sabitlendi",
+    "unpinned": "Sohbetin sabitlemesi kaldırıldı",
+    "pinFailed": "Sabitleme güncellenemedi. Tekrar deneyin.",
+    "deleted": "Sohbet silindi",
+    "deleteFailed": "Sohbet silinemedi. Tekrar deneyin."
+  },
+  "item": {
+    "renameChat": "Sohbeti yeniden adlandır",
+    "options": "{{title}} seçenekleri",
+    "pin": "Sabitle",
+    "unpin": "Sabitlemeyi kaldır",
+    "rename": "Yeniden adlandır",
+    "delete": "Sil"
+  },
+  "search": {
+    "placeholder": "Sohbetlerde ara...",
+    "empty": "Sohbet bulunamadı.",
+    "untitled": "Adsız sohbet",
+    "navigate": "Gezin",
+    "open": "Aç",
+    "toggle": "Değiştir"
+  },
+  "delete": {
+    "title": "Sohbet silinsin mi?",
+    "description": "<b>{{title}}</b> kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+    "deleting": "Siliniyor..."
+  },
+  "account": {
+    "user": "Kullanıcı",
+    "signOutFailed": "Çıkış yapılamadı. Tekrar deneyin.",
+    "open": "{{name}} için hesap menüsünü aç",
+    "account": "Hesap",
+    "settings": "Ayarlar",
+    "usage": "Kullanım",
+    "language": "Dil",
+    "help": "Yardım",
+    "shortcuts": "Klavye kısayolları",
+    "aboutDeveloper": "Geliştirici hakkında",
+    "logOut": "Çıkış yap",
+    "loggingOut": "Çıkış yapılıyor..."
+  },
+  "shortcuts": {
+    "title": "Klavye kısayolları",
+    "macHint": "macOS'ta Ctrl yerine Cmd kullanın.",
+    "general": "Genel",
+    "searchChats": "Sohbetlerde ara",
+    "newChat": "Yeni sohbet",
+    "toggleSidebar": "Kenar çubuğunu aç/kapat",
+    "ghostMode": "Hayalet modunu aç/kapat",
+    "connectors": "Bağlayıcılar",
+    "finance": "Finans",
+    "settings": "Ayarlar",
+    "theme": "Tema",
+    "darkMode": "Koyu mod",
+    "lightMode": "Açık mod",
+    "chatOptions": "Sohbet seçenekleri menüsü",
+    "pin": "Sabitle / kaldır",
+    "rename": "Yeniden adlandır",
+    "delete": "Sil"
+  },
+  "languageDialog": {
+    "description": "Aletheia'nın kullanacağı dili seçin."
+  }
+}

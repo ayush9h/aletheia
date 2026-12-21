@@ -1,0 +1,37 @@
+{
+  "title": "Användning",
+  "description": "Din plananvändning och senaste aktivitet.",
+  "status": {
+    "onTrack": "Enligt plan",
+    "approaching": "Närmar sig gränsen",
+    "reached": "Gränsen är nådd"
+  },
+  "weeklyTokens": "Veckotokens",
+  "weeklyUsage": "Tokenanvändning per vecka",
+  "limitResetHint": "Du kan skicka nya meddelanden när gränsen återställs.",
+  "left": "{{remaining}} tokens kvar · {{percent}}% använt",
+  "resets_one": "Återställs {{date}} ({{count}} dag)",
+  "resets_other": "Återställs {{date}} ({{count}} dagar)",
+  "loading": "Läser in statistik",
+  "thisWeek": "Den här veckan",
+  "activity": "Aktivitet",
+  "allTime": "Totalt",
+  "conversations": "Samtal",
+  "messagesSent": "Skickade meddelanden",
+  "avgSession": "Snittsession",
+  "last7Days": "Tokens, senaste 7 dagarna",
+  "total": "{{total}} totalt",
+  "noActivity": "Ingen aktivitet den här veckan",
+  "noActivityHint": "Starta en chatt så visas din dagliga användning här.",
+  "allTimeTokens": "{{tokens}} tokens använda totalt",
+  "tokens": "tokens",
+  "days": {
+    "Mon": "mån",
+    "Tue": "tis",
+    "Wed": "ons",
+    "Thu": "tor",
+    "Fri": "fre",
+    "Sat": "lör",
+    "Sun": "sön"
+  }
+}

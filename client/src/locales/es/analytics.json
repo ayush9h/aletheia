@@ -1,0 +1,37 @@
+{
+  "title": "Uso",
+  "description": "El uso de tu plan y tu actividad reciente.",
+  "status": {
+    "onTrack": "En buen camino",
+    "approaching": "Cerca del límite",
+    "reached": "Límite alcanzado"
+  },
+  "weeklyTokens": "Tokens semanales",
+  "weeklyUsage": "Uso semanal de tokens",
+  "limitResetHint": "Podrás enviar mensajes nuevos cuando se restablezca tu límite.",
+  "left": "Quedan {{remaining}} tokens · {{percent}}% usado",
+  "resets_one": "Se restablece el {{date}} ({{count}} día)",
+  "resets_other": "Se restablece el {{date}} ({{count}} días)",
+  "loading": "Cargando estadísticas",
+  "thisWeek": "Esta semana",
+  "activity": "Actividad",
+  "allTime": "Desde siempre",
+  "conversations": "Conversaciones",
+  "messagesSent": "Mensajes enviados",
+  "avgSession": "Sesión media",
+  "last7Days": "Tokens, últimos 7 días",
+  "total": "{{total}} en total",
+  "noActivity": "Sin actividad esta semana",
+  "noActivityHint": "Empieza un chat y tu uso diario aparecerá aquí.",
+  "allTimeTokens": "{{tokens}} tokens usados desde siempre",
+  "tokens": "tokens",
+  "days": {
+    "Mon": "lun",
+    "Tue": "mar",
+    "Wed": "mié",
+    "Thu": "jue",
+    "Fri": "vie",
+    "Sat": "sáb",
+    "Sun": "dom"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "soon": "Binnenkort",
+  "closeSidebar": "Zijbalk sluiten",
+  "chatSidebar": "Chatzijbalk",
+  "home": "Startpagina van de app",
+  "openSidebar": "Zijbalk openen",
+  "collapseSidebar": "Zijbalk inklappen",
+  "chatActions": "Chatacties",
+  "newChat": "Nieuwe chat",
+  "searchChats": "Chats zoeken",
+  "connectors": "Koppelingen",
+  "finance": "Financiën",
+  "chats": "Chats",
+  "newest": "Nieuwste",
+  "oldest": "Oudste",
+  "newestFirst": "Nieuwste eerst",
+  "oldestFirst": "Oudste eerst",
+  "pinnedChats": "Vastgezette chats",
+  "recentChats": "Recente chats",
+  "emptyChats": "Je recente chats verschijnen hier.",
+  "toast": {
+    "renamed": "Chat hernoemd",
+    "renameFailed": "Kan de chat niet hernoemen. Probeer het opnieuw.",
+    "pinned": "Chat vastgezet",
+    "unpinned": "Chat losgemaakt",
+    "pinFailed": "Kan het vastzetten niet bijwerken. Probeer het opnieuw.",
+    "deleted": "Chat verwijderd",
+    "deleteFailed": "Kan de chat niet verwijderen. Probeer het opnieuw."
+  },
+  "item": {
+    "renameChat": "Chat hernoemen",
+    "options": "Opties voor {{title}}",
+    "pin": "Vastzetten",
+    "unpin": "Losmaken",
+    "rename": "Hernoemen",
+    "delete": "Verwijderen"
+  },
+  "search": {
+    "placeholder": "Chats zoeken...",
+    "empty": "Geen chats gevonden.",
+    "untitled": "Naamloze chat",
+    "navigate": "Navigeren",
+    "open": "Openen",
+    "toggle": "Wisselen"
+  },
+  "delete": {
+    "title": "Chat verwijderen?",
+    "description": "Hiermee wordt <b>{{title}}</b> definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "deleting": "Verwijderen..."
+  },
+  "account": {
+    "user": "Gebruiker",
+    "signOutFailed": "Kan niet uitloggen. Probeer het opnieuw.",
+    "open": "Accountmenu openen voor {{name}}",
+    "account": "Account",
+    "settings": "Instellingen",
+    "usage": "Gebruik",
+    "language": "Taal",
+    "help": "Help",
+    "shortcuts": "Sneltoetsen",
+    "aboutDeveloper": "Over de ontwikkelaar",
+    "logOut": "Uitloggen",
+    "loggingOut": "Uitloggen..."
+  },
+  "shortcuts": {
+    "title": "Sneltoetsen",
+    "macHint": "Gebruik op macOS Cmd in plaats van Ctrl.",
+    "general": "Algemeen",
+    "searchChats": "Chats zoeken",
+    "newChat": "Nieuwe chat",
+    "toggleSidebar": "Zijbalk tonen/verbergen",
+    "ghostMode": "Spookmodus aan/uit",
+    "connectors": "Koppelingen",
+    "finance": "Financiën",
+    "settings": "Instellingen",
+    "theme": "Thema",
+    "darkMode": "Donkere modus",
+    "lightMode": "Lichte modus",
+    "chatOptions": "Menu met chatopties",
+    "pin": "Vastzetten / losmaken",
+    "rename": "Hernoemen",
+    "delete": "Verwijderen"
+  },
+  "languageDialog": {
+    "description": "Kies de taal die Aletheia gebruikt."
+  }
+}

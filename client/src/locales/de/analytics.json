@@ -1,0 +1,37 @@
+{
+  "title": "Nutzung",
+  "description": "Die Nutzung deines Tarifs und deine letzte Aktivität.",
+  "status": {
+    "onTrack": "Im Rahmen",
+    "approaching": "Limit fast erreicht",
+    "reached": "Limit erreicht"
+  },
+  "weeklyTokens": "Wöchentliche Tokens",
+  "weeklyUsage": "Wöchentliche Token-Nutzung",
+  "limitResetHint": "Du kannst neue Nachrichten senden, sobald dein Limit zurückgesetzt wird.",
+  "left": "{{remaining}} Tokens übrig · {{percent}} % verbraucht",
+  "resets_one": "Zurückgesetzt am {{date}} ({{count}} Tag)",
+  "resets_other": "Zurückgesetzt am {{date}} ({{count}} Tage)",
+  "loading": "Statistiken werden geladen",
+  "thisWeek": "Diese Woche",
+  "activity": "Aktivität",
+  "allTime": "Gesamt",
+  "conversations": "Unterhaltungen",
+  "messagesSent": "Gesendete Nachrichten",
+  "avgSession": "Ø Sitzung",
+  "last7Days": "Tokens, letzte 7 Tage",
+  "total": "{{total}} gesamt",
+  "noActivity": "Keine Aktivität diese Woche",
+  "noActivityHint": "Starte einen Chat, dann erscheint deine tägliche Nutzung hier.",
+  "allTimeTokens": "{{tokens}} Tokens insgesamt verbraucht",
+  "tokens": "Tokens",
+  "days": {
+    "Mon": "Mo",
+    "Tue": "Di",
+    "Wed": "Mi",
+    "Thu": "Do",
+    "Fri": "Fr",
+    "Sat": "Sa",
+    "Sun": "So"
+  }
+}

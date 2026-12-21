@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BASE_PATH } from "@/lib/site";
+import { getT } from "@/lib/i18n/server";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const { t } = await getT();
   return (
     <main className="min-h-dvh font-paragraph grid place-items-center bg-stone-100/40 px-6 py-8 text-stone-900 dark:bg-stone-800/60 dark:text-stone-100">
       <div className="flex flex-col items-center text-center">
@@ -22,18 +24,17 @@ export default function NotFound() {
         </p>
 
         <h1 className="mb-2 mt-6 text-[clamp(2rem,5vw,2.75rem)] font-normal leading-[1.1]">
-          This page isn&apos;t here.
+          {t("notFound.title")}
         </h1>
         <p className="mb-8 max-w-[34ch] text-[1.0625rem] leading-relaxed text-stone-500 dark:text-stone-400">
-          The link may be broken, or the page may have moved. Head back home and
-          try again from there.
+          {t("notFound.description")}
         </p>
 
         <Link
           href="/"
           className="inline-block rounded-md  bg-brand-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-700 focus-visible:outline-offset-[3px] focus-visible:outline-brand-500"
         >
-          Go to home
+          {t("notFound.home")}
         </Link>
       </div>
     </main>

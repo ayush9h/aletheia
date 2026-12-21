@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { signIn } from "next-auth/react";
 import { Loader2 } from "lucide-react";
+import { useT } from "next-i18next/client";
 
 import { Button } from "@/components/ui/button";
 import { authProviders } from "@/features/auth/config/auth-providers";
@@ -12,6 +13,7 @@ import { cn } from "@/lib/utils";
 
 // Only interactive part of the login page, keeps the rest server-rendered
 export default function ProviderButtons() {
+  const { t } = useT("auth");
   const [pendingId, setPendingId] = useState<string | null>(null);
 
   const handleSignIn = async (id: string) => {
@@ -27,7 +29,7 @@ export default function ProviderButtons() {
     <div
       className="mx-auto flex w-full max-w-[400px] flex-col gap-3"
       role="group"
-      aria-label="Sign in options"
+      aria-label={t("options")}
     >
       {authProviders.map((item) => (
         <Button
@@ -57,7 +59,7 @@ export default function ProviderButtons() {
               />
             )}
             <span className="whitespace-nowrap">
-              {pendingId === item.id ? "Redirecting…" : item.label}
+              {pendingId === item.id ? t("redirecting") : t("continueWith", { provider: item.name })}
             </span>
           </span>
         </Button>

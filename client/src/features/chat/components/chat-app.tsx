@@ -20,11 +20,13 @@ import { useUserPreferences } from "@/features/settings/hooks/useUserPref";
 import Sidebar from "@/features/sidebar/components/sidebar";
 import { userChats } from "@/lib/api/user-data";
 import { BASE_PATH } from "@/lib/site";
+import { useT } from "next-i18next/client";
 import type { UserPrefProps } from "@/types/user-pref";
 
 const MOBILE_QUERY = "(max-width: 767px)";
 
 export default function ChatApp({ initialSessionId }: { initialSessionId?: number }) {
+  const { t } = useT("chat");
   const { data: session } = useSession();
   const userId = session?.user?.id;
 
@@ -119,7 +121,7 @@ export default function ChatApp({ initialSessionId }: { initialSessionId?: numbe
         state.ghost
           ? "dark:bg-stone-950 grid-cols-1 bg-stone-100"
           : sidebarOpen
-          ? "grid-cols-[16rem_minmax(0,1fr)]"
+          ? "grid-cols-[18.5rem_minmax(0,1fr)]"
           : "grid-cols-[4rem_minmax(0,1fr)]"
       } max-md:grid-cols-1`}
     >
@@ -145,17 +147,17 @@ export default function ChatApp({ initialSessionId }: { initialSessionId?: numbe
           <div className="flex shrink-0 items-center gap-2 bg-stone-100/40 px-3 py-2 dark:bg-stone-800/60">
             <button
               type="button"
-              aria-label="Open sidebar"
+              aria-label={t("app.openSidebar")}
               onClick={openSidebar}
               className="size-9 flex shrink-0 cursor-pointer items-center justify-center rounded-md text-stone-600 transition-colors hover:bg-stone-200 dark:text-stone-300 dark:hover:bg-stone-800 md:hidden"
             >
               <HamburgerMenuIcon className="size-4" />
             </button>
 
-            <AppTooltip label="Aoratos chat (Ctrl Shift G)">
+            <AppTooltip label={`${t("app.ghostTooltip")} (Ctrl Shift G)`}>
               <button
                 type="button"
-                aria-label="Start a ghost chat"
+                aria-label={t("app.startGhost")}
                 aria-pressed={false}
                 onClick={() => dispatch({ type: "SET_GHOST", payload: true })}
                 className="size-9 ml-auto flex shrink-0 cursor-pointer items-center justify-center rounded-lg text-stone-500 transition-colors hover:bg-stone-200 hover:text-stone-700 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-200"

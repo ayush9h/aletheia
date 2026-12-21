@@ -2,13 +2,13 @@
 export const authProviders = [
   {
     id: "google",
-    label: "Continue with Google",
+    name: "Google",
     icon: "https://www.svgrepo.com/show/475656/google-color.svg",
     title: "Google Logo",
   },
   {
     id: "github",
-    label: "Continue with GitHub",
+    name: "GitHub",
     icon: "https://www.svgrepo.com/show/512317/github-142.svg",
     title: "GitHub Logo",
     // Black mark disappears on the dark button
@@ -16,7 +16,7 @@ export const authProviders = [
   },
   {
     id: "discord",
-    label: "Continue with Discord",
+    name: "Discord",
     icon: "https://www.svgrepo.com/show/353655/discord-icon.svg",
     title: "Discord Logo",
   },

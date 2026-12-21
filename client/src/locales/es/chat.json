@@ -1,0 +1,162 @@
+{
+  "greeting": {
+    "fallbackName": "amigo",
+    "any": [
+      "Hola {{name}}, listo cuando tú lo estés.",
+      "{{name}} ha vuelto. Pensemos.",
+      "Bien, {{name}}, ¿qué resolvemos hoy?",
+      "{{name}} está aquí. Manos a la obra.",
+      "Qué bueno verte, {{name}}. ¿Qué tienes en mente?",
+      "{{name}}, la página en blanco te espera.",
+      "¡{{name}} regresa!",
+      "¿Por dónde empezamos, {{name}}?",
+      "¿Tienes algo en mente, {{name}}?"
+    ],
+    "lateNight": [
+      "¿Despierto tan tarde, {{name}}?",
+      "¿Quemando las pestañas, {{name}}?"
+    ],
+    "morning": [
+      "Buenos días, {{name}}.",
+      "Nuevo comienzo, {{name}}. ¿Qué va primero?"
+    ],
+    "afternoon": [
+      "Buenas tardes, {{name}}.",
+      "Buenas tardes, {{name}}. ¿Qué sigue?"
+    ],
+    "evening": [
+      "Buenas noches, {{name}}.",
+      "Buenas noches, {{name}}. ¿En qué estamos pensando?"
+    ],
+    "night": [
+      "¿Noche larga, {{name}}?",
+      "¿Modo búho nocturno, {{name}}?"
+    ]
+  },
+  "ghost": {
+    "close": "Cerrar chat fantasma",
+    "intro": "Eres aoratos",
+    "note": "Desaparece al recargar."
+  },
+  "status": {
+    "answering": "Aletheia está respondiendo",
+    "ready": "Respuesta lista",
+    "loading": "Cargando chat",
+    "loadFailed": "No se pudo cargar este chat. Revisa tu conexión e inténtalo de nuevo."
+  },
+  "error": {
+    "rateLimited": "Demasiadas solicitudes ahora mismo. Espera un momento y reintenta.",
+    "offline": "Estás sin conexión. Vuelve a conectarte y reintenta.",
+    "unfinished": "La respuesta no terminó."
+  },
+  "memory": {
+    "turnedOn": "Memoria activada",
+    "failed": "No se pudo activar la memoria. Inténtalo de nuevo en Configuración.",
+    "prompt": "Activa la memoria para que Aletheia recuerde.",
+    "turnOn": "Activar",
+    "dismiss": "Descartar sugerencia de memoria"
+  },
+  "input": {
+    "selectModel": "Seleccionar modelo",
+    "capReached": "Has alcanzado tu límite semanal de {{limit}} tokens. Se restablece el {{date}}.",
+    "capWarning": "Has usado el {{percent}}% de tus tokens semanales ({{used}} / {{limit}}).",
+    "dismissWarning": "Descartar aviso de uso",
+    "listening": "Escuchando…",
+    "placeholderGhost": "Pregunta lo que quieras",
+    "placeholder": "Pregunta lo que quieras, o escribe / para herramientas",
+    "message": "Mensaje",
+    "removeTool": "Quitar {{tool}}",
+    "chooseModel": "Elegir modelo",
+    "stopVoice": "Detener entrada de voz",
+    "startVoice": "Iniciar entrada de voz",
+    "answering": "Respondiendo…",
+    "send": "Enviar mensaje",
+    "disclaimer": "Aletheia puede cometer errores. Verifica la información importante."
+  },
+  "plan": {
+    "used_one": "Usó {{count}} paso",
+    "used_other": "Usó {{count}} pasos",
+    "planning": "Planificando",
+    "writing": "Escribiendo la respuesta",
+    "parallel_one": "{{count}} paso en paralelo",
+    "parallel_other": "{{count}} pasos en paralelo",
+    "starting": "Iniciando",
+    "direct": "Respondiendo directamente",
+    "progress": "{{done}} de {{total}} listos",
+    "unfinished_one": "{{count}} no terminó",
+    "unfinished_other": "{{count}} no terminaron",
+    "state": {
+      "pending": "Sin empezar",
+      "running": "En curso",
+      "success": "Listo",
+      "failed": "Falló",
+      "stopped": "Detenido",
+      "pending_human_approval": "Esperando tu aprobación"
+    },
+    "showFound": "Mostrar lo que encontró",
+    "hideFound": "Ocultar lo que encontró"
+  },
+  "email": {
+    "badRecipient": "Revisa la dirección del destinatario.",
+    "sendFailed": "No se pudo enviar el correo.",
+    "sent": "Correo enviado a {{to}}",
+    "discarded": "Borrador descartado",
+    "draft": "Borrador de correo",
+    "header": "Borrador de correo · revísalo antes de enviar",
+    "to": "Para",
+    "subject": "Asunto",
+    "body": "Cuerpo del correo",
+    "discard": "Descartar",
+    "sending": "Enviando",
+    "send": "Enviar"
+  },
+  "message": {
+    "renderingChart": "Generando gráfico…",
+    "copyFailed": "No se pudo copiar el mensaje.",
+    "youSaid": "Tú dijiste:",
+    "aletheiaSaid": "Aletheia dijo:",
+    "showLess": "Mostrar menos",
+    "showMore": "Mostrar más",
+    "partialKept": "Lo que llegó se conserva arriba.",
+    "copied": "Copiado",
+    "copy": "Copiar respuesta",
+    "stopReading": "Dejar de leer",
+    "readAloud": "Leer en voz alta"
+  },
+  "slash": {
+    "tools": "Herramientas",
+    "hint": {
+      "webSearch": "Busca en la web información actual",
+      "visualize": "Convierte datos en un gráfico"
+    },
+    "chart": {
+      "bar": "Barras",
+      "horizontalBar": "Barras horizontales",
+      "stackedBar": "Barras apiladas",
+      "line": "Líneas",
+      "area": "Área",
+      "stackedArea": "Área apilada",
+      "pie": "Circular",
+      "donut": "Anillo",
+      "scatter": "Dispersión",
+      "radar": "Radar"
+    }
+  },
+  "code": {
+    "copyFailed": "No se pudo copiar el código.",
+    "code": "código",
+    "copied": "Copiado",
+    "copy": "Copiar"
+  },
+  "chart": {
+    "fallbackTitle": "Gráfico de {{type}}",
+    "downloadFailed": "No se pudo descargar el gráfico.",
+    "downloadLabel": "Descargar gráfico como PNG",
+    "downloadTitle": "Descargar PNG"
+  },
+  "app": {
+    "openSidebar": "Abrir barra lateral",
+    "ghostTooltip": "Chat Aoratos",
+    "startGhost": "Iniciar un chat fantasma"
+  }
+}

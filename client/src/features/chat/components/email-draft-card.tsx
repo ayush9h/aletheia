@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, Loader2, Mail, Send } from "lucide-react";
+import { useT } from "next-i18next/client";
 
 import { BASE_PATH } from "@/lib/site";
 import type { EmailDraft } from "@/types/user-message";
@@ -12,6 +13,7 @@ const FIELD =
 type Status = "draft" | "sending" | "sent" | "discarded";
 
 export default function EmailDraftCard({ draft }: { draft: EmailDraft }) {
+  const { t } = useT("chat", { keyPrefix: "email" });
   const [to, setTo] = useState(draft.to);
   const [subject, setSubject] = useState(draft.subject);
   const [body, setBody] = useState(draft.body);
@@ -31,12 +33,12 @@ export default function EmailDraftCard({ draft }: { draft: EmailDraft }) {
         const data = await response.json().catch(() => null);
         const detail = typeof data?.detail === "string" ? data.detail : null;
         throw new Error(
-          detail ?? (response.status === 422 ? "Check the recipient address." : "Couldn't send the email."),
+          detail ?? (response.status === 422 ? t("badRecipient") : t("sendFailed")),
         );
       }
       setStatus("sent");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't send the email.");
+      setError(err instanceof Error ? err.message : t("sendFailed"));
       setStatus("draft");
     }
   };
@@ -45,7 +47,7 @@ export default function EmailDraftCard({ draft }: { draft: EmailDraft }) {
     return (
       <p className="font-paragraph my-2 flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400">
         {status === "sent" ? <Check className="size-3.5 text-emerald-600" /> : <Mail className="size-3.5" />}
-        {status === "sent" ? `Email sent to ${to}` : "Draft discarded"}
+        {status === "sent" ? t("sent", { to }) : t("discarded")}
       </p>
     );
   }
@@ -54,28 +56,28 @@ export default function EmailDraftCard({ draft }: { draft: EmailDraft }) {
 
   return (
     <section
-      aria-label="Email draft"
+      aria-label={t("draft")}
       className="font-paragraph my-3 overflow-hidden rounded-xl border border-stone-200 bg-white dark:border-stone-700/50 dark:bg-stone-900"
     >
       <header className="flex items-center gap-2 border-b border-stone-200 bg-stone-50 px-3 py-2 text-xs font-medium text-stone-600 dark:border-stone-700/50 dark:bg-stone-950 dark:text-stone-300">
         <Mail className="size-3.5" />
-        Draft email · review before sending
+        {t("header")}
       </header>
 
       <div className="divide-y divide-stone-200 dark:divide-stone-700/50">
         <label className="flex items-center gap-2 px-3 py-2">
-          <span className="w-14 shrink-0 text-xs text-stone-500">To</span>
+          <span className="w-14 shrink-0 text-xs text-stone-500">{t("to")}</span>
           <input value={to} onChange={(e) => setTo(e.target.value)} disabled={busy} type="email" className={FIELD} />
         </label>
         <label className="flex items-center gap-2 px-3 py-2">
-          <span className="w-14 shrink-0 text-xs text-stone-500">Subject</span>
+          <span className="w-14 shrink-0 text-xs text-stone-500">{t("subject")}</span>
           <input value={subject} onChange={(e) => setSubject(e.target.value)} disabled={busy} className={FIELD} />
         </label>
         <textarea
           value={body}
           onChange={(e) => setBody(e.target.value)}
           disabled={busy}
-          aria-label="Email body"
+          aria-label={t("body")}
           rows={Math.min(12, Math.max(4, body.split("\n").length + 1))}
           className={`${FIELD} block resize-y px-3 py-2 leading-6`}
         />
@@ -93,7 +95,7 @@ export default function EmailDraftCard({ draft }: { draft: EmailDraft }) {
           disabled={busy}
           className="h-8 cursor-pointer rounded-lg px-3 text-[13px] font-medium text-stone-600 hover:bg-stone-200 disabled:cursor-not-allowed dark:text-stone-300 dark:hover:bg-stone-800"
         >
-          Discard
+          {t("discard")}
         </button>
         <button
           type="button"
@@ -102,7 +104,7 @@ export default function EmailDraftCard({ draft }: { draft: EmailDraft }) {
           className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-brand-500 px-3 text-[13px] font-medium text-white hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {busy ? <Loader2 className="size-3.5 animate-spin" /> : <Send className="size-3.5" />}
-          {busy ? "Sending" : "Send"}
+          {busy ? t("sending") : t("send")}
         </button>
       </footer>
     </section>

@@ -13,6 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useSession } from "next-auth/react";
+import { useT } from "next-i18next/client";
 
 import {
   Dialog,
@@ -74,25 +75,26 @@ function formatNumber(value: number) {
 const usageStatus = {
   ok: {
     icon: CircleCheck,
-    label: "On track",
+    label: "onTrack",
     bar: "bg-brand-500",
     pill: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400",
   },
   warning: {
     icon: TriangleAlert,
-    label: "Approaching limit",
+    label: "approaching",
     bar: "bg-amber-500",
     pill: "bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-400",
   },
   reached: {
     icon: CircleAlert,
-    label: "Limit reached",
+    label: "reached",
     bar: "bg-red-500",
     pill: "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-400",
   },
 };
 
 function WeeklyUsageCard({ usage }: { usage: UsageResponse }) {
+  const { t } = useT("analytics");
   const ratio = usage.tokens_used / usage.token_limit;
   const remaining = Math.max(usage.token_limit - usage.tokens_used, 0);
   const status =
@@ -118,7 +120,7 @@ function WeeklyUsageCard({ usage }: { usage: UsageResponse }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs text-stone-500 dark:text-stone-400">
-            Weekly tokens
+            {t("weeklyTokens")}
           </p>
 
           <p className="text-stone-950 mt-1.5 text-3xl font-medium tracking-[-0.04em] dark:text-white">
@@ -136,13 +138,13 @@ function WeeklyUsageCard({ usage }: { usage: UsageResponse }) {
           )}
         >
           <StatusIcon className="size-3.5" aria-hidden />
-          {status.label}
+          {t(`status.${status.label}`)}
         </span>
       </div>
 
       <div
         role="progressbar"
-        aria-label="Weekly token usage"
+        aria-label={t("weeklyUsage")}
         aria-valuemin={0}
         aria-valuemax={usage.token_limit}
         aria-valuenow={Math.min(usage.tokens_used, usage.token_limit)}
@@ -160,16 +162,16 @@ function WeeklyUsageCard({ usage }: { usage: UsageResponse }) {
       <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-stone-500 dark:text-stone-400">
         <span>
           {ratio >= 1
-            ? "You can send new messages once your limit resets."
-            : `${formatNumber(remaining)} tokens left · ${Math.floor(
-                ratio * 100
-              )}% used`}
+            ? t("limitResetHint")
+            : t("left", {
+                remaining: formatNumber(remaining),
+                percent: Math.floor(ratio * 100),
+              })}
         </span>
 
         <span className="inline-flex items-center gap-1.5">
           <CalendarClock className="size-3.5" aria-hidden />
-          Resets {resetLabel} ({daysToReset}{" "}
-          {daysToReset === 1 ? "day" : "days"})
+          {t("resets", { date: resetLabel, count: daysToReset })}
         </span>
       </div>
     </div>
@@ -217,8 +219,9 @@ function SectionHeading({ title, hint }: { title: string; hint?: string }) {
 }
 
 function LoadingSkeleton() {
+  const { t } = useT("analytics");
   return (
-    <div className="animate-pulse space-y-6" aria-label="Loading analytics">
+    <div className="animate-pulse space-y-6" aria-label={t("loading")}>
       <div className="h-36 rounded-xl bg-stone-100 dark:bg-stone-800/50" />
       <div className="grid gap-3 sm:grid-cols-3">
         {[0, 1, 2].map((i) => (
@@ -238,6 +241,7 @@ export default function AnalyticsDialog({
   onOpenChange,
 }: AnalyticsDialogProps) {
   const { data: session } = useSession();
+  const { t } = useT("analytics");
   const userId = session?.user?.id;
 
   const [analytics, setAnalytics] = useState<AnalyticsResponse>(emptyAnalytics);
@@ -303,11 +307,11 @@ export default function AnalyticsDialog({
 
               <div className="min-w-0 text-left">
                 <DialogTitle className="text-base font-semibold">
-                  Usage
+                  {t("title")}
                 </DialogTitle>
 
                 <DialogDescription className="mt-1 text-xs leading-5 text-stone-500 dark:text-stone-400">
-                  Your plan usage and recent activity.
+                  {t("description")}
                 </DialogDescription>
               </div>
             </div>
@@ -320,30 +324,30 @@ export default function AnalyticsDialog({
               <div className="space-y-7">
                 {usage && (
                   <section>
-                    <SectionHeading title="This week" />
+                    <SectionHeading title={t("thisWeek")} />
                     <WeeklyUsageCard usage={usage} />
                   </section>
                 )}
 
                 <section>
-                  <SectionHeading title="Activity" hint="All time" />
+                  <SectionHeading title={t("activity")} hint={t("allTime")} />
 
                   <div className="grid gap-3 sm:grid-cols-3">
                     <MetricCard
                       icon={MessagesSquare}
-                      label="Conversations"
+                      label={t("conversations")}
                       value={formatNumber(analytics.total_conversations)}
                     />
 
                     <MetricCard
                       icon={MessageSquare}
-                      label="Messages sent"
+                      label={t("messagesSent")}
                       value={formatNumber(analytics.messages_sent)}
                     />
 
                     <MetricCard
                       icon={Clock3}
-                      label="Avg. session"
+                      label={t("avgSession")}
                       value={analytics.average_session}
                     />
                   </div>
@@ -351,18 +355,18 @@ export default function AnalyticsDialog({
 
                 <section>
                   <SectionHeading
-                    title="Tokens, last 7 days"
-                    hint={`${formatNumber(weekTotal)} total`}
+                    title={t("last7Days")}
+                    hint={t("total", { total: formatNumber(weekTotal) })}
                   />
 
                   <div className="rounded-xl border border-stone-200 p-4 dark:border-stone-700/50 dark:bg-stone-800/30">
                     {weekTotal === 0 ? (
                       <div className="flex h-56 flex-col items-center justify-center gap-1 text-center">
                         <p className="text-sm text-stone-700 dark:text-stone-300">
-                          No activity this week
+                          {t("noActivity")}
                         </p>
                         <p className="text-xs text-stone-500 dark:text-stone-400">
-                          Start a chat and your daily usage will show up here.
+                          {t("noActivityHint")}
                         </p>
                       </div>
                     ) : (
@@ -373,8 +377,9 @@ export default function AnalyticsDialog({
                   </div>
 
                   <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">
-                    {formatNumber(analytics.tokens_consumed)} tokens used all
-                    time
+                    {t("allTimeTokens", {
+                      tokens: formatNumber(analytics.tokens_consumed),
+                    })}
                   </p>
                 </section>
               </div>

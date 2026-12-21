@@ -1,0 +1,35 @@
+{
+  "title": "Kopplingar",
+  "beta": "Beta",
+  "description": "Ge Aletheia säker åtkomst till dina appar. {{count}} av {{total}} anslutna",
+  "loadFailed": "Det gick inte att läsa in dina kopplingar.",
+  "footer": "Skyddat med OAuth. Anslut igen om åtkomsten går ut.",
+  "expired": "Åtkomsten har gått ut",
+  "connected": "Ansluten",
+  "connect": "Anslut",
+  "reconnect": "Anslut igen",
+  "connecting": "Ansluter",
+  "connectName": "Anslut {{name}}",
+  "reconnectName": "Anslut {{name}} igen",
+  "categories": {
+    "All": "Alla",
+    "Email": "E-post",
+    "Files": "Filer",
+    "Calendar": "Kalender",
+    "Communication": "Kommunikation",
+    "Knowledge": "Kunskap",
+    "Development": "Utveckling",
+    "Productivity": "Produktivitet"
+  },
+  "items": {
+    "gmail": "Läs e-post och skriv svar som du godkänner",
+    "google_calendar": "Kolla ditt schema och lägg till händelser du ber om",
+    "google_drive": "Sök i och läs dina dokument",
+    "github": "Sök i repositorier och ärenden",
+    "slack": "Sök i meddelanden och läs kanaler"
+  },
+  "toast": {
+    "connected": "{{name}} är ansluten",
+    "failed": "Det gick inte att ansluta {{name}}"
+  }
+}

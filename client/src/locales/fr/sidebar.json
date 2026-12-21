@@ -1,0 +1,87 @@
+{
+  "soon": "Bientôt",
+  "closeSidebar": "Fermer la barre latérale",
+  "chatSidebar": "Barre latérale des discussions",
+  "home": "Accueil de l'application",
+  "openSidebar": "Ouvrir la barre latérale",
+  "collapseSidebar": "Réduire la barre latérale",
+  "chatActions": "Actions de discussion",
+  "newChat": "Nouvelle discussion",
+  "searchChats": "Rechercher",
+  "connectors": "Connecteurs",
+  "finance": "Finance",
+  "chats": "Discussions",
+  "newest": "Plus récentes",
+  "oldest": "Plus anciennes",
+  "newestFirst": "Plus récentes d'abord",
+  "oldestFirst": "Plus anciennes d'abord",
+  "pinnedChats": "Discussions épinglées",
+  "recentChats": "Discussions récentes",
+  "emptyChats": "Vos discussions récentes apparaîtront ici.",
+  "toast": {
+    "renamed": "Discussion renommée",
+    "renameFailed": "Impossible de renommer la discussion. Réessayez.",
+    "pinned": "Discussion épinglée",
+    "unpinned": "Discussion désépinglée",
+    "pinFailed": "Impossible de mettre à jour l'épingle. Réessayez.",
+    "deleted": "Discussion supprimée",
+    "deleteFailed": "Impossible de supprimer la discussion. Réessayez."
+  },
+  "item": {
+    "renameChat": "Renommer la discussion",
+    "options": "Options pour {{title}}",
+    "pin": "Épingler",
+    "unpin": "Désépingler",
+    "rename": "Renommer",
+    "delete": "Supprimer"
+  },
+  "search": {
+    "placeholder": "Rechercher des discussions...",
+    "empty": "Aucune discussion trouvée.",
+    "untitled": "Discussion sans titre",
+    "navigate": "Naviguer",
+    "open": "Ouvrir",
+    "toggle": "Afficher/masquer"
+  },
+  "delete": {
+    "title": "Supprimer la discussion ?",
+    "description": "<b>{{title}}</b> sera supprimée définitivement. Cette action est irréversible.",
+    "deleting": "Suppression..."
+  },
+  "account": {
+    "user": "Utilisateur",
+    "signOutFailed": "Impossible de se déconnecter. Réessayez.",
+    "open": "Ouvrir le menu du compte de {{name}}",
+    "account": "Compte",
+    "settings": "Paramètres",
+    "usage": "Utilisation",
+    "language": "Langue",
+    "help": "Aide",
+    "shortcuts": "Raccourcis clavier",
+    "aboutDeveloper": "À propos du développeur",
+    "logOut": "Se déconnecter",
+    "loggingOut": "Déconnexion..."
+  },
+  "shortcuts": {
+    "title": "Raccourcis clavier",
+    "macHint": "Sur macOS, utilisez Cmd au lieu de Ctrl.",
+    "general": "Général",
+    "searchChats": "Rechercher des discussions",
+    "newChat": "Nouvelle discussion",
+    "toggleSidebar": "Afficher/masquer la barre latérale",
+    "ghostMode": "Activer/désactiver le mode fantôme",
+    "connectors": "Connecteurs",
+    "finance": "Finance",
+    "settings": "Paramètres",
+    "theme": "Thème",
+    "darkMode": "Mode sombre",
+    "lightMode": "Mode clair",
+    "chatOptions": "Menu des options de discussion",
+    "pin": "Épingler / désépingler",
+    "rename": "Renommer",
+    "delete": "Supprimer"
+  },
+  "languageDialog": {
+    "description": "Choisissez la langue utilisée par Aletheia."
+  }
+}

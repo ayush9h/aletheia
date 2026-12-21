@@ -1,0 +1,87 @@
+{
+  "soon": "Snart",
+  "closeSidebar": "Stäng sidofältet",
+  "chatSidebar": "Chattsidofält",
+  "home": "Appens startsida",
+  "openSidebar": "Öppna sidofältet",
+  "collapseSidebar": "Fäll ihop sidofältet",
+  "chatActions": "Chattåtgärder",
+  "newChat": "Ny chatt",
+  "searchChats": "Sök i chattar",
+  "connectors": "Kopplingar",
+  "finance": "Finans",
+  "chats": "Chattar",
+  "newest": "Nyast",
+  "oldest": "Äldst",
+  "newestFirst": "Nyast först",
+  "oldestFirst": "Äldst först",
+  "pinnedChats": "Fästa chattar",
+  "recentChats": "Senaste chattar",
+  "emptyChats": "Dina senaste chattar visas här.",
+  "toast": {
+    "renamed": "Chatten har bytt namn",
+    "renameFailed": "Det gick inte att byta namn på chatten. Försök igen.",
+    "pinned": "Chatten har fästs",
+    "unpinned": "Chatten har lossats",
+    "pinFailed": "Det gick inte att uppdatera fästningen. Försök igen.",
+    "deleted": "Chatten har raderats",
+    "deleteFailed": "Det gick inte att radera chatten. Försök igen."
+  },
+  "item": {
+    "renameChat": "Byt namn på chatten",
+    "options": "Alternativ för {{title}}",
+    "pin": "Fäst",
+    "unpin": "Lossa",
+    "rename": "Byt namn",
+    "delete": "Radera"
+  },
+  "search": {
+    "placeholder": "Sök i chattar...",
+    "empty": "Inga chattar hittades.",
+    "untitled": "Namnlös chatt",
+    "navigate": "Navigera",
+    "open": "Öppna",
+    "toggle": "Växla"
+  },
+  "delete": {
+    "title": "Radera chatten?",
+    "description": "Detta raderar <b>{{title}}</b> permanent. Åtgärden kan inte ångras.",
+    "deleting": "Raderar..."
+  },
+  "account": {
+    "user": "Användare",
+    "signOutFailed": "Det gick inte att logga ut. Försök igen.",
+    "open": "Öppna kontomenyn för {{name}}",
+    "account": "Konto",
+    "settings": "Inställningar",
+    "usage": "Användning",
+    "language": "Språk",
+    "help": "Hjälp",
+    "shortcuts": "Kortkommandon",
+    "aboutDeveloper": "Om utvecklaren",
+    "logOut": "Logga ut",
+    "loggingOut": "Loggar ut..."
+  },
+  "shortcuts": {
+    "title": "Kortkommandon",
+    "macHint": "Använd Cmd i stället för Ctrl på macOS.",
+    "general": "Allmänt",
+    "searchChats": "Sök i chattar",
+    "newChat": "Ny chatt",
+    "toggleSidebar": "Visa/dölj sidofältet",
+    "ghostMode": "Slå på/av spökläge",
+    "connectors": "Kopplingar",
+    "finance": "Finans",
+    "settings": "Inställningar",
+    "theme": "Tema",
+    "darkMode": "Mörkt läge",
+    "lightMode": "Ljust läge",
+    "chatOptions": "Meny med chattalternativ",
+    "pin": "Fäst / lossa",
+    "rename": "Byt namn",
+    "delete": "Radera"
+  },
+  "languageDialog": {
+    "description": "Välj språket som Aletheia använder."
+  }
+}

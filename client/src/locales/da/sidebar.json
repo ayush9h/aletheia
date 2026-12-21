@@ -1,0 +1,87 @@
+{
+  "soon": "Snart",
+  "closeSidebar": "Luk sidepanel",
+  "chatSidebar": "Chat-sidepanel",
+  "home": "Appens forside",
+  "openSidebar": "Åbn sidepanel",
+  "collapseSidebar": "Skjul sidepanel",
+  "chatActions": "Chathandlinger",
+  "newChat": "Ny chat",
+  "searchChats": "Søg i chats",
+  "connectors": "Forbindelser",
+  "finance": "Finans",
+  "chats": "Chats",
+  "newest": "Nyeste",
+  "oldest": "Ældste",
+  "newestFirst": "Nyeste først",
+  "oldestFirst": "Ældste først",
+  "pinnedChats": "Fastgjorte chats",
+  "recentChats": "Seneste chats",
+  "emptyChats": "Dine seneste chats vises her.",
+  "toast": {
+    "renamed": "Chat omdøbt",
+    "renameFailed": "Kunne ikke omdøbe chatten. Prøv igen.",
+    "pinned": "Chat fastgjort",
+    "unpinned": "Chat frigjort",
+    "pinFailed": "Kunne ikke opdatere fastgørelsen. Prøv igen.",
+    "deleted": "Chat slettet",
+    "deleteFailed": "Kunne ikke slette chatten. Prøv igen."
+  },
+  "item": {
+    "renameChat": "Omdøb chat",
+    "options": "Indstillinger for {{title}}",
+    "pin": "Fastgør",
+    "unpin": "Frigør",
+    "rename": "Omdøb",
+    "delete": "Slet"
+  },
+  "search": {
+    "placeholder": "Søg i chats...",
+    "empty": "Ingen chats fundet.",
+    "untitled": "Unavngivet chat",
+    "navigate": "Naviger",
+    "open": "Åbn",
+    "toggle": "Skift"
+  },
+  "delete": {
+    "title": "Slet chat?",
+    "description": "Dette sletter <b>{{title}}</b> permanent. Handlingen kan ikke fortrydes.",
+    "deleting": "Sletter..."
+  },
+  "account": {
+    "user": "Bruger",
+    "signOutFailed": "Kunne ikke logge ud. Prøv igen.",
+    "open": "Åbn kontomenu for {{name}}",
+    "account": "Konto",
+    "settings": "Indstillinger",
+    "usage": "Forbrug",
+    "language": "Sprog",
+    "help": "Hjælp",
+    "shortcuts": "Tastaturgenveje",
+    "aboutDeveloper": "Om udvikleren",
+    "logOut": "Log ud",
+    "loggingOut": "Logger ud..."
+  },
+  "shortcuts": {
+    "title": "Tastaturgenveje",
+    "macHint": "Brug Cmd i stedet for Ctrl på macOS.",
+    "general": "Generelt",
+    "searchChats": "Søg i chats",
+    "newChat": "Ny chat",
+    "toggleSidebar": "Vis/skjul sidepanel",
+    "ghostMode": "Slå spøgelsestilstand til/fra",
+    "connectors": "Forbindelser",
+    "finance": "Finans",
+    "settings": "Indstillinger",
+    "theme": "Tema",
+    "darkMode": "Mørk tilstand",
+    "lightMode": "Lys tilstand",
+    "chatOptions": "Menu med chatindstillinger",
+    "pin": "Fastgør / frigør",
+    "rename": "Omdøb",
+    "delete": "Slet"
+  },
+  "languageDialog": {
+    "description": "Vælg det sprog, Aletheia bruger."
+  }
+}

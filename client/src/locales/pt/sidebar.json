@@ -1,0 +1,87 @@
+{
+  "soon": "Em breve",
+  "closeSidebar": "Fechar barra lateral",
+  "chatSidebar": "Barra lateral de chats",
+  "home": "Início do aplicativo",
+  "openSidebar": "Abrir barra lateral",
+  "collapseSidebar": "Recolher barra lateral",
+  "chatActions": "Ações do chat",
+  "newChat": "Novo chat",
+  "searchChats": "Buscar chats",
+  "connectors": "Conectores",
+  "finance": "Finanças",
+  "chats": "Chats",
+  "newest": "Mais recentes",
+  "oldest": "Mais antigos",
+  "newestFirst": "Mais recentes primeiro",
+  "oldestFirst": "Mais antigos primeiro",
+  "pinnedChats": "Chats fixados",
+  "recentChats": "Chats recentes",
+  "emptyChats": "Seus chats recentes aparecerão aqui.",
+  "toast": {
+    "renamed": "Chat renomeado",
+    "renameFailed": "Não foi possível renomear o chat. Tente novamente.",
+    "pinned": "Chat fixado",
+    "unpinned": "Chat desafixado",
+    "pinFailed": "Não foi possível atualizar a fixação. Tente novamente.",
+    "deleted": "Chat excluído",
+    "deleteFailed": "Não foi possível excluir o chat. Tente novamente."
+  },
+  "item": {
+    "renameChat": "Renomear chat",
+    "options": "Opções de {{title}}",
+    "pin": "Fixar",
+    "unpin": "Desafixar",
+    "rename": "Renomear",
+    "delete": "Excluir"
+  },
+  "search": {
+    "placeholder": "Buscar chats...",
+    "empty": "Nenhum chat encontrado.",
+    "untitled": "Chat sem título",
+    "navigate": "Navegar",
+    "open": "Abrir",
+    "toggle": "Alternar"
+  },
+  "delete": {
+    "title": "Excluir chat?",
+    "description": "Isso excluirá <b>{{title}}</b> permanentemente. Esta ação não pode ser desfeita.",
+    "deleting": "Excluindo..."
+  },
+  "account": {
+    "user": "Usuário",
+    "signOutFailed": "Não foi possível sair. Tente novamente.",
+    "open": "Abrir menu da conta de {{name}}",
+    "account": "Conta",
+    "settings": "Configurações",
+    "usage": "Uso",
+    "language": "Idioma",
+    "help": "Ajuda",
+    "shortcuts": "Atalhos de teclado",
+    "aboutDeveloper": "Sobre o desenvolvedor",
+    "logOut": "Sair",
+    "loggingOut": "Saindo..."
+  },
+  "shortcuts": {
+    "title": "Atalhos de teclado",
+    "macHint": "No macOS, use Cmd em vez de Ctrl.",
+    "general": "Geral",
+    "searchChats": "Buscar chats",
+    "newChat": "Novo chat",
+    "toggleSidebar": "Mostrar/ocultar barra lateral",
+    "ghostMode": "Ativar/desativar modo fantasma",
+    "connectors": "Conectores",
+    "finance": "Finanças",
+    "settings": "Configurações",
+    "theme": "Tema",
+    "darkMode": "Modo escuro",
+    "lightMode": "Modo claro",
+    "chatOptions": "Menu de opções do chat",
+    "pin": "Fixar / desafixar",
+    "rename": "Renomear",
+    "delete": "Excluir"
+  },
+  "languageDialog": {
+    "description": "Escolha o idioma que o Aletheia usa."
+  }
+}

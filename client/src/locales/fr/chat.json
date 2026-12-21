@@ -1,0 +1,162 @@
+{
+  "greeting": {
+    "fallbackName": "vous",
+    "any": [
+      "Bonjour {{name}}, prêt quand vous l'êtes.",
+      "{{name}} est de retour. Réfléchissons.",
+      "Bien, {{name}}, que résolvons-nous aujourd'hui ?",
+      "{{name}} est là. Allons-y.",
+      "Ravi de vous voir, {{name}}. À quoi pensez-vous ?",
+      "{{name}}, la page blanche vous attend.",
+      "{{name}} est de retour !",
+      "Par où commencer, {{name}} ?",
+      "Une idée en tête, {{name}} ?"
+    ],
+    "lateNight": [
+      "Encore debout, {{name}} ?",
+      "Vous veillez tard, {{name}} ?"
+    ],
+    "morning": [
+      "Bonjour, {{name}}.",
+      "Nouveau départ, {{name}}. Par quoi commencer ?"
+    ],
+    "afternoon": [
+      "Bon après-midi, {{name}}.",
+      "Bon après-midi, {{name}}. Et ensuite ?"
+    ],
+    "evening": [
+      "Bonsoir, {{name}}.",
+      "Bonsoir, {{name}}. À quoi réfléchissons-nous ?"
+    ],
+    "night": [
+      "Longue nuit, {{name}} ?",
+      "Mode oiseau de nuit, {{name}} ?"
+    ]
+  },
+  "ghost": {
+    "close": "Fermer la discussion fantôme",
+    "intro": "Vous êtes aoratos",
+    "note": "Disparaît à l'actualisation."
+  },
+  "status": {
+    "answering": "Aletheia répond",
+    "ready": "Réponse prête",
+    "loading": "Chargement de la discussion",
+    "loadFailed": "Impossible de charger cette discussion. Vérifiez votre connexion et réessayez."
+  },
+  "error": {
+    "rateLimited": "Trop de requêtes pour le moment. Patientez un instant, puis réessayez.",
+    "offline": "Vous êtes hors ligne. Reconnectez-vous, puis réessayez.",
+    "unfinished": "La réponse n'a pas abouti."
+  },
+  "memory": {
+    "turnedOn": "Mémoire activée",
+    "failed": "Impossible d'activer la mémoire. Réessayez dans les Paramètres.",
+    "prompt": "Activez la mémoire pour qu'Aletheia se souvienne.",
+    "turnOn": "Activer",
+    "dismiss": "Ignorer la suggestion de mémoire"
+  },
+  "input": {
+    "selectModel": "Choisir un modèle",
+    "capReached": "Vous avez atteint votre limite hebdomadaire de {{limit}} jetons. Elle se réinitialise le {{date}}.",
+    "capWarning": "Vous avez utilisé {{percent}} % de vos jetons hebdomadaires ({{used}} / {{limit}}).",
+    "dismissWarning": "Ignorer l'avertissement d'utilisation",
+    "listening": "Écoute…",
+    "placeholderGhost": "Demandez n'importe quoi",
+    "placeholder": "Demandez n'importe quoi, ou tapez / pour les outils",
+    "message": "Message",
+    "removeTool": "Retirer {{tool}}",
+    "chooseModel": "Choisir le modèle",
+    "stopVoice": "Arrêter la saisie vocale",
+    "startVoice": "Démarrer la saisie vocale",
+    "answering": "Réponse en cours…",
+    "send": "Envoyer le message",
+    "disclaimer": "Aletheia peut se tromper. Vérifiez les informations importantes."
+  },
+  "plan": {
+    "used_one": "{{count}} étape utilisée",
+    "used_other": "{{count}} étapes utilisées",
+    "planning": "Planification",
+    "writing": "Rédaction de la réponse",
+    "parallel_one": "{{count}} étape en parallèle",
+    "parallel_other": "{{count}} étapes en parallèle",
+    "starting": "Démarrage",
+    "direct": "Réponse directe",
+    "progress": "{{done}} sur {{total}} terminées",
+    "unfinished_one": "{{count}} n'a pas abouti",
+    "unfinished_other": "{{count}} n'ont pas abouti",
+    "state": {
+      "pending": "Pas commencé",
+      "running": "En cours",
+      "success": "Terminé",
+      "failed": "Échec",
+      "stopped": "Arrêté",
+      "pending_human_approval": "En attente de votre accord"
+    },
+    "showFound": "Afficher ce qui a été trouvé",
+    "hideFound": "Masquer ce qui a été trouvé"
+  },
+  "email": {
+    "badRecipient": "Vérifiez l'adresse du destinataire.",
+    "sendFailed": "Impossible d'envoyer l'e-mail.",
+    "sent": "E-mail envoyé à {{to}}",
+    "discarded": "Brouillon supprimé",
+    "draft": "Brouillon d'e-mail",
+    "header": "Brouillon d'e-mail · relisez avant d'envoyer",
+    "to": "À",
+    "subject": "Objet",
+    "body": "Corps de l'e-mail",
+    "discard": "Supprimer",
+    "sending": "Envoi",
+    "send": "Envoyer"
+  },
+  "message": {
+    "renderingChart": "Création du graphique…",
+    "copyFailed": "Impossible de copier le message.",
+    "youSaid": "Vous avez dit :",
+    "aletheiaSaid": "Aletheia a dit :",
+    "showLess": "Afficher moins",
+    "showMore": "Afficher plus",
+    "partialKept": "Ce qui est arrivé est conservé ci-dessus.",
+    "copied": "Copié",
+    "copy": "Copier la réponse",
+    "stopReading": "Arrêter la lecture",
+    "readAloud": "Lire à voix haute"
+  },
+  "slash": {
+    "tools": "Outils",
+    "hint": {
+      "webSearch": "Rechercher des informations récentes sur le web",
+      "visualize": "Transformer des données en graphique"
+    },
+    "chart": {
+      "bar": "Barres",
+      "horizontalBar": "Barres horizontales",
+      "stackedBar": "Barres empilées",
+      "line": "Lignes",
+      "area": "Aires",
+      "stackedArea": "Aires empilées",
+      "pie": "Secteurs",
+      "donut": "Anneau",
+      "scatter": "Nuage de points",
+      "radar": "Radar"
+    }
+  },
+  "code": {
+    "copyFailed": "Impossible de copier le code.",
+    "code": "code",
+    "copied": "Copié",
+    "copy": "Copier"
+  },
+  "chart": {
+    "fallbackTitle": "Graphique {{type}}",
+    "downloadFailed": "Impossible de télécharger le graphique.",
+    "downloadLabel": "Télécharger le graphique en PNG",
+    "downloadTitle": "Télécharger le PNG"
+  },
+  "app": {
+    "openSidebar": "Ouvrir la barre latérale",
+    "ghostTooltip": "Discussion Aoratos",
+    "startGhost": "Démarrer une discussion fantôme"
+  }
+}

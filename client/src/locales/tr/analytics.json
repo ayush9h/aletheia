@@ -1,0 +1,37 @@
+{
+  "title": "Kullanım",
+  "description": "Plan kullanımınız ve son etkinlikleriniz.",
+  "status": {
+    "onTrack": "Yolunda",
+    "approaching": "Sınıra yaklaşılıyor",
+    "reached": "Sınıra ulaşıldı"
+  },
+  "weeklyTokens": "Haftalık tokenlar",
+  "weeklyUsage": "Haftalık token kullanımı",
+  "limitResetHint": "Sınırınız sıfırlandığında yeni mesaj gönderebilirsiniz.",
+  "left": "{{remaining}} token kaldı · %{{percent}} kullanıldı",
+  "resets_one": "{{date}} tarihinde sıfırlanır ({{count}} gün)",
+  "resets_other": "{{date}} tarihinde sıfırlanır ({{count}} gün)",
+  "loading": "İstatistikler yükleniyor",
+  "thisWeek": "Bu hafta",
+  "activity": "Etkinlik",
+  "allTime": "Tüm zamanlar",
+  "conversations": "Sohbetler",
+  "messagesSent": "Gönderilen mesajlar",
+  "avgSession": "Ort. oturum",
+  "last7Days": "Tokenlar, son 7 gün",
+  "total": "Toplam {{total}}",
+  "noActivity": "Bu hafta etkinlik yok",
+  "noActivityHint": "Bir sohbet başlatın, günlük kullanımınız burada görünsün.",
+  "allTimeTokens": "Tüm zamanlarda {{tokens}} token kullanıldı",
+  "tokens": "token",
+  "days": {
+    "Mon": "Pzt",
+    "Tue": "Sal",
+    "Wed": "Çar",
+    "Thu": "Per",
+    "Fri": "Cum",
+    "Sat": "Cmt",
+    "Sun": "Paz"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "cancel": "Cancelar",
+  "save": "Guardar",
+  "saving": "Guardando...",
+  "retry": "Reintentar",
+  "close": "Cerrar",
+  "notFound": {
+    "title": "Esta página no está aquí.",
+    "description": "El enlace puede estar roto o la página puede haberse movido. Vuelve al inicio e inténtalo desde allí.",
+    "home": "Ir al inicio"
+  }
+}

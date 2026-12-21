@@ -1,0 +1,87 @@
+{
+  "soon": "जल्द",
+  "closeSidebar": "साइडबार बंद करें",
+  "chatSidebar": "चैट साइडबार",
+  "home": "ऐप्लिकेशन होम",
+  "openSidebar": "साइडबार खोलें",
+  "collapseSidebar": "साइडबार छोटा करें",
+  "chatActions": "चैट क्रियाएँ",
+  "newChat": "नई चैट",
+  "searchChats": "चैट खोजें",
+  "connectors": "कनेक्टर",
+  "finance": "फ़ाइनेंस",
+  "chats": "चैट",
+  "newest": "नवीनतम",
+  "oldest": "सबसे पुरानी",
+  "newestFirst": "नवीनतम पहले",
+  "oldestFirst": "सबसे पुरानी पहले",
+  "pinnedChats": "पिन की गई चैट",
+  "recentChats": "हाल की चैट",
+  "emptyChats": "आपकी हाल की चैट यहाँ दिखेंगी।",
+  "toast": {
+    "renamed": "चैट का नाम बदला गया",
+    "renameFailed": "चैट का नाम नहीं बदल सका। फिर से कोशिश करें।",
+    "pinned": "चैट पिन की गई",
+    "unpinned": "चैट अनपिन की गई",
+    "pinFailed": "पिन अपडेट नहीं हो सका। फिर से कोशिश करें।",
+    "deleted": "चैट हटाई गई",
+    "deleteFailed": "चैट नहीं हटाई जा सकी। फिर से कोशिश करें।"
+  },
+  "item": {
+    "renameChat": "चैट का नाम बदलें",
+    "options": "{{title}} के विकल्प",
+    "pin": "पिन करें",
+    "unpin": "अनपिन करें",
+    "rename": "नाम बदलें",
+    "delete": "हटाएँ"
+  },
+  "search": {
+    "placeholder": "चैट खोजें...",
+    "empty": "कोई चैट नहीं मिली।",
+    "untitled": "बिना शीर्षक की चैट",
+    "navigate": "चुनें",
+    "open": "खोलें",
+    "toggle": "टॉगल"
+  },
+  "delete": {
+    "title": "चैट हटाएँ?",
+    "description": "इससे <b>{{title}}</b> हमेशा के लिए हट जाएगी। यह क्रिया वापस नहीं ली जा सकती।",
+    "deleting": "हटाया जा रहा है..."
+  },
+  "account": {
+    "user": "उपयोगकर्ता",
+    "signOutFailed": "साइन आउट नहीं हो सका। फिर से कोशिश करें।",
+    "open": "{{name}} का अकाउंट मेन्यू खोलें",
+    "account": "अकाउंट",
+    "settings": "सेटिंग्स",
+    "usage": "उपयोग",
+    "language": "भाषा",
+    "help": "सहायता",
+    "shortcuts": "कीबोर्ड शॉर्टकट",
+    "aboutDeveloper": "डेवलपर के बारे में",
+    "logOut": "लॉग आउट",
+    "loggingOut": "लॉग आउट हो रहा है..."
+  },
+  "shortcuts": {
+    "title": "कीबोर्ड शॉर्टकट",
+    "macHint": "macOS पर Ctrl की जगह Cmd का उपयोग करें।",
+    "general": "सामान्य",
+    "searchChats": "चैट खोजें",
+    "newChat": "नई चैट",
+    "toggleSidebar": "साइडबार टॉगल करें",
+    "ghostMode": "घोस्ट मोड टॉगल करें",
+    "connectors": "कनेक्टर",
+    "finance": "फ़ाइनेंस",
+    "settings": "सेटिंग्स",
+    "theme": "थीम",
+    "darkMode": "डार्क मोड",
+    "lightMode": "लाइट मोड",
+    "chatOptions": "चैट विकल्प मेन्यू",
+    "pin": "पिन / अनपिन",
+    "rename": "नाम बदलें",
+    "delete": "हटाएँ"
+  },
+  "languageDialog": {
+    "description": "वह भाषा चुनें जिसमें Aletheia दिखे।"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "greeting": {
+    "fallbackName": "daar",
+    "any": [
+      "Hallo {{name}}, klaar wanneer jij het bent.",
+      "{{name}} is terug. Laten we nadenken.",
+      "Oké {{name}}, wat lossen we vandaag op?",
+      "{{name}} is er. Laten we beginnen.",
+      "Fijn je te zien, {{name}}. Waar denk je aan?",
+      "{{name}}, de lege pagina wacht.",
+      "{{name}} is terug!",
+      "Waar zullen we beginnen, {{name}}?",
+      "Heb je iets in gedachten, {{name}}?"
+    ],
+    "lateNight": [
+      "Laat op, {{name}}?",
+      "Tot diep in de nacht bezig, {{name}}?"
+    ],
+    "morning": [
+      "Goedemorgen, {{name}}.",
+      "Frisse start, {{name}}. Wat eerst?"
+    ],
+    "afternoon": [
+      "Goedemiddag, {{name}}.",
+      "Goedemiddag, {{name}}. Wat nu?"
+    ],
+    "evening": [
+      "Goedenavond, {{name}}.",
+      "Goedenavond, {{name}}. Waar denken we over na?"
+    ],
+    "night": [
+      "Een late, {{name}}?",
+      "Nachtuil-modus, {{name}}?"
+    ]
+  },
+  "ghost": {
+    "close": "Spookchat sluiten",
+    "intro": "Je bent aoratos",
+    "note": "Weg zodra je de pagina vernieuwt."
+  },
+  "status": {
+    "answering": "Aletheia antwoordt",
+    "ready": "Antwoord klaar",
+    "loading": "Chat laden",
+    "loadFailed": "Kan deze chat niet laden. Controleer je verbinding en probeer het opnieuw."
+  },
+  "error": {
+    "rateLimited": "Te veel verzoeken op dit moment. Wacht even en probeer het opnieuw.",
+    "offline": "Je bent offline. Maak opnieuw verbinding en probeer het opnieuw.",
+    "unfinished": "Het antwoord is niet afgemaakt."
+  },
+  "memory": {
+    "turnedOn": "Geheugen ingeschakeld",
+    "failed": "Kan geheugen niet inschakelen. Probeer het opnieuw in Instellingen.",
+    "prompt": "Schakel geheugen in zodat Aletheia het onthoudt.",
+    "turnOn": "Inschakelen",
+    "dismiss": "Geheugensuggestie sluiten"
+  },
+  "input": {
+    "selectModel": "Model selecteren",
+    "capReached": "Je hebt je weeklimiet van {{limit}} tokens bereikt. Deze wordt op {{date}} gereset.",
+    "capWarning": "Je hebt {{percent}}% van je wekelijkse tokens gebruikt ({{used}} / {{limit}}).",
+    "dismissWarning": "Gebruikswaarschuwing sluiten",
+    "listening": "Luisteren…",
+    "placeholderGhost": "Vraag maar raak",
+    "placeholder": "Vraag maar raak, of typ / voor tools",
+    "message": "Bericht",
+    "removeTool": "{{tool}} verwijderen",
+    "chooseModel": "Model kiezen",
+    "stopVoice": "Spraakinvoer stoppen",
+    "startVoice": "Spraakinvoer starten",
+    "answering": "Antwoorden…",
+    "send": "Bericht verzenden",
+    "disclaimer": "Aletheia kan fouten maken. Controleer belangrijke informatie."
+  },
+  "plan": {
+    "used_one": "{{count}} stap gebruikt",
+    "used_other": "{{count}} stappen gebruikt",
+    "planning": "Plannen",
+    "writing": "Antwoord schrijven",
+    "parallel_one": "{{count}} stap tegelijk",
+    "parallel_other": "{{count}} stappen tegelijk",
+    "starting": "Starten",
+    "direct": "Direct antwoorden",
+    "progress": "{{done}} van {{total}} klaar",
+    "unfinished_one": "{{count}} niet afgemaakt",
+    "unfinished_other": "{{count}} niet afgemaakt",
+    "state": {
+      "pending": "Niet gestart",
+      "running": "Bezig",
+      "success": "Klaar",
+      "failed": "Mislukt",
+      "stopped": "Gestopt",
+      "pending_human_approval": "Wacht op je goedkeuring"
+    },
+    "showFound": "Toon wat er gevonden is",
+    "hideFound": "Verberg wat er gevonden is"
+  },
+  "email": {
+    "badRecipient": "Controleer het adres van de ontvanger.",
+    "sendFailed": "Kan de e-mail niet verzenden.",
+    "sent": "E-mail verzonden naar {{to}}",
+    "discarded": "Concept verwijderd",
+    "draft": "E-mailconcept",
+    "header": "Conceptmail · controleer voor verzenden",
+    "to": "Aan",
+    "subject": "Onderwerp",
+    "body": "Tekst van de e-mail",
+    "discard": "Verwijderen",
+    "sending": "Verzenden",
+    "send": "Verzenden"
+  },
+  "message": {
+    "renderingChart": "Grafiek tekenen…",
+    "copyFailed": "Kan het bericht niet kopiëren.",
+    "youSaid": "Jij zei:",
+    "aletheiaSaid": "Aletheia zei:",
+    "showLess": "Minder tonen",
+    "showMore": "Meer tonen",
+    "partialKept": "Wat binnenkwam, staat hierboven.",
+    "copied": "Gekopieerd",
+    "copy": "Antwoord kopiëren",
+    "stopReading": "Voorlezen stoppen",
+    "readAloud": "Voorlezen"
+  },
+  "slash": {
+    "tools": "Tools",
+    "hint": {
+      "webSearch": "Zoek op internet naar actuele informatie",
+      "visualize": "Maak van gegevens een grafiek"
+    },
+    "chart": {
+      "bar": "Staaf",
+      "horizontalBar": "Horizontale staaf",
+      "stackedBar": "Gestapelde staaf",
+      "line": "Lijn",
+      "area": "Vlak",
+      "stackedArea": "Gestapeld vlak",
+      "pie": "Taart",
+      "donut": "Donut",
+      "scatter": "Spreiding",
+      "radar": "Radar"
+    }
+  },
+  "code": {
+    "copyFailed": "Kan de code niet kopiëren.",
+    "code": "code",
+    "copied": "Gekopieerd",
+    "copy": "Kopiëren"
+  },
+  "chart": {
+    "fallbackTitle": "{{type}}grafiek",
+    "downloadFailed": "Kan de grafiek niet downloaden.",
+    "downloadLabel": "Grafiek downloaden als PNG",
+    "downloadTitle": "PNG downloaden"
+  },
+  "app": {
+    "openSidebar": "Zijbalk openen",
+    "ghostTooltip": "Aoratos-chat",
+    "startGhost": "Start een spookchat"
+  }
+}

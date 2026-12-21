@@ -3,6 +3,7 @@
 import { useCallback, useReducer, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
+import { useT } from "next-i18next/client";
 import { HamburgerMenuIcon } from "@radix-ui/react-icons";
 
 import { useInitLoad } from "@/features/chat/hooks/useInitLoad";
@@ -15,6 +16,7 @@ import type { UserPrefProps } from "@/types/user-pref";
 
 export default function FinanceApp() {
   const { data: session } = useSession();
+  const { t } = useT("finance");
   const userId = session?.user?.id;
   const router = useRouter();
 
@@ -39,7 +41,7 @@ export default function FinanceApp() {
     <div
       className={`h-dvh grid w-full overflow-hidden ${
         sidebarOpen
-          ? "grid-cols-[16rem_minmax(0,1fr)]"
+          ? "grid-cols-[18.5rem_minmax(0,1fr)]"
           : "grid-cols-[4rem_minmax(0,1fr)]"
       } max-md:grid-cols-1`}
     >
@@ -58,7 +60,7 @@ export default function FinanceApp() {
       <main className="min-h-0 min-w-0 overflow-y-auto">
         <button
           type="button"
-          aria-label="Open sidebar"
+          aria-label={t("openSidebar")}
           onClick={() => setSidebarOpen(true)}
           className="size-9 m-3 mb-0 flex cursor-pointer items-center justify-center rounded-md text-stone-600 transition-colors hover:bg-stone-200 dark:text-stone-300 dark:hover:bg-stone-800 md:hidden"
         >

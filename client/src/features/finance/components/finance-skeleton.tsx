@@ -23,9 +23,9 @@ function SectionSkeleton({ className }: { className: string }) {
   );
 }
 
-export default function FinanceSkeleton() {
+export default function FinanceSkeleton({ label }: { label: string }) {
   return (
-    <div className={PAGE} aria-busy="true" aria-label="Loading India markets">
+    <div className={PAGE} aria-busy="true" aria-label={label}>
       <div className="flex items-end justify-between gap-3 border-b border-stone-200 pb-4 dark:border-stone-700/50">
         <Skeleton className="h-6 w-36 rounded-md" />
         <div className="space-y-1.5">

@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Trans } from "react-i18next/TransWithoutContext";
+import { getT } from "@/lib/i18n/server";
 
 import loginArt from "@/features/auth/assets/login-art.png";
 import ProviderButtons from "@/features/auth/components/provider-buttons";
@@ -7,7 +9,8 @@ import ProviderButtons from "@/features/auth/components/provider-buttons";
 const LINK_CLASS =
   "text-stone-700 underline decoration-stone-300 underline-offset-2 transition-colors hover:text-brand-600 hover:decoration-current dark:text-stone-300 dark:decoration-stone-600 dark:hover:text-brand-400";
 
-export default function LoginPage() {
+export default async function LoginPage() {
+  const { t, i18n } = await getT("auth");
   return (
     <main className="min-h-dvh text-stone-950 dark:bg-stone-950 flex bg-stone-200 p-2 dark:text-white">
       <aside className="relative hidden w-1/2 shrink-0 overflow-hidden rounded-l-lg lg:block">
@@ -30,27 +33,27 @@ export default function LoginPage() {
             </h1>
 
             <h2 className="font-paragraph mb-7 mt-14 text-xl font-extralight leading-none tracking-tight">
-              Log in to your account
+              {t("title")}
             </h2>
 
             <ProviderButtons />
 
             <p className="font-paragraph mt-6 max-w-[17rem] text-[13px] leading-5 text-stone-500">
-              By continuing, you agree to Aletheia&apos;s{" "}
-              <Link href="/terms" className={LINK_CLASS}>
-                Terms of Service
-              </Link>{" "}
-              and{" "}
-              <Link href="/privacy" className={LINK_CLASS}>
-                Privacy Policy
-              </Link>
-              .
+              <Trans
+                t={t}
+                i18n={i18n}
+                i18nKey="agree"
+                components={{
+                  terms: <Link href="/terms" className={LINK_CLASS} />,
+                  privacy: <Link href="/privacy" className={LINK_CLASS} />,
+                }}
+              />
             </p>
           </section>
         </div>
 
         <footer className="font-paragraph relative z-10 pt-8 text-xs text-stone-500">
-          © {new Date().getFullYear()} Aletheia. Currently in development.
+          {t("footer", { year: new Date().getFullYear() })}
         </footer>
       </div>
     </main>

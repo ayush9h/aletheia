@@ -1,27 +1,25 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "next-i18next/client";
 
 import QuoteList from "@/features/finance/components/quote-list";
 import type { Movers } from "@/features/finance/types/markets.types";
 
-const TABS = [
-  { key: "gainers", label: "Gainers" },
-  { key: "losers", label: "Losers" },
-  { key: "active", label: "Active" },
-] as const;
+const TABS = ["gainers", "losers", "active"] as const;
 
 export default function MoversTabs({ movers }: { movers: Movers }) {
-  const [tab, setTab] = useState<(typeof TABS)[number]["key"]>("gainers");
+  const { t } = useT("finance");
+  const [tab, setTab] = useState<(typeof TABS)[number]>("gainers");
 
   return (
     <>
       <div
         role="tablist"
-        aria-label="Market movers"
+        aria-label={t("movers")}
         className="flex gap-1.5 px-3 pt-3 pb-1"
       >
-        {TABS.map(({ key, label }) => (
+        {TABS.map((key) => (
           <button
             key={key}
             type="button"
@@ -34,7 +32,7 @@ export default function MoversTabs({ movers }: { movers: Movers }) {
                 : "text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100"
             }`}
           >
-            {label}
+            {t(`tabs.${key}`)}
           </button>
         ))}
       </div>

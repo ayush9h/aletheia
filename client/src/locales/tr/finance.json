@@ -1,0 +1,38 @@
+{
+  "loading": "Piyasalar yükleniyor",
+  "openSidebar": "Kenar çubuğunu aç",
+  "markets": "Piyasalar",
+  "region": "Piyasa bölgesi",
+  "regions": {
+    "in": "Hindistan piyasaları",
+    "us": "ABD piyasaları"
+  },
+  "sentiment": {
+    "bearish": "Düşüş beklentisi",
+    "bullish": "Yükseliş beklentisi",
+    "neutral": "Nötr beklenti"
+  },
+  "open": "Piyasalar açık",
+  "closed": "Piyasalar kapalı",
+  "topAssets": "Öne çıkan varlıklar",
+  "summary": "Piyasa özeti",
+  "updated": "Güncellendi: {{ago}}",
+  "heatmap": "Sektör ısı haritası",
+  "movers": "En çok hareket edenler",
+  "crypto": "Popüler kripto paralar",
+  "unavailable": {
+    "markets": "Piyasa verileri şu anda kullanılamıyor. Bir dakika sonra tekrar deneyin.",
+    "summary": "Bugünün piyasa özeti şu anda kullanılamıyor.",
+    "heatmap": "Sektör ısı haritası şu anda kullanılamıyor.",
+    "movers": "En çok hareket edenler şu anda kullanılamıyor.",
+    "crypto": "Kripto fiyatları şu anda kullanılamıyor."
+  },
+  "tabs": {
+    "gainers": "Yükselenler",
+    "losers": "Düşenler",
+    "active": "En aktifler"
+  },
+  "noHeadlines": "Bugün henüz piyasa başlığı yok.",
+  "sources_one": "{{count}} kaynak",
+  "sources_other": "{{count}} kaynak"
+}

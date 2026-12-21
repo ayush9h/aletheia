@@ -1,0 +1,38 @@
+{
+  "loading": "Läser in marknader",
+  "openSidebar": "Öppna sidofältet",
+  "markets": "Marknader",
+  "region": "Marknadsregion",
+  "regions": {
+    "in": "Indiska marknader",
+    "us": "Amerikanska marknader"
+  },
+  "sentiment": {
+    "bearish": "Negativt sentiment",
+    "bullish": "Positivt sentiment",
+    "neutral": "Neutralt sentiment"
+  },
+  "open": "Marknaderna är öppna",
+  "closed": "Marknaderna är stängda",
+  "topAssets": "Största tillgångar",
+  "summary": "Marknadsöversikt",
+  "updated": "Uppdaterad {{ago}}",
+  "heatmap": "Sektorvärmekarta",
+  "movers": "Största rörelser",
+  "crypto": "Populära kryptovalutor",
+  "unavailable": {
+    "markets": "Marknadsdata är inte tillgängliga just nu. Försök igen om en minut.",
+    "summary": "Dagens marknadsöversikt är inte tillgänglig just nu.",
+    "heatmap": "Sektorvärmekartan är inte tillgänglig just nu.",
+    "movers": "De största rörelserna är inte tillgängliga just nu.",
+    "crypto": "Kryptopriser är inte tillgängliga just nu."
+  },
+  "tabs": {
+    "gainers": "Vinnare",
+    "losers": "Förlorare",
+    "active": "Mest handlade"
+  },
+  "noHeadlines": "Inga marknadsrubriker än i dag.",
+  "sources_one": "{{count}} källa",
+  "sources_other": "{{count}} källor"
+}

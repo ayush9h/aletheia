@@ -1,0 +1,162 @@
+{
+  "greeting": {
+    "fallbackName": "dostum",
+    "any": [
+      "Merhaba {{name}}, sen hazırsan ben de hazırım.",
+      "{{name}} geri döndü. Hadi düşünelim.",
+      "Pekâlâ {{name}}, bugün neyi çözüyoruz?",
+      "{{name}} burada. Hadi başlayalım.",
+      "Seni görmek güzel, {{name}}. Aklında ne var?",
+      "{{name}}, boş sayfa seni bekliyor.",
+      "{{name}} geri döndü!",
+      "Nereden başlayalım, {{name}}?",
+      "Aklında bir şey var mı, {{name}}?"
+    ],
+    "lateNight": [
+      "Geç saatte mi, {{name}}?",
+      "Sabahlıyor musun, {{name}}?"
+    ],
+    "morning": [
+      "Günaydın, {{name}}.",
+      "Yeni bir başlangıç, {{name}}. İlk ne yapalım?"
+    ],
+    "afternoon": [
+      "Tünaydın, {{name}}.",
+      "İyi öğleden sonralar, {{name}}. Sırada ne var?"
+    ],
+    "evening": [
+      "İyi akşamlar, {{name}}.",
+      "İyi akşamlar, {{name}}. Ne düşünüyoruz?"
+    ],
+    "night": [
+      "Geç oldu, {{name}}?",
+      "Gece kuşu modunda mısın, {{name}}?"
+    ]
+  },
+  "ghost": {
+    "close": "Hayalet sohbeti kapat",
+    "intro": "Artık aoratos'sun",
+    "note": "Sayfayı yenilediğinde kaybolur."
+  },
+  "status": {
+    "answering": "Aletheia yanıtlıyor",
+    "ready": "Yanıt hazır",
+    "loading": "Sohbet yükleniyor",
+    "loadFailed": "Bu sohbet yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin."
+  },
+  "error": {
+    "rateLimited": "Şu anda çok fazla istek var. Biraz bekleyip tekrar deneyin.",
+    "offline": "Çevrimdışısınız. Yeniden bağlanıp tekrar deneyin.",
+    "unfinished": "Yanıt tamamlanmadı."
+  },
+  "memory": {
+    "turnedOn": "Bellek açıldı",
+    "failed": "Bellek açılamadı. Ayarlar'dan tekrar deneyin.",
+    "prompt": "Aletheia'nın hatırlaması için belleği açın.",
+    "turnOn": "Aç",
+    "dismiss": "Bellek önerisini kapat"
+  },
+  "input": {
+    "selectModel": "Model seç",
+    "capReached": "Haftalık {{limit}} token sınırınıza ulaştınız. Sınır {{date}} tarihinde sıfırlanır.",
+    "capWarning": "Haftalık tokenlarınızın %{{percent}} kadarını kullandınız ({{used}} / {{limit}}).",
+    "dismissWarning": "Kullanım uyarısını kapat",
+    "listening": "Dinleniyor…",
+    "placeholderGhost": "Ne istersen sor",
+    "placeholder": "Ne istersen sor veya araçlar için / yaz",
+    "message": "Mesaj",
+    "removeTool": "{{tool}} aracını kaldır",
+    "chooseModel": "Model seç",
+    "stopVoice": "Sesli girişi durdur",
+    "startVoice": "Sesli girişi başlat",
+    "answering": "Yanıtlanıyor…",
+    "send": "Mesaj gönder",
+    "disclaimer": "Aletheia hata yapabilir. Önemli bilgileri kontrol edin."
+  },
+  "plan": {
+    "used_one": "{{count}} adım kullanıldı",
+    "used_other": "{{count}} adım kullanıldı",
+    "planning": "Planlanıyor",
+    "writing": "Yanıt yazılıyor",
+    "parallel_one": "{{count}} adım paralel",
+    "parallel_other": "{{count}} adım paralel",
+    "starting": "Başlatılıyor",
+    "direct": "Doğrudan yanıtlanıyor",
+    "progress": "{{done}} / {{total}} tamamlandı",
+    "unfinished_one": "{{count}} tanesi tamamlanmadı",
+    "unfinished_other": "{{count}} tanesi tamamlanmadı",
+    "state": {
+      "pending": "Başlamadı",
+      "running": "Devam ediyor",
+      "success": "Tamamlandı",
+      "failed": "Başarısız",
+      "stopped": "Durduruldu",
+      "pending_human_approval": "Onayınızı bekliyor"
+    },
+    "showFound": "Bulduklarını göster",
+    "hideFound": "Bulduklarını gizle"
+  },
+  "email": {
+    "badRecipient": "Alıcı adresini kontrol edin.",
+    "sendFailed": "E-posta gönderilemedi.",
+    "sent": "E-posta {{to}} adresine gönderildi",
+    "discarded": "Taslak silindi",
+    "draft": "E-posta taslağı",
+    "header": "E-posta taslağı · göndermeden önce inceleyin",
+    "to": "Kime",
+    "subject": "Konu",
+    "body": "E-posta metni",
+    "discard": "Sil",
+    "sending": "Gönderiliyor",
+    "send": "Gönder"
+  },
+  "message": {
+    "renderingChart": "Grafik çiziliyor…",
+    "copyFailed": "Mesaj kopyalanamadı.",
+    "youSaid": "Siz dediniz ki:",
+    "aletheiaSaid": "Aletheia dedi ki:",
+    "showLess": "Daha az göster",
+    "showMore": "Daha fazla göster",
+    "partialKept": "Gelen kısım yukarıda duruyor.",
+    "copied": "Kopyalandı",
+    "copy": "Yanıtı kopyala",
+    "stopReading": "Okumayı durdur",
+    "readAloud": "Sesli oku"
+  },
+  "slash": {
+    "tools": "Araçlar",
+    "hint": {
+      "webSearch": "Güncel bilgi için web'de ara",
+      "visualize": "Verileri grafiğe dönüştür"
+    },
+    "chart": {
+      "bar": "Sütun",
+      "horizontalBar": "Yatay çubuk",
+      "stackedBar": "Yığılmış sütun",
+      "line": "Çizgi",
+      "area": "Alan",
+      "stackedArea": "Yığılmış alan",
+      "pie": "Pasta",
+      "donut": "Halka",
+      "scatter": "Dağılım",
+      "radar": "Radar"
+    }
+  },
+  "code": {
+    "copyFailed": "Kod kopyalanamadı.",
+    "code": "kod",
+    "copied": "Kopyalandı",
+    "copy": "Kopyala"
+  },
+  "chart": {
+    "fallbackTitle": "{{type}} grafiği",
+    "downloadFailed": "Grafik indirilemedi.",
+    "downloadLabel": "Grafiği PNG olarak indir",
+    "downloadTitle": "PNG indir"
+  },
+  "app": {
+    "openSidebar": "Kenar çubuğunu aç",
+    "ghostTooltip": "Aoratos sohbeti",
+    "startGhost": "Hayalet sohbet başlat"
+  }
+}

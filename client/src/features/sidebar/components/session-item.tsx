@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useT } from "next-i18next/client";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -30,7 +31,8 @@ export function SessionItem({
   handleDeleteSession,
   handleRenameSession,
 }: SessionItemProps) {
-  const label = s.session_title || "New Chat";
+  const { t } = useT("sidebar");
+  const label = s.session_title || t("newChat");
   const isSelected = selectedSessionId === s.session_id;
 
   const [isEditing, setIsEditing] = useState(false);
@@ -98,7 +100,7 @@ export function SessionItem({
             ref={inputRef}
             value={title}
             maxLength={100}
-            aria-label="Rename chat"
+            aria-label={t("item.renameChat")}
             onChange={(e) => setTitle(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
@@ -116,7 +118,7 @@ export function SessionItem({
           <span
             title={label}
             className={`min-w-0 truncate whitespace-nowrap ${
-              open ? "max-w-[11rem] opacity-100" : "max-w-0 opacity-0"
+              open ? "max-w-[13.5rem] opacity-100" : "max-w-0 opacity-0"
             }`}
           >
             {label}
@@ -128,7 +130,7 @@ export function SessionItem({
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
-                aria-label={`Options for ${label}`}
+                aria-label={t("item.options", { title: label })}
                 className={`data-[state=open]:bg-stone-200 data-[state=open]:opacity-100 dark:data-[state=open]:bg-stone-800 dark:data-[state=open]:text-stone-200 ml-auto flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded text-stone-600 opacity-0 transition hover:bg-stone-200 hover:text-stone-800 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-200 dark:focus-visible:ring-stone-600 ${
                   // Touch screens have no hover, so keep it visible with a 44px hit area
                   open
@@ -166,7 +168,7 @@ export function SessionItem({
                 ) : (
                   <Pin className="size-4" />
                 )}
-                {s.is_pinned ? "Unpin" : "Pin"}
+                {s.is_pinned ? t("item.unpin") : t("item.pin")}
                 <DropdownMenuShortcut>P</DropdownMenuShortcut>
               </DropdownMenuItem>
 
@@ -176,7 +178,7 @@ export function SessionItem({
                 onSelect={startEditing}
               >
                 <Pen className="size-4" />
-                Rename
+                {t("item.rename")}
                 <DropdownMenuShortcut>R</DropdownMenuShortcut>
               </DropdownMenuItem>
 
@@ -189,7 +191,7 @@ export function SessionItem({
                 onSelect={() => void handleDeleteSession(s.session_id)}
               >
                 <Trash2 className="size-4" />
-                Delete
+                {t("item.delete")}
                 <DropdownMenuShortcut>D</DropdownMenuShortcut>
               </DropdownMenuItem>
             </DropdownMenuContent>

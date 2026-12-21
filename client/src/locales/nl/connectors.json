@@ -1,0 +1,35 @@
+{
+  "title": "Koppelingen",
+  "beta": "Bèta",
+  "description": "Geef Aletheia veilig toegang tot je apps. {{count}} van {{total}} gekoppeld",
+  "loadFailed": "Kan je koppelingen niet laden.",
+  "footer": "Beveiligd met OAuth. Koppel opnieuw als de toegang verloopt.",
+  "expired": "Toegang verlopen",
+  "connected": "Gekoppeld",
+  "connect": "Koppelen",
+  "reconnect": "Opnieuw koppelen",
+  "connecting": "Koppelen",
+  "connectName": "{{name}} koppelen",
+  "reconnectName": "{{name}} opnieuw koppelen",
+  "categories": {
+    "All": "Alle",
+    "Email": "E-mail",
+    "Files": "Bestanden",
+    "Calendar": "Agenda",
+    "Communication": "Communicatie",
+    "Knowledge": "Kennis",
+    "Development": "Ontwikkeling",
+    "Productivity": "Productiviteit"
+  },
+  "items": {
+    "gmail": "Lees e-mails en schrijf antwoorden die jij goedkeurt",
+    "google_calendar": "Bekijk je agenda en voeg afspraken toe waar je om vraagt",
+    "google_drive": "Doorzoek en lees je documenten",
+    "github": "Doorzoek repositories en issues",
+    "slack": "Doorzoek berichten en lees kanalen"
+  },
+  "toast": {
+    "connected": "{{name}} is gekoppeld",
+    "failed": "Kan {{name}} niet koppelen"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "loading": "Indlæser markeder",
+  "openSidebar": "Åbn sidepanel",
+  "markets": "Markeder",
+  "region": "Markedsregion",
+  "regions": {
+    "in": "Indiske markeder",
+    "us": "Amerikanske markeder"
+  },
+  "sentiment": {
+    "bearish": "Negativ stemning",
+    "bullish": "Positiv stemning",
+    "neutral": "Neutral stemning"
+  },
+  "open": "Markederne er åbne",
+  "closed": "Markederne er lukkede",
+  "topAssets": "Største aktiver",
+  "summary": "Markedsoverblik",
+  "updated": "Opdateret {{ago}}",
+  "heatmap": "Sektor-heatmap",
+  "movers": "Største bevægelser",
+  "crypto": "Populære kryptovalutaer",
+  "unavailable": {
+    "markets": "Markedsdata er ikke tilgængelige lige nu. Prøv igen om et minut.",
+    "summary": "Dagens markedsoverblik er ikke tilgængeligt lige nu.",
+    "heatmap": "Sektor-heatmappet er ikke tilgængeligt lige nu.",
+    "movers": "De største bevægelser er ikke tilgængelige lige nu.",
+    "crypto": "Kryptopriser er ikke tilgængelige lige nu."
+  },
+  "tabs": {
+    "gainers": "Vindere",
+    "losers": "Tabere",
+    "active": "Mest handlede"
+  },
+  "noHeadlines": "Ingen markedsoverskrifter endnu i dag.",
+  "sources_one": "{{count}} kilde",
+  "sources_other": "{{count}} kilder"
+}

@@ -1,0 +1,12 @@
+{
+  "cancel": "Abbrechen",
+  "save": "Speichern",
+  "saving": "Wird gespeichert...",
+  "retry": "Erneut versuchen",
+  "close": "Schließen",
+  "notFound": {
+    "title": "Diese Seite gibt es hier nicht.",
+    "description": "Der Link ist vielleicht defekt oder die Seite wurde verschoben. Geh zurück zur Startseite und versuche es von dort erneut.",
+    "home": "Zur Startseite"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "cancel": "Annuleren",
+  "save": "Opslaan",
+  "saving": "Opslaan...",
+  "retry": "Opnieuw proberen",
+  "close": "Sluiten",
+  "notFound": {
+    "title": "Deze pagina bestaat niet.",
+    "description": "De link is mogelijk kapot of de pagina is verplaatst. Ga terug naar de startpagina en probeer het daar opnieuw.",
+    "home": "Naar de startpagina"
+  }
+}

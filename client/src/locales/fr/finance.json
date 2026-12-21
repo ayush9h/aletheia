@@ -1,0 +1,38 @@
+{
+  "loading": "Chargement des marchés",
+  "openSidebar": "Ouvrir la barre latérale",
+  "markets": "Marchés",
+  "region": "Région du marché",
+  "regions": {
+    "in": "Marchés indiens",
+    "us": "Marchés américains"
+  },
+  "sentiment": {
+    "bearish": "Sentiment baissier",
+    "bullish": "Sentiment haussier",
+    "neutral": "Sentiment neutre"
+  },
+  "open": "Marchés ouverts",
+  "closed": "Marchés fermés",
+  "topAssets": "Principaux actifs",
+  "summary": "Résumé du marché",
+  "updated": "Mis à jour {{ago}}",
+  "heatmap": "Carte thermique des secteurs",
+  "movers": "Plus fortes variations",
+  "crypto": "Cryptomonnaies populaires",
+  "unavailable": {
+    "markets": "Les données de marché sont indisponibles pour le moment. Réessayez dans une minute.",
+    "summary": "Le résumé du marché du jour est indisponible pour le moment.",
+    "heatmap": "La carte thermique des secteurs est indisponible pour le moment.",
+    "movers": "Les plus fortes variations sont indisponibles pour le moment.",
+    "crypto": "Les prix des cryptomonnaies sont indisponibles pour le moment."
+  },
+  "tabs": {
+    "gainers": "Hausses",
+    "losers": "Baisses",
+    "active": "Plus actifs"
+  },
+  "noHeadlines": "Pas encore de titres sur les marchés aujourd'hui.",
+  "sources_one": "{{count}} source",
+  "sources_other": "{{count}} sources"
+}

@@ -6,6 +6,7 @@ import {
   GlobeIcon,
 } from "@radix-ui/react-icons";
 import { Check } from "lucide-react";
+import { useT } from "next-i18next/client";
 import type { ComponentType } from "react";
 import type { AgentResponse } from "@/lib/api/user-data";
 import { cn } from "@/lib/utils";
@@ -16,26 +17,26 @@ const AGENT_ICONS: Record<string, ComponentType<{ className?: string }>> = {
   visualize_agent: BarChartIcon,
 };
 
-// Short hints for people; the server descriptions are written for the planner
+// Short hints for people (i18n keys under slash.hint); the server descriptions are written for the planner
 const AGENT_HINTS: Record<string, string> = {
-  web_search_agent: "Search the web for current information",
-  visualize_agent: "Turn data into a chart",
+  web_search_agent: "webSearch",
+  visualize_agent: "visualize",
 };
 
-// What each tool can use, so people see the options before picking it
+// What each tool can use, so people see the options before picking it; chart types are i18n keys under slash.chart, provider names stay as is
 const AGENT_CAPABILITIES: Record<string, string[]> = {
   web_search_agent: ["TinyFish", "LangSearch"],
   visualize_agent: [
-    "Bar",
-    "Horizontal bar",
-    "Stacked bar",
-    "Line",
-    "Area",
-    "Stacked area",
-    "Pie",
-    "Donut",
-    "Scatter",
-    "Radar",
+    "bar",
+    "horizontalBar",
+    "stackedBar",
+    "line",
+    "area",
+    "stackedArea",
+    "pie",
+    "donut",
+    "scatter",
+    "radar",
   ],
 };
 
@@ -57,6 +58,7 @@ export default function SlashMenu({
   onPick,
   onHover,
 }: SlashMenuProps) {
+  const { t } = useT("chat", { keyPrefix: "slash" });
   return (
     <div
       className={cn(
@@ -64,9 +66,9 @@ export default function SlashMenu({
         "absolute inset-x-0 bottom-full z-20 mb-2 max-h-[50dvh] overflow-y-auto border bg-white dark:bg-stone-900"
       )}
     >
-      <p className={MENU_LABEL}>Tools</p>
+      <p className={MENU_LABEL}>{t("tools")}</p>
 
-      <ul id={SLASH_MENU_ID} role="listbox" aria-label="Tools">
+      <ul id={SLASH_MENU_ID} role="listbox" aria-label={t("tools")}>
         {agents.map((agent, index) => {
           const Icon = AGENT_ICONS[agent.name] ?? ComponentInstanceIcon;
 
@@ -94,7 +96,7 @@ export default function SlashMenu({
                 {agent.label}
                 {AGENT_HINTS[agent.name] && (
                   <span className="text-xs text-stone-500 dark:text-stone-400">
-                    {AGENT_HINTS[agent.name]}
+                    {t(`hint.${AGENT_HINTS[agent.name]}`)}
                   </span>
                 )}
                 {AGENT_CAPABILITIES[agent.name] && (
@@ -104,7 +106,7 @@ export default function SlashMenu({
                         key={capability}
                         className="rounded-full bg-stone-100 px-2 py-0.5 text-[11px] leading-4 text-stone-600 dark:bg-stone-800 dark:text-stone-300"
                       >
-                        {capability}
+                        {t(`chart.${capability}`, { defaultValue: capability })}
                       </span>
                     ))}
                   </span>

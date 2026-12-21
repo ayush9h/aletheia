@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { ChevronDownIcon, CheckIcon, Cross2Icon } from "@radix-ui/react-icons";
+import { useT } from "next-i18next/client";
 import { useAgents } from "@/features/chat/hooks/useAgents";
 import { Plan, PlanStep } from "@/types/user-message";
 
@@ -12,15 +13,6 @@ type PlanPanelProps = {
 };
 
 type StepState = PlanStep["status"] | "stopped";
-
-const STATE_TEXT: Record<StepState, string> = {
-  pending: "Not started",
-  running: "In progress",
-  success: "Done",
-  failed: "Failed",
-  stopped: "Stopped",
-  pending_human_approval: "Waiting for your approval",
-};
 
 // Fallback for agents the /agents endpoint doesn't list
 function humanize(name: string) {
@@ -67,6 +59,7 @@ function StepGlyph({ state }: { state: StepState }) {
 }
 
 export default function PlanPanel({ plan, isStreaming = false, hasText }: PlanPanelProps) {
+  const { t } = useT("chat", { keyPrefix: "plan" });
   const [userOpen, setUserOpen] = useState<boolean | null>(null);
   const listId = useId();
   const agents = useAgents();
@@ -100,28 +93,28 @@ export default function PlanPanel({ plan, isStreaming = false, hasText }: PlanPa
 
   let phase: string;
   if (!isStreaming) {
-    phase = `Used ${agentSteps.length} step${agentSteps.length > 1 ? "s" : ""} · ${usedLabels.join(", ")}`;
+    phase = `${t("used", { count: agentSteps.length })} · ${usedLabels.join(", ")}`;
   } else if (!plan) {
-    phase = "Planning";
+    phase = t("planning");
   } else if (hasText) {
-    phase = "Writing the answer";
+    phase = t("writing");
   } else if (running.length === 1) {
     phase = labelOf(running[0].agent_name as string);
   } else if (running.length > 1) {
-    phase = `${running.length} steps in parallel`;
+    phase = t("parallel", { count: running.length });
   } else if (agentSteps.length && finished < agentSteps.length) {
-    phase = "Starting";
+    phase = t("starting");
   } else if (agentSteps.length) {
-    phase = "Writing the answer";
+    phase = t("writing");
   } else {
-    phase = "Answering directly";
+    phase = t("direct");
   }
 
   const details = [
     isStreaming && agentSteps.length && !hasText
-      ? `${finished} of ${agentSteps.length} done`
+      ? t("progress", { done: finished, total: agentSteps.length })
       : null,
-    unfinished ? `${unfinished} didn't finish` : null,
+    unfinished ? t("unfinished", { count: unfinished }) : null,
     isStreaming && elapsed >= 10 ? formatElapsed(elapsed) : null,
   ].filter(Boolean);
 
@@ -204,11 +197,11 @@ export default function PlanPanel({ plan, isStreaming = false, hasText }: PlanPa
                           state === "failed" || state === "stopped" ? "text-destructive" : undefined
                         }
                       >
-                        {" "}· {STATE_TEXT[state]}
+                        {" "}· {t(`state.${state}`)}
                       </span>
                     )}
                     {(state === "success" || state === "pending") && (
-                      <span className="sr-only"> · {STATE_TEXT[state]}</span>
+                      <span className="sr-only"> · {t(`state.${state}`)}</span>
                     )}
                   </p>
 
@@ -216,8 +209,8 @@ export default function PlanPanel({ plan, isStreaming = false, hasText }: PlanPa
                   {state === "success" && step.evidence?.content && (
                     <details className="group mt-1.5">
                       <summary className="w-fit cursor-pointer list-none rounded-sm leading-5 text-muted-foreground underline decoration-current/40 underline-offset-2 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
-                        <span className="group-open:hidden">Show what it found</span>
-                        <span className="hidden group-open:inline">Hide what it found</span>
+                        <span className="group-open:hidden">{t("showFound")}</span>
+                        <span className="hidden group-open:inline">{t("hideFound")}</span>
                       </summary>
                       <div className="mt-1.5 max-h-60 overflow-y-auto whitespace-pre-wrap break-words rounded-md bg-muted/60 px-3 py-2 leading-5 text-foreground/85">
                         {step.evidence.content}

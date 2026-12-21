@@ -1,0 +1,37 @@
+{
+  "title": "Forbrug",
+  "description": "Dit planforbrug og din seneste aktivitet.",
+  "status": {
+    "onTrack": "På rette spor",
+    "approaching": "Nærmer sig grænsen",
+    "reached": "Grænsen er nået"
+  },
+  "weeklyTokens": "Ugentlige tokens",
+  "weeklyUsage": "Ugentligt tokenforbrug",
+  "limitResetHint": "Du kan sende nye beskeder, når din grænse nulstilles.",
+  "left": "{{remaining}} tokens tilbage · {{percent}}% brugt",
+  "resets_one": "Nulstilles {{date}} ({{count}} dag)",
+  "resets_other": "Nulstilles {{date}} ({{count}} dage)",
+  "loading": "Indlæser statistik",
+  "thisWeek": "Denne uge",
+  "activity": "Aktivitet",
+  "allTime": "Altid",
+  "conversations": "Samtaler",
+  "messagesSent": "Sendte beskeder",
+  "avgSession": "Gns. session",
+  "last7Days": "Tokens, seneste 7 dage",
+  "total": "{{total}} i alt",
+  "noActivity": "Ingen aktivitet i denne uge",
+  "noActivityHint": "Start en chat, så vises dit daglige forbrug her.",
+  "allTimeTokens": "{{tokens}} tokens brugt i alt",
+  "tokens": "tokens",
+  "days": {
+    "Mon": "man",
+    "Tue": "tir",
+    "Wed": "ons",
+    "Thu": "tor",
+    "Fri": "fre",
+    "Sat": "lør",
+    "Sun": "søn"
+  }
+}

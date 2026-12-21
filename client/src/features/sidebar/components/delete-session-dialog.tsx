@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Trans, useT } from "next-i18next/client";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -22,6 +23,7 @@ type DeleteSessionDialogProps = {
 
 // Confirms a chat deletion before calling the API
 export function DeleteSessionDialog({ session, onOpenChange, onConfirm }: DeleteSessionDialogProps) {
+  const { t } = useT("sidebar");
   const [isDeleting, setIsDeleting] = useState(false);
 
   const handleConfirm = async () => {
@@ -43,13 +45,16 @@ export function DeleteSessionDialog({ session, onOpenChange, onConfirm }: Delete
         className="font-paragraph max-w-sm dark:border-stone-700 dark:bg-stone-900"
       >
         <DialogHeader>
-          <DialogTitle className="text-stone-950 dark:text-stone-100">Delete chat?</DialogTitle>
+          <DialogTitle className="text-stone-950 dark:text-stone-100">{t("delete.title")}</DialogTitle>
           <DialogDescription className="text-stone-500 dark:text-stone-400">
-            This will permanently delete{" "}
-            <span className="font-medium text-stone-800 dark:text-stone-200">
-              {session?.session_title || "New Chat"}
-            </span>
-            . This action cannot be undone.
+            <Trans
+              t={t}
+              i18nKey="delete.description"
+              values={{ title: session?.session_title || t("newChat") }}
+              components={{
+                b: <span className="font-medium text-stone-800 dark:text-stone-200" />,
+              }}
+            />
           </DialogDescription>
         </DialogHeader>
 
@@ -60,7 +65,7 @@ export function DeleteSessionDialog({ session, onOpenChange, onConfirm }: Delete
               disabled={isDeleting}
               className="cursor-pointer dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"
             >
-              Cancel
+              {t("common:cancel")}
             </Button>
           </DialogClose>
           <Button
@@ -69,7 +74,7 @@ export function DeleteSessionDialog({ session, onOpenChange, onConfirm }: Delete
             disabled={isDeleting}
             className="cursor-pointer"
           >
-            {isDeleting ? "Deleting..." : "Delete"}
+            {isDeleting ? t("delete.deleting") : t("item.delete")}
           </Button>
         </DialogFooter>
       </DialogContent>

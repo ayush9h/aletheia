@@ -1,0 +1,35 @@
+{
+  "title": "Bağlayıcılar",
+  "beta": "Beta",
+  "description": "Aletheia'ya uygulamalarınıza güvenli erişim verin. {{total}} bağlayıcıdan {{count}} tanesi bağlı",
+  "loadFailed": "Bağlayıcılarınız yüklenemedi.",
+  "footer": "OAuth ile korunur. Erişimin süresi dolarsa yeniden bağlanın.",
+  "expired": "Erişimin süresi doldu",
+  "connected": "Bağlı",
+  "connect": "Bağlan",
+  "reconnect": "Yeniden bağlan",
+  "connecting": "Bağlanıyor",
+  "connectName": "{{name}} hesabını bağla",
+  "reconnectName": "{{name}} hesabını yeniden bağla",
+  "categories": {
+    "All": "Tümü",
+    "Email": "E-posta",
+    "Files": "Dosyalar",
+    "Calendar": "Takvim",
+    "Communication": "İletişim",
+    "Knowledge": "Bilgi",
+    "Development": "Geliştirme",
+    "Productivity": "Verimlilik"
+  },
+  "items": {
+    "gmail": "E-postaları okuyun ve onayladığınız yanıtları taslak olarak yazın",
+    "google_calendar": "Programınızı kontrol edin ve istediğiniz etkinlikleri ekleyin",
+    "google_drive": "Belgelerinizde arayın ve onları okuyun",
+    "github": "Depolarda ve sorunlarda arayın",
+    "slack": "Mesajlarda arayın ve kanalları okuyun"
+  },
+  "toast": {
+    "connected": "{{name}} başarıyla bağlandı",
+    "failed": "{{name}} bağlanamadı"
+  }
+}

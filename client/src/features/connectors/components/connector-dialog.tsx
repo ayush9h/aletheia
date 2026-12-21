@@ -17,6 +17,7 @@ import {
   type ConnectorCategory,
 } from "@/features/connectors/constants/connector-data";
 import { toast } from "sonner";
+import { useT } from "next-i18next/client";
 
 type ConnectedConnector = {
   provider: string;
@@ -47,6 +48,7 @@ const BUTTON_BASE =
   "inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 text-[13px] font-medium transition-all active:scale-[0.98] disabled:cursor-not-allowed";
 
 export default function ConnectorsDialog({ open, onOpenChange, userId }: ConnectorsDialogProps) {
+  const { t } = useT("connectors");
   const [category, setCategory] = useState("All");
   const [connectingId, setConnectingId] = useState<string | null>(null);
   const [connected, setConnected] = useState<ConnectedConnector[]>([]);
@@ -61,11 +63,11 @@ export default function ConnectorsDialog({ open, onOpenChange, userId }: Connect
       .then((data) => setConnected(data.connectors ?? []))
       .catch((error) => {
         console.error("Failed to load connectors:", error);
-        toast.error("Couldn't load your connectors.");
+        toast.error(t("loadFailed"));
         setConnected([]);
       })
       .finally(() => setLoading(false));
-  }, [open, userId]);
+  }, [open, userId, t]);
 
   // OAuth popup reports back via postMessage
   useEffect(() => {
@@ -128,14 +130,13 @@ export default function ConnectorsDialog({ open, onOpenChange, userId }: Connect
       <DialogContent className="font-paragraph flex max-h-[85dvh] w-[calc(100%-1rem)] max-w-xl flex-col gap-0 overflow-hidden rounded-2xl border-stone-200 bg-white p-0 text-stone-900 shadow-2xl shadow-stone-900/10 dark:border-stone-700/50 dark:bg-stone-900 dark:text-stone-100 dark:shadow-black/50 sm:w-[calc(100%-2rem)]">
         <DialogHeader className="shrink-0 space-y-0 border-b border-stone-200 bg-stone-50 px-6 py-4 pr-12 text-left dark:border-stone-700/50 dark:bg-stone-950">
           <DialogTitle className="flex items-center gap-2 text-base font-semibold">
-            Connectors
+            {t("title")}
             <span className="rounded-full border border-stone-200 px-1.5 py-px text-[10px] font-medium uppercase tracking-wide text-stone-500 dark:border-stone-700 dark:text-stone-400">
-              Beta
+              {t("beta")}
             </span>
           </DialogTitle>
           <DialogDescription className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
-            Give Aletheia secure access to your apps.{" "}
-            {connectedCount} of {CONNECTORS.length} connected
+            {t("description", { count: connectedCount, total: CONNECTORS.length })}
           </DialogDescription>
         </DialogHeader>
 
@@ -153,7 +154,7 @@ export default function ConnectorsDialog({ open, onOpenChange, userId }: Connect
                   : "text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100"
               }`}
             >
-              {c}
+              {t(`categories.${c}`)}
             </button>
           ))}
         </div>
@@ -179,7 +180,7 @@ export default function ConnectorsDialog({ open, onOpenChange, userId }: Connect
 
         <footer className="flex shrink-0 items-center gap-1.5 border-t border-stone-200 bg-stone-50 px-6 py-2.5 text-xs text-stone-500 dark:border-stone-700/50 dark:bg-stone-950 dark:text-stone-400">
           <ShieldCheck className="size-3.5 shrink-0" />
-          Secured with OAuth. Reconnect if access expires.
+          {t("footer")}
         </footer>
       </DialogContent>
     </Dialog>
@@ -194,6 +195,7 @@ type ConnectorRowProps = {
 };
 
 function ConnectorRow({ connector, account, isConnecting, onConnect }: ConnectorRowProps) {
+  const { t } = useT("connectors");
   const Icon = connector.icon;
   const isConnected = account?.status === "connected";
   const needsReconnect = account?.status === "reauth";
@@ -209,7 +211,7 @@ function ConnectorRow({ connector, account, isConnecting, onConnect }: Connector
         <p className="flex items-center gap-2 text-sm font-semibold text-stone-900 dark:text-stone-100">
           {connector.name}
           <span className="rounded-md bg-stone-100 px-1.5 py-px text-[10px] font-medium text-stone-500 dark:bg-stone-800 dark:text-stone-400">
-            {connector.category}
+            {t(`categories.${connector.category}`)}
           </span>
         </p>
         <p className="truncate text-xs text-stone-500 dark:text-stone-400">
@@ -218,22 +220,22 @@ function ConnectorRow({ connector, account, isConnecting, onConnect }: Connector
               ? username
               : `@${username}`
             : needsReconnect
-              ? "Access expired"
-              : connector.description}
+              ? t("expired")
+              : t(`items.${connector.id}`, { defaultValue: connector.description })}
         </p>
       </div>
 
       {isConnected ? (
         <span className="inline-flex h-8 shrink-0 items-center gap-1 px-1 text-[13px] font-medium text-emerald-700 dark:text-emerald-400">
           <Check className="size-3.5" />
-          Connected
+          {t("connected")}
         </span>
       ) : (
         <button
           type="button"
           disabled={isConnecting}
           onClick={() => onConnect(connector.id)}
-          aria-label={`${needsReconnect ? "Reconnect" : "Connect"} ${connector.name}`}
+          aria-label={t(needsReconnect ? "reconnectName" : "connectName", { name: connector.name })}
           className={`${BUTTON_BASE} border disabled:opacity-70 ${
             needsReconnect
               ? "border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-300 dark:hover:bg-amber-950/50"
@@ -245,7 +247,7 @@ function ConnectorRow({ connector, account, isConnecting, onConnect }: Connector
           ) : (
             needsReconnect && <RefreshCw className="size-3.5" />
           )}
-          {isConnecting ? "Connecting" : needsReconnect ? "Reconnect" : "Connect"}
+          {isConnecting ? t("connecting") : needsReconnect ? t("reconnect") : t("connect")}
         </button>
       )}
     </li>

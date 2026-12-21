@@ -12,6 +12,9 @@ import ThemeShortcuts from "@/components/theme-shortcuts";
 import { BASE_PATH, SITE } from "@/lib/site";
 import {ConsentBanner, ConsentDialog, ConsentRoot} from 'c15t/next'
 import {resolveConsent} from 'c15t/next/server'
+import { I18nProvider } from "next-i18next/client";
+import { getT, getResources } from "@/lib/i18n/server";
+import i18nConfig, { NAMESPACES } from "@/lib/i18n/config";
 
 const headerFont = Poiret_One({
   subsets: ["latin"],
@@ -64,9 +67,12 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const session = await auth();
+  const { i18n, lng } = await getT();
+  // Ship only the active language plus English as the fallback for missing keys
+  const resources = getResources(i18n, NAMESPACES, [lng, "en"]);
   return (
     <html
-      lang="en"
+      lang={lng}
       className={`${headerFont.variable} ${paragraphFont.variable} ${dyslexicFont.variable}`}
       suppressHydrationWarning
     >
@@ -86,6 +92,14 @@ export default async function RootLayout({
               <TooltipProvider>
                 {/* Session Provider */}
                 <SessionProvider session={session} basePath={`${BASE_PATH}/api/auth`}>
+                <I18nProvider
+                  language={lng}
+                  resources={resources}
+                  supportedLngs={i18nConfig.supportedLngs}
+                  fallbackLng={i18nConfig.fallbackLng}
+                  defaultNS={i18nConfig.defaultNS}
+                  i18nextOptions={i18nConfig.i18nextOptions}
+                >
                   
                   {/* Light - dark theme shortcuts */}
                   <ThemeShortcuts />
@@ -113,6 +127,7 @@ export default async function RootLayout({
                     }}
                   />
 
+                </I18nProvider>
                 </SessionProvider>
 
               </TooltipProvider>
