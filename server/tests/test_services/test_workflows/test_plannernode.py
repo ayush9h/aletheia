@@ -4,11 +4,9 @@ import pytest
 from langchain_core.messages import HumanMessage
 
 from app.schemas.workflows.planner_schema import Plan, Step
-from app.services.workflows.planner.planner_node import (
-    PLANNER_SYSTEM_PROMPT,
-    add_missing_agents,
-    planner_node,
-)
+from app.services.workflows.planner.planner_node import (PLANNER_SYSTEM_PROMPT,
+                                                         add_missing_agents,
+                                                         planner_node)
 from app.services.workflows.planner.sampling import PLAN_SAMPLES
 
 

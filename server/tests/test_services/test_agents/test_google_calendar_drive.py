@@ -4,7 +4,8 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 
 from app.services.agents import AGENT_REGISTRY
-from app.services.agents.google_calendar.tools import create_calendar_tools, event_time
+from app.services.agents.google_calendar.tools import (create_calendar_tools,
+                                                       event_time)
 from app.services.agents.google_drive.tools import create_drive_tools
 
 
@@ -46,7 +47,11 @@ async def test_calendar_create_event_posts_to_primary() -> None:
 async def test_drive_read_exports_google_doc_as_text() -> None:
     client = MagicMock()
     client.request = AsyncMock(
-        return_value={"id": "f1", "name": "Plan", "mimeType": "application/vnd.google-apps.document"}
+        return_value={
+            "id": "f1",
+            "name": "Plan",
+            "mimeType": "application/vnd.google-apps.document",
+        }
     )
     client.send_request = AsyncMock(return_value=MagicMock(text="Hello doc"))
     read = create_drive_tools(AsyncMock(), "user-1")[1]

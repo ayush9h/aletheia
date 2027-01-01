@@ -18,6 +18,18 @@
   "summary": "Marktoverzicht",
   "updated": "Bijgewerkt {{ago}}",
   "heatmap": "Sector-heatmap",
+  "watchlist": {
+    "title": "Volglijst",
+    "create": "Volglijst maken",
+    "edit": "Volglijst aanpassen",
+    "star": "{{name}} op de volglijst",
+    "placeholder": "Zoek aandelen, ETF's of crypto",
+    "searching": "Zoeken…",
+    "empty": "Geen resultaten gevonden.",
+    "searchFailed": "Zoeken is nu niet beschikbaar.",
+    "failed": "Je volglijst kon niet worden bijgewerkt. Probeer het opnieuw.",
+    "full": "Je volglijst is vol. Verwijder eerst iets."
+  },
   "movers": "Grootste bewegers",
   "crypto": "Populaire cryptovaluta",
   "unavailable": {
@@ -25,7 +37,8 @@
     "summary": "Het marktoverzicht van vandaag is nu niet beschikbaar.",
     "heatmap": "De sector-heatmap is nu niet beschikbaar.",
     "movers": "De grootste bewegers zijn nu niet beschikbaar.",
-    "crypto": "Cryptoprijzen zijn nu niet beschikbaar."
+    "crypto": "Cryptoprijzen zijn nu niet beschikbaar.",
+    "watchlist": "Je volglijst is nu niet beschikbaar."
   },
   "tabs": {
     "gainers": "Stijgers",

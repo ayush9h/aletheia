@@ -1,10 +1,9 @@
 from langchain.agents import create_agent
-from langchain.agents.middleware import ModelFallbackMiddleware, ToolCallLimitMiddleware
+from langchain.agents.middleware import (ModelFallbackMiddleware,
+                                         ToolCallLimitMiddleware)
 
-from app.services.agents.github.tools import (
-    create_pull_request_tools,
-    create_repository_tools,
-)
+from app.services.agents.github.tools import (create_pull_request_tools,
+                                              create_repository_tools)
 from app.services.gemini import gemini_llm
 
 

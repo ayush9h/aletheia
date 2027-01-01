@@ -100,9 +100,7 @@ class GoogleClient:
 T = TypeVar("T", bound="GoogleClient")
 
 
-async def get_google_client(
-    cls: type[T], session: AsyncSession, user_id: str
-) -> T:
+async def get_google_client(cls: type[T], session: AsyncSession, user_id: str) -> T:
     statement = select(UserConnectors).where(
         UserConnectors.user_id == user_id,
         UserConnectors.provider == cls.PROVIDER,

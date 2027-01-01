@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 
 import type { Quote } from "@/features/finance/types/markets.types";
@@ -8,7 +9,13 @@ import {
   tickerLabel,
 } from "@/features/finance/utils/format";
 
-export default function QuoteList({ quotes }: { quotes: Quote[] }) {
+export default function QuoteList({
+  quotes,
+  action,
+}: {
+  quotes: Quote[];
+  action?: (quote: Quote) => ReactNode;
+}) {
   return (
     <ul className="divide-y divide-stone-200 dark:divide-stone-700/50">
       {quotes.map((quote) => {
@@ -48,6 +55,7 @@ export default function QuoteList({ quotes }: { quotes: Quote[] }) {
                 {formatSigned(quote.change_percent, "%")}
               </p>
             </div>
+            {action?.(quote)}
           </li>
         );
       })}

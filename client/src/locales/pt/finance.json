@@ -18,6 +18,18 @@
   "summary": "Resumo do mercado",
   "updated": "Atualizado {{ago}}",
   "heatmap": "Mapa de calor dos setores",
+  "watchlist": {
+    "title": "Lista de observação",
+    "create": "Criar lista de observação",
+    "edit": "Personalizar lista de observação",
+    "star": "{{name}} na lista de observação",
+    "placeholder": "Pesquise ações, ETFs ou criptomoedas",
+    "searching": "Pesquisando…",
+    "empty": "Nenhum resultado encontrado.",
+    "searchFailed": "A pesquisa está indisponível no momento.",
+    "failed": "Não foi possível atualizar sua lista. Tente novamente.",
+    "full": "Sua lista está cheia. Remova algo primeiro."
+  },
   "movers": "Maiores variações",
   "crypto": "Criptomoedas populares",
   "unavailable": {
@@ -25,7 +37,8 @@
     "summary": "O resumo do mercado de hoje está indisponível no momento.",
     "heatmap": "O mapa de calor dos setores está indisponível no momento.",
     "movers": "As maiores variações estão indisponíveis no momento.",
-    "crypto": "Os preços de criptomoedas estão indisponíveis no momento."
+    "crypto": "Os preços de criptomoedas estão indisponíveis no momento.",
+    "watchlist": "Sua lista de observação está indisponível no momento."
   },
   "tabs": {
     "gainers": "Altas",

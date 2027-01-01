@@ -8,6 +8,13 @@ export interface Quote {
   change_percent: number;
 }
 
+export type SearchResult = Pick<Quote, "symbol" | "name">;
+
+export interface Watchlist {
+  quotes: Quote[];
+  suggestions: Quote[];
+}
+
 export interface Asset extends Quote {
   points: number[];
 }

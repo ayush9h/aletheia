@@ -5,22 +5,12 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pandas as pd
 import pytest
 
-from app.services.markets import (
-    BITCOIN,
-    CRYPTO,
-    HEATMAP_STOCKS_PER_SECTOR,
-    MOVERS_SIZE,
-    REGIONS,
-    SECTORS,
-    STOCK_MARKETS,
-    build_markets,
-    build_quote,
-    cached,
-    download_movers,
-    load_summary,
-    logo_of,
-    screen_stocks,
-)
+from app.services.markets import (BITCOIN, CRYPTO, HEATMAP_STOCKS_PER_SECTOR,
+                                  MOVERS_SIZE, REGIONS, SECTORS, STOCK_MARKETS,
+                                  build_markets, build_quote, cached,
+                                  download_movers, download_quote,
+                                  download_search, load_summary,
+                                  load_watchlist, logo_of, screen_stocks)
 
 NOW = datetime(2026, 12, 16, 10, 0, tzinfo=timezone.utc)
 INDICES = [symbol for indices in REGIONS.values() for symbol in indices]
@@ -194,3 +184,67 @@ def test_logo_of_uses_website_favicon_or_none(mock_ticker) -> None:
 
     mock_ticker.return_value.info = {}
     assert logo_of("RELIANCE.NS") is None
+
+
+@patch("app.services.markets.yf.Ticker")
+def test_download_quote_raises_key_error_for_unknown_symbol(mock_ticker) -> None:
+    mock_ticker.return_value.info = {"trailingPegRatio": None}
+    with pytest.raises(KeyError):
+        download_quote("NOPE")
+
+    mock_ticker.return_value.info = SCREEN_QUOTE | {"website": "https://www.lt.com"}
+    quote = download_quote("LT.NS")
+    assert quote["name"] == "Larsen & Toubro Limited"
+    assert "domain=www.lt.com" in quote["logo"]
+
+
+@patch("app.services.markets.yf.Search")
+def test_download_search_keeps_supported_markets(mock_search) -> None:
+    mock_search.return_value.quotes = [
+        {
+            "symbol": "INFY.NS",
+            "longname": "Infosys",
+            "quoteType": "EQUITY",
+            "exchange": "NSI",
+        },
+        {
+            "symbol": "IOY.SG",
+            "longname": "Infosys",
+            "quoteType": "EQUITY",
+            "exchange": "STU",
+        },
+        {
+            "symbol": "BTC-USD",
+            "shortname": "Bitcoin USD",
+            "quoteType": "CRYPTOCURRENCY",
+            "exchange": "CCC",
+        },
+        {"symbol": "BTC-EUR", "quoteType": "CRYPTOCURRENCY", "exchange": "CCC"},
+        {"symbol": "ETH=F", "quoteType": "FUTURE", "exchange": "CME"},
+    ]
+
+    assert download_search("x") == {
+        "results": [
+            {"symbol": "INFY.NS", "name": "Infosys"},
+            {"symbol": "BTC-USD", "name": "Bitcoin USD"},
+        ]
+    }
+
+
+@pytest.mark.asyncio
+async def test_load_watchlist_skips_failed_quotes_and_raises_when_all_fail() -> None:
+    async def quote(_, symbol: str) -> dict:
+        if symbol == "GONE":
+            raise KeyError("regularMarketPrice")
+        return {"symbol": symbol}
+
+    with patch("app.services.markets.load_quote", side_effect=quote):
+        result = await load_watchlist(AsyncMock(), ["TSLA", "GONE", "AAPL"], "us")
+    assert [q["symbol"] for q in result["quotes"]] == ["TSLA", "AAPL"]
+    assert [q["symbol"] for q in result["suggestions"]] == list(
+        STOCK_MARKETS["us"]["suggestions"]
+    )
+
+    with patch("app.services.markets.load_quote", side_effect=RuntimeError("down")):
+        with pytest.raises(RuntimeError):
+            await load_watchlist(AsyncMock(), ["TSLA"], "us")

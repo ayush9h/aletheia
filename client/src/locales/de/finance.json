@@ -18,6 +18,18 @@
   "summary": "Marktüberblick",
   "updated": "Aktualisiert {{ago}}",
   "heatmap": "Sektor-Heatmap",
+  "watchlist": {
+    "title": "Watchlist",
+    "create": "Watchlist erstellen",
+    "edit": "Watchlist anpassen",
+    "star": "{{name}} auf der Watchlist",
+    "placeholder": "Aktien, ETFs oder Krypto suchen",
+    "searching": "Suche läuft…",
+    "empty": "Keine Treffer gefunden.",
+    "searchFailed": "Die Suche ist gerade nicht verfügbar.",
+    "failed": "Watchlist konnte nicht aktualisiert werden. Versuche es erneut.",
+    "full": "Deine Watchlist ist voll. Entferne zuerst etwas."
+  },
   "movers": "Marktbewegungen",
   "crypto": "Beliebte Kryptowährungen",
   "unavailable": {
@@ -25,7 +37,8 @@
     "summary": "Der heutige Marktüberblick ist gerade nicht verfügbar.",
     "heatmap": "Die Sektor-Heatmap ist gerade nicht verfügbar.",
     "movers": "Marktbewegungen sind gerade nicht verfügbar.",
-    "crypto": "Kryptopreise sind gerade nicht verfügbar."
+    "crypto": "Kryptopreise sind gerade nicht verfügbar.",
+    "watchlist": "Deine Watchlist ist gerade nicht verfügbar."
   },
   "tabs": {
     "gainers": "Gewinner",

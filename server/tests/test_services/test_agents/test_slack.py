@@ -5,7 +5,8 @@ import pytest
 
 from app.services.agents import AGENT_REGISTRY
 from app.services.agents.slack.client import SlackClient
-from app.services.agents.slack.tools import create_channel_tools, create_message_tools
+from app.services.agents.slack.tools import (create_channel_tools,
+                                             create_message_tools)
 
 
 def mock_http(payload: dict) -> MagicMock:

@@ -23,6 +23,8 @@ export function changeTone(value: number) {
 export function tickerLabel(symbol: string) {
   if (symbol.endsWith(".NS"))
     return { ticker: symbol.slice(0, -3), market: "NSE" };
+  if (symbol.endsWith(".BO"))
+    return { ticker: symbol.slice(0, -3), market: "BSE" };
   if (symbol.endsWith("-USD"))
     return { ticker: symbol.replace("-", ""), market: "Crypto" };
   return { ticker: symbol, market: "US" };

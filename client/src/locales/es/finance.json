@@ -18,6 +18,18 @@
   "summary": "Resumen del mercado",
   "updated": "Actualizado {{ago}}",
   "heatmap": "Mapa de calor por sectores",
+  "watchlist": {
+    "title": "Lista de seguimiento",
+    "create": "Crear lista de seguimiento",
+    "edit": "Personalizar lista de seguimiento",
+    "star": "{{name}} en la lista de seguimiento",
+    "placeholder": "Busca acciones, ETF o criptomonedas",
+    "searching": "Buscando…",
+    "empty": "No se encontraron resultados.",
+    "searchFailed": "La búsqueda no está disponible ahora.",
+    "failed": "No se pudo actualizar tu lista. Inténtalo de nuevo.",
+    "full": "Tu lista está llena. Elimina algo primero."
+  },
   "movers": "Movimientos del mercado",
   "crypto": "Criptomonedas populares",
   "unavailable": {
@@ -25,7 +37,8 @@
     "summary": "El resumen de mercado de hoy no está disponible ahora.",
     "heatmap": "El mapa de calor por sectores no está disponible ahora.",
     "movers": "Los movimientos del mercado no están disponibles ahora.",
-    "crypto": "Los precios de criptomonedas no están disponibles ahora."
+    "crypto": "Los precios de criptomonedas no están disponibles ahora.",
+    "watchlist": "Tu lista de seguimiento no está disponible ahora."
   },
   "tabs": {
     "gainers": "Al alza",

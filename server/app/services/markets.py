@@ -3,15 +3,19 @@ import json
 from collections.abc import Awaitable, Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from functools import partial
 from typing import Literal
 from urllib.parse import urlparse
 
 import pandas as pd
+import structlog
 import yfinance as yf
 from redis.asyncio import Redis
 from yfinance import EquityQuery
 
 from app.services.agents.web_search.tools.tinyfish import fetch_search_results
+
+logger = structlog.get_logger(__name__)
 
 Region = Literal["in", "us"]
 
@@ -51,13 +55,19 @@ STOCK_MARKETS = {
         "exchanges": ("NSI",),
         "min_market_cap": 1e11,
         "summary_query": "Indian stock market today Sensex Nifty",
+        "suggestions": ("INFY.NS", "ICICIGI.NS", "HDFCBANK.NS", "RELIANCE.BO"),
     },
     "us": {
         "exchanges": ("NMS", "NYQ"),
         "min_market_cap": 1e10,
         "summary_query": "US stock market today S&P 500 Dow Nasdaq",
+        "suggestions": ("AAPL", "MSFT", "NVDA", "GOOGL"),
     },
 }
+SEARCH_EXCHANGES = {"NSI", "BSE", "NMS", "NGM", "NCM", "NYQ", "PCX", "ASE", "BTS"}
+SEARCH_TYPES = {"EQUITY", "ETF"}
+MAX_SEARCH_RESULTS = 8
+MAX_WATCHLIST = 30
 FAVICON_URL = "https://www.google.com/s2/favicons?domain={}&sz=64"
 QUOTES_TTL_SECONDS = 60
 SUMMARY_TTL_SECONDS = 15 * 60
@@ -164,13 +174,17 @@ def screen_stocks(
     ]
 
 
+def favicon_of(info: dict) -> str | None:
+    website = info.get("website")
+    return FAVICON_URL.format(urlparse(website).hostname) if website else None
+
+
 def logo_of(symbol: str) -> str | None:
     # Yahoo has no logoUrl for stocks, so fall back to the company site's favicon; a miss only loses the icon.
     try:
-        website = yf.Ticker(symbol).info.get("website")
+        return favicon_of(yf.Ticker(symbol).info)
     except Exception:
         return None
-    return FAVICON_URL.format(urlparse(website).hostname) if website else None
 
 
 def download_movers(region: Region) -> dict:
@@ -237,3 +251,66 @@ async def cached(
     data = await load()
     await redis.set(key, json.dumps(data), ex=ttl)
     return data
+
+
+def download_quote(symbol: str) -> dict:
+    info = yf.Ticker(symbol).info
+    quote = build_quote(
+        info,
+        symbol,
+        info.get("longName") or info.get("shortName") or symbol,
+        info.get("currency"),
+    )
+    return quote | {"logo": quote["logo"] or favicon_of(info)}
+
+
+async def load_quote(redis: Redis, symbol: str) -> dict:
+    return await cached(
+        redis,
+        f"markets:quote:{symbol}",
+        QUOTES_TTL_SECONDS,
+        partial(asyncio.to_thread, download_quote, symbol),
+    )
+
+
+async def load_watchlist(redis: Redis, watched: list[str], region: Region) -> dict:
+    suggestions = STOCK_MARKETS[region]["suggestions"]
+    symbols = list(dict.fromkeys([*watched, *suggestions]))
+    results = await asyncio.gather(
+        *(load_quote(redis, symbol) for symbol in symbols), return_exceptions=True
+    )
+    quotes = {}
+    for symbol, result in zip(symbols, results):
+        if isinstance(result, BaseException):
+            logger.warning("Watchlist quote failed", symbol=symbol, error=str(result))
+        else:
+            quotes[symbol] = result
+    if not quotes:
+        raise RuntimeError("No watchlist quotes available")
+    return {
+        "quotes": [quotes[symbol] for symbol in watched if symbol in quotes],
+        "suggestions": [quotes[symbol] for symbol in suggestions if symbol in quotes],
+    }
+
+
+def download_search(query: str) -> dict:
+    matches = [
+        {
+            "symbol": match["symbol"],
+            "name": match.get("longname") or match.get("shortname") or match["symbol"],
+        }
+        for match in yf.Search(query, max_results=20, news_count=0).quotes
+        if (
+            match.get("quoteType") in SEARCH_TYPES
+            and match.get("exchange") in SEARCH_EXCHANGES
+        )
+        or (
+            match.get("quoteType") == "CRYPTOCURRENCY"
+            and match["symbol"].endswith("-USD")
+        )
+    ]
+    return {"results": matches[:MAX_SEARCH_RESULTS]}
+
+
+async def load_search(query: str) -> dict:
+    return await asyncio.to_thread(download_search, query)

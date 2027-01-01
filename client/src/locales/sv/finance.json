@@ -18,6 +18,18 @@
   "summary": "Marknadsöversikt",
   "updated": "Uppdaterad {{ago}}",
   "heatmap": "Sektorvärmekarta",
+  "watchlist": {
+    "title": "Bevakningslista",
+    "create": "Skapa bevakningslista",
+    "edit": "Anpassa bevakningslista",
+    "star": "{{name}} i bevakningslistan",
+    "placeholder": "Sök aktier, ETF:er eller krypto",
+    "searching": "Söker…",
+    "empty": "Inga träffar.",
+    "searchFailed": "Sökningen är inte tillgänglig just nu.",
+    "failed": "Bevakningslistan kunde inte uppdateras. Försök igen.",
+    "full": "Din bevakningslista är full. Ta bort något först."
+  },
   "movers": "Största rörelser",
   "crypto": "Populära kryptovalutor",
   "unavailable": {
@@ -25,7 +37,8 @@
     "summary": "Dagens marknadsöversikt är inte tillgänglig just nu.",
     "heatmap": "Sektorvärmekartan är inte tillgänglig just nu.",
     "movers": "De största rörelserna är inte tillgängliga just nu.",
-    "crypto": "Kryptopriser är inte tillgängliga just nu."
+    "crypto": "Kryptopriser är inte tillgängliga just nu.",
+    "watchlist": "Din bevakningslista är inte tillgänglig just nu."
   },
   "tabs": {
     "gainers": "Vinnare",

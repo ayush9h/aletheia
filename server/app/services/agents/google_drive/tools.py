@@ -37,7 +37,9 @@ def create_drive_tools(session, user_id: str):
         }
         if query:
             escaped = query.replace("\\", "\\\\").replace("'", "\\'")
-            params["q"] += f" and (name contains '{escaped}' or fullText contains '{escaped}')"
+            params[
+                "q"
+            ] += f" and (name contains '{escaped}' or fullText contains '{escaped}')"
         else:
             # Drive rejects orderBy together with a fullText search
             params["orderBy"] = "modifiedTime desc"

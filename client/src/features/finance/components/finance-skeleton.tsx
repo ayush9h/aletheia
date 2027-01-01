@@ -50,6 +50,7 @@ export default function FinanceSkeleton({ label }: { label: string }) {
 
         <div className="min-w-0 space-y-8">
           <SectionSkeleton className="h-64" />
+          <SectionSkeleton className="h-64" />
           <SectionSkeleton className="h-80" />
           <SectionSkeleton className="h-64" />
         </div>

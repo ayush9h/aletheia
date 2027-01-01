@@ -18,6 +18,18 @@
   "summary": "Markedsoverblik",
   "updated": "Opdateret {{ago}}",
   "heatmap": "Sektor-heatmap",
+  "watchlist": {
+    "title": "Overvågningsliste",
+    "create": "Opret overvågningsliste",
+    "edit": "Tilpas overvågningsliste",
+    "star": "{{name}} på overvågningslisten",
+    "placeholder": "Søg efter aktier, ETF'er eller krypto",
+    "searching": "Søger…",
+    "empty": "Ingen resultater.",
+    "searchFailed": "Søgning er ikke tilgængelig lige nu.",
+    "failed": "Overvågningslisten kunne ikke opdateres. Prøv igen.",
+    "full": "Din overvågningsliste er fuld. Fjern noget først."
+  },
   "movers": "Største bevægelser",
   "crypto": "Populære kryptovalutaer",
   "unavailable": {
@@ -25,7 +37,8 @@
     "summary": "Dagens markedsoverblik er ikke tilgængeligt lige nu.",
     "heatmap": "Sektor-heatmappet er ikke tilgængeligt lige nu.",
     "movers": "De største bevægelser er ikke tilgængelige lige nu.",
-    "crypto": "Kryptopriser er ikke tilgængelige lige nu."
+    "crypto": "Kryptopriser er ikke tilgængelige lige nu.",
+    "watchlist": "Din overvågningsliste er ikke tilgængelig lige nu."
   },
   "tabs": {
     "gainers": "Vindere",

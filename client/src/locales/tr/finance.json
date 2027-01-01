@@ -18,6 +18,18 @@
   "summary": "Piyasa özeti",
   "updated": "Güncellendi: {{ago}}",
   "heatmap": "Sektör ısı haritası",
+  "watchlist": {
+    "title": "İzleme listesi",
+    "create": "İzleme listesi oluştur",
+    "edit": "İzleme listesini özelleştir",
+    "star": "{{name}} izleme listesinde",
+    "placeholder": "Hisse, ETF veya kripto ara",
+    "searching": "Aranıyor…",
+    "empty": "Sonuç bulunamadı.",
+    "searchFailed": "Arama şu anda kullanılamıyor.",
+    "failed": "İzleme listesi güncellenemedi. Tekrar deneyin.",
+    "full": "İzleme listeniz dolu. Önce bir şey kaldırın."
+  },
   "movers": "En çok hareket edenler",
   "crypto": "Popüler kripto paralar",
   "unavailable": {
@@ -25,7 +37,8 @@
     "summary": "Bugünün piyasa özeti şu anda kullanılamıyor.",
     "heatmap": "Sektör ısı haritası şu anda kullanılamıyor.",
     "movers": "En çok hareket edenler şu anda kullanılamıyor.",
-    "crypto": "Kripto fiyatları şu anda kullanılamıyor."
+    "crypto": "Kripto fiyatları şu anda kullanılamıyor.",
+    "watchlist": "İzleme listeniz şu anda kullanılamıyor."
   },
   "tabs": {
     "gainers": "Yükselenler",

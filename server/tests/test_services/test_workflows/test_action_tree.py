@@ -3,7 +3,8 @@ from unittest.mock import AsyncMock
 import pytest
 
 from app.schemas.workflows.planner_schema import Plan, Step
-from app.services.workflows.planner.action_tree import build_tree, decide, renumber
+from app.services.workflows.planner.action_tree import (build_tree, decide,
+                                                        renumber)
 
 
 def plan(*steps: tuple) -> Plan:

@@ -1,3 +1,4 @@
+import asyncio
 from contextlib import asynccontextmanager
 
 import structlog
@@ -15,19 +16,20 @@ from app.api.sessions import session_router
 from app.api.user_settings import user_router
 from app.db_service.db import engine
 from app.services.gemini import set_gemini_limiter
+from app.services.ticker_search import keep_index_fresh
 from app.utils import create_redis_client, setup_logging, shutdown_logging
 from app.utils.config import settings
 from app.utils.rate_limiters import (
     GroqGuard,
     GroqModelLimit,
+    LangSearchGuard,
+    LangSearchLimit,
     RedisSlidingWindowLimiter,
     TinyFishGuard,
     TinyFishLimit,
     set_groq_guard,
-    set_tinyfish_guard,
-    LangSearchGuard,
-    LangSearchLimit,
     set_langsearch_guard,
+    set_tinyfish_guard,
 )
 
 logger = structlog.get_logger(__name__)
@@ -106,9 +108,12 @@ async def lifespan(app: FastAPI):
     set_gemini_limiter(rate_limiter)
     set_langsearch_guard(langsearch_guard)
 
+    ticker_index_task = asyncio.create_task(keep_index_fresh(redis_client))
+
     try:
         yield
     finally:
+        ticker_index_task.cancel()
         shutdown_logging()
         set_groq_guard(None)
         set_tinyfish_guard(None)

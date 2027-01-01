@@ -3,10 +3,8 @@ import structlog
 from langchain.tools import tool
 
 from app.utils.config import settings
-from app.utils.rate_limiters.langsearch import (
-    LangSearchLimitExceeded,
-    get_langsearch_guard,
-)
+from app.utils.rate_limiters.langsearch import (LangSearchLimitExceeded,
+                                                get_langsearch_guard)
 
 logger = structlog.get_logger(__name__)
 

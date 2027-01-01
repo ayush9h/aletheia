@@ -1,11 +1,9 @@
 from langchain.agents import create_agent
-from langchain.agents.middleware import ModelFallbackMiddleware, ToolCallLimitMiddleware
+from langchain.agents.middleware import (ModelFallbackMiddleware,
+                                         ToolCallLimitMiddleware)
 
-from app.services.agents.web_search.tools import (
-    scrape_links,
-    scrape_reports,
-    web_search,
-)
+from app.services.agents.web_search.tools import (scrape_links, scrape_reports,
+                                                  web_search)
 from app.services.gemini import gemini_llm
 
 

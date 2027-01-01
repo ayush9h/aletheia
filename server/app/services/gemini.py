@@ -4,7 +4,8 @@ from langchain_core.rate_limiters import BaseRateLimiter
 from langchain_google_genai import ChatGoogleGenerativeAI
 
 from app.utils.config import settings
-from app.utils.rate_limiters.core import RateLimitPolicy, RedisSlidingWindowLimiter
+from app.utils.rate_limiters.core import (RateLimitPolicy,
+                                          RedisSlidingWindowLimiter)
 
 MAX_WAIT_SECONDS = 15
 

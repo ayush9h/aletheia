@@ -10,7 +10,8 @@ from sqlmodel import select
 from app.db_service.db import get_session
 from app.db_service.models import UserConnectors
 from app.schemas.connectors.github import GitHubConnectorRequest
-from app.schemas.connectors.gmail import GmailConnectorRequest, GmailSendRequest
+from app.schemas.connectors.gmail import (GmailConnectorRequest,
+                                          GmailSendRequest)
 from app.schemas.connectors.slack import SlackConnectorRequest
 from app.services.agents.gmail.client import get_gmail_client
 from app.utils.config import settings

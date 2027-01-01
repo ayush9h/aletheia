@@ -2,7 +2,8 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from app.services.agents.web_search.tools.langsearch import langsearch_web_search
+from app.services.agents.web_search.tools.langsearch import \
+    langsearch_web_search
 from app.services.agents.web_search.tools.web_search import web_search
 
 

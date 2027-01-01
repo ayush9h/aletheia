@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
+import { SlidersHorizontal } from "lucide-react";
 import { useT } from "next-i18next/client";
 
 import AssetCard from "@/features/finance/components/asset-card";
@@ -13,15 +15,21 @@ import MarketSummary from "@/features/finance/components/market-summary";
 import MoversTabs from "@/features/finance/components/movers-tabs";
 import QuoteList from "@/features/finance/components/quote-list";
 import SectorHeatmap from "@/features/finance/components/sector-heatmap";
+import Watchlist from "@/features/finance/components/watchlist";
 import { REGIONS } from "@/features/finance/constants/regions";
 import {
   useMarketMovers,
   useMarketSummary,
   useMarkets,
+  useWatchlist,
 } from "@/features/finance/hooks/useMarkets";
 import type { Asset, Region } from "@/features/finance/types/markets.types";
 import { updatedAgo } from "@/features/finance/utils/format";
 import { cn } from "@/lib/utils";
+
+const WatchlistDialog = dynamic(
+  () => import("@/features/finance/components/watchlist-dialog")
+);
 
 const CARD =
   "overflow-hidden rounded-xl border border-stone-200 bg-white dark:border-stone-700/50 dark:bg-stone-800/30";
@@ -85,10 +93,12 @@ function SentimentMeter({
 function Section({
   title,
   meta,
+  action,
   children,
 }: {
   title: string;
   meta?: string;
+  action?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -102,6 +112,7 @@ function Section({
             {meta}
           </span>
         )}
+        {action}
       </div>
       {children}
     </section>
@@ -127,6 +138,8 @@ export default function FinanceDashboard() {
   const markets = useMarkets();
   const movers = useMarketMovers(region);
   const summary = useMarketSummary(region);
+  const { watchlist, pending, toggle } = useWatchlist(region);
+  const [editing, setEditing] = useState(false);
   const regionInfo = REGIONS.find(({ key }) => key === region)!;
 
   const regionMarkets =
@@ -233,6 +246,49 @@ export default function FinanceDashboard() {
         </div>
 
         <div className="min-w-0 space-y-8">
+          <Section
+            title={t(
+              watchlist.status === "ready" && watchlist.data.quotes.length > 0
+                ? "watchlist.title"
+                : "watchlist.create"
+            )}
+            action={
+              watchlist.status === "ready" && (
+                <button
+                  type="button"
+                  aria-label={t("watchlist.edit")}
+                  onClick={() => setEditing(true)}
+                  className="focus-visible:ring-brand-500/60 -my-1 flex size-7 shrink-0 cursor-pointer items-center justify-center self-center rounded-md text-stone-500 outline-none transition-colors hover:bg-stone-100 hover:text-stone-900 focus-visible:ring-2 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+                >
+                  <SlidersHorizontal className="size-4" aria-hidden />
+                </button>
+              )
+            }
+          >
+            {watchlist.status === "ready" ? (
+              <div className={CARD}>
+                <Watchlist
+                  watchlist={watchlist.data}
+                  pending={pending}
+                  onToggle={toggle}
+                />
+                {editing && (
+                  <WatchlistDialog
+                    open
+                    onOpenChange={setEditing}
+                    watchlist={watchlist.data}
+                    pending={pending}
+                    onToggle={toggle}
+                  />
+                )}
+              </div>
+            ) : watchlist.status === "failed" ? (
+              <Unavailable>{t("unavailable.watchlist")}</Unavailable>
+            ) : (
+              <Skeleton className="h-64" />
+            )}
+          </Section>
+
           <Section title={t("movers")}>
             {movers.status === "ready" ? (
               <div className={CARD}>

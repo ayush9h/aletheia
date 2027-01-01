@@ -18,6 +18,18 @@
   "summary": "Résumé du marché",
   "updated": "Mis à jour {{ago}}",
   "heatmap": "Carte thermique des secteurs",
+  "watchlist": {
+    "title": "Liste de suivi",
+    "create": "Créer une liste de suivi",
+    "edit": "Personnaliser la liste de suivi",
+    "star": "{{name}} dans la liste de suivi",
+    "placeholder": "Rechercher actions, ETF ou cryptos",
+    "searching": "Recherche…",
+    "empty": "Aucun résultat.",
+    "searchFailed": "La recherche est indisponible pour le moment.",
+    "failed": "Impossible de mettre à jour votre liste. Réessayez.",
+    "full": "Votre liste est pleine. Retirez d'abord un élément."
+  },
   "movers": "Plus fortes variations",
   "crypto": "Cryptomonnaies populaires",
   "unavailable": {
@@ -25,7 +37,8 @@
     "summary": "Le résumé du marché du jour est indisponible pour le moment.",
     "heatmap": "La carte thermique des secteurs est indisponible pour le moment.",
     "movers": "Les plus fortes variations sont indisponibles pour le moment.",
-    "crypto": "Les prix des cryptomonnaies sont indisponibles pour le moment."
+    "crypto": "Les prix des cryptomonnaies sont indisponibles pour le moment.",
+    "watchlist": "Votre liste de suivi est indisponible pour le moment."
   },
   "tabs": {
     "gainers": "Hausses",

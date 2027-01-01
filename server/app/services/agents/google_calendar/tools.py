@@ -24,7 +24,7 @@ def create_calendar_tools(session, user_id: str):
         """
 
         client = await get_calendar_client(session, user_id)
-        
+
         params = {
             "timeMin": time_min or datetime.now(timezone.utc).isoformat(),
             "singleEvents": "true",
@@ -50,9 +50,13 @@ def create_calendar_tools(session, user_id: str):
             }
             for e in listing.get("items", [])
         ]
-        
+
         return json.dumps(
-            {"timeZone": listing.get("timeZone"), "count": len(events), "events": events},
+            {
+                "timeZone": listing.get("timeZone"),
+                "count": len(events),
+                "events": events,
+            },
             ensure_ascii=False,
         )
 
@@ -60,13 +64,12 @@ def create_calendar_tools(session, user_id: str):
     async def calendar_create_event(
         title: str, start: str, end: str, description: str = "", location: str = ""
     ) -> str:
-        
         """
         Add an event to the user's primary Google Calendar.
         """
-        
+
         client = await get_calendar_client(session, user_id)
-        
+
         event = await client.request(
             "POST",
             "/calendars/primary/events",
@@ -78,7 +81,7 @@ def create_calendar_tools(session, user_id: str):
                 "end": event_time(end),
             },
         )
-        
+
         return json.dumps(
             {
                 "created": True,

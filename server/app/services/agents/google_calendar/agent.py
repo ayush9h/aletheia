@@ -1,7 +1,8 @@
 from datetime import datetime, timezone
 
 from langchain.agents import create_agent
-from langchain.agents.middleware import ModelFallbackMiddleware, ToolCallLimitMiddleware
+from langchain.agents.middleware import (ModelFallbackMiddleware,
+                                         ToolCallLimitMiddleware)
 
 from app.services.agents.google_calendar.tools import create_calendar_tools
 from app.services.gemini import gemini_llm

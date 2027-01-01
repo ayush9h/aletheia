@@ -101,7 +101,9 @@ async def test_client_send_builds_raw_message() -> None:
     client = GmailClient(fresh, AsyncMock())
     http = mock_http({"id": "sent-1"})
 
-    with patch("app.services.agents.google_client.httpx.AsyncClient", return_value=http):
+    with patch(
+        "app.services.agents.google_client.httpx.AsyncClient", return_value=http
+    ):
         assert await client.send("a@b.com", "Hello", "Body text") == {"id": "sent-1"}
 
     raw = http.request.call_args.kwargs["json"]["raw"]
