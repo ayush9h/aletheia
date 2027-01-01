@@ -1,4 +1,4 @@
-name: Deploy backend service to Render
+name: Deploy backend service to Koyeb
 
 on:
   push:
@@ -94,7 +94,7 @@ jobs:
 
     steps:
       - name: Install Koyeb CLI
-        uses: koyeb/action-setup@v2
+        uses: koyeb-community/koyeb-actions@v2
   
       - name: Deploy to Koyeb
         env:
