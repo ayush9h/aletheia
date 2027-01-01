@@ -17,7 +17,7 @@ const TooltipContent = React.forwardRef<
     <TooltipPrimitive.Content
       ref={ref}
       sideOffset={sideOffset}
-      className={`data-[state=delayed-open]:opacity-100 data-[state=closed]:opacity-0 z-50 overflow-hidden rounded-md bg-stone-900 px-3 py-1.5 text-xs text-stone-50 shadow-md transition-opacity duration-150 ${className}`}
+      className={`animate-in fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 z-50 overflow-hidden rounded-md bg-stone-900 px-3 py-1.5 text-xs text-stone-50 shadow-md duration-150 ${className}`}
       {...props}
     >
       {props.children}
